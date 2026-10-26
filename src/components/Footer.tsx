@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Globe, ArrowUp, Mail, ShieldCheck } from 'lucide-react';
+import { Github, Globe, ArrowUp, Mail, ShieldCheck, ExternalLink } from 'lucide-react';
 
 interface FooterProps {
   onOpenGitHubModal: () => void;
@@ -17,21 +17,28 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="bg-[#05070a] border-t border-slate-800 text-slate-400 text-xs py-14">
+    <footer className="bg-[#05040a] border-t border-white/[0.08] text-slate-400 text-xs py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand Col */}
           <div className="md:col-span-2 space-y-4">
-            <div className="flex items-center gap-2 text-lg font-bold text-white">
-              <span className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center text-white font-mono text-xs font-bold">
-                K
-              </span>
-              <span>Kinetix Systems</span>
+            <div className="flex items-center gap-3 text-lg font-bold text-white">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center text-white font-mono text-xs font-black shadow-md shadow-violet-600/30">
+                H
+              </div>
+              <div className="flex flex-col">
+                <span className="text-white font-extrabold tracking-tight">
+                  GHENA SYSTEMS
+                </span>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-violet-400/80 -mt-0.5">
+                  Full-Stack Architecture & Logiciel
+                </span>
+              </div>
             </div>
             <p className="text-slate-400 text-xs sm:text-sm max-w-sm leading-relaxed">
               {lang === 'en'
-                ? 'Engineering high-performance websites, native mobile applications, tailor-made enterprise logiciel, and autonomous AI automation systems.'
-                : 'Conception de sites web haute performance, applications mobiles natives, logiciels d’entreprise sur-mesure et systèmes d’automatisation IA.'}
+                ? 'Engineering high-performance web platforms, multi-role desktop software (Tadjmeel Clinica, DZD ERP), and autonomous AI automation systems.'
+                : 'Conception de plateformes web haute performance, suites logicielles multi-rôles (Tadjmeel Clinica, ERP en DZD) et systèmes d’automatisation IA.'}
             </p>
             <div className="pt-2 flex items-center gap-4">
               <button
@@ -39,77 +46,115 @@ export const Footer: React.FC<FooterProps> = ({
                 className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white transition-colors"
               >
                 <Github className="w-4 h-4" />
-                <span>GitHub Sync Studio</span>
+                <span>HANIDEVINF GitHub</span>
               </button>
               <span aria-hidden="true" className="text-slate-700">·</span>
               <a
-                href="mailto:contact@kinetixsystems.com"
+                href="https://hanidevinf.github.io"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white transition-colors"
               >
-                <Mail className="w-4 h-4" />
-                <span>contact@kinetixsystems.com</span>
+                <Globe className="w-4 h-4 text-violet-400" />
+                <span>hanidevinf.github.io</span>
+                <ExternalLink className="w-3 h-3 text-slate-500" />
               </a>
             </div>
           </div>
 
-          {/* Core Services Links */}
+          {/* Real Live Systems */}
           <div className="space-y-3">
             <div className="font-semibold text-white uppercase tracking-wider font-mono text-[11px]">
-              {lang === 'en' ? 'Core Capabilities' : 'Expertises'}
+              {lang === 'en' ? 'Live Client Production' : 'Sites & Logiciels Déployés'}
             </div>
             <ul className="space-y-2">
               <li>
-                <a href="#capabilities" className="hover:text-white transition-colors">
-                  {lang === 'en' ? 'Web Platforms & SaaS' : 'Plateformes Web & SaaS'}
+                <a
+                  href="https://hanidevinf.github.io/clinicatajmeel/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors flex items-center justify-between group"
+                >
+                  <span>Tadjmeel Clinica (Algiers)</span>
+                  <ExternalLink className="w-3 h-3 text-slate-600 group-hover:text-violet-400" />
                 </a>
               </li>
               <li>
-                <a href="#capabilities" className="hover:text-white transition-colors">
-                  {lang === 'en' ? 'iOS & Android Mobile Apps' : 'Applications Mobiles iOS & Android'}
+                <a
+                  href="https://hanidevinf.github.io/ecom-dashboard/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors flex items-center justify-between group"
+                >
+                  <span>Enterprise DZD ERP & POS</span>
+                  <ExternalLink className="w-3 h-3 text-slate-600 group-hover:text-violet-400" />
                 </a>
               </li>
               <li>
-                <a href="#capabilities" className="hover:text-white transition-colors">
-                  {lang === 'en' ? 'Custom Logiciel & ERP' : 'Logiciels Sur-Mesure & ERP'}
+                <a
+                  href="https://hanidevinf.github.io/allure/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors flex items-center justify-between group"
+                >
+                  <span>ALLURE HOMME Storefront</span>
+                  <ExternalLink className="w-3 h-3 text-slate-600 group-hover:text-violet-400" />
                 </a>
               </li>
               <li>
-                <a href="#ai-systems" className="hover:text-white transition-colors">
-                  {lang === 'en' ? 'AI Customer Service Agents' : 'Agents de Support Client IA'}
+                <a
+                  href="https://hanidevinf.github.io/ecom/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors flex items-center justify-between group"
+                >
+                  <span>AURA Luxury Commerce OS</span>
+                  <ExternalLink className="w-3 h-3 text-slate-600 group-hover:text-violet-400" />
                 </a>
               </li>
               <li>
-                <a href="#ai-systems" className="hover:text-white transition-colors">
-                  {lang === 'en' ? 'Internal Ops Automation' : 'Automatisation des Opérations'}
+                <a
+                  href="https://hanidevinf.github.io/gkstore/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors flex items-center justify-between group"
+                >
+                  <span>GK STORE Algiers</span>
+                  <ExternalLink className="w-3 h-3 text-slate-600 group-hover:text-violet-400" />
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Tools & Resources */}
+          {/* Engineering Pillars */}
           <div className="space-y-3">
             <div className="font-semibold text-white uppercase tracking-wider font-mono text-[11px]">
-              {lang === 'en' ? 'Interactive Tools' : 'Outils Interactifs'}
+              {lang === 'en' ? 'Core Capabilities' : 'Prestations'}
             </div>
             <ul className="space-y-2">
               <li>
-                <button onClick={onOpenGitHubModal} className="hover:text-white transition-colors text-left">
-                  {lang === 'en' ? 'GitHub Repo Importer' : 'Importateur de Dépôts GitHub'}
-                </button>
+                <a href="#capabilities" className="hover:text-white transition-colors">
+                  {lang === 'en' ? 'Bespoke Web Platforms' : 'Plateformes Web Sur-Mesure'}
+                </a>
               </li>
               <li>
-                <a href="#roi-calculator" className="hover:text-white transition-colors">
-                  {lang === 'en' ? 'Automation ROI Calculator' : 'Calculateur de Rentabilité'}
+                <a href="#capabilities" className="hover:text-white transition-colors">
+                  {lang === 'en' ? 'Electron Desktop & Logiciel' : 'Logiciels Bureau Electron'}
+                </a>
+              </li>
+              <li>
+                <a href="#capabilities" className="hover:text-white transition-colors">
+                  {lang === 'en' ? 'Algerian DZD ERP & POS' : 'ERP DZD & Terminaux POS'}
                 </a>
               </li>
               <li>
                 <a href="#ai-systems" className="hover:text-white transition-colors">
-                  {lang === 'en' ? 'AI Support Agent Sandbox' : 'Simulateur d’Agent IA'}
+                  {lang === 'en' ? 'AI WhatsApp Ordering Bots' : 'Bots WhatsApp Autonomes'}
                 </a>
               </li>
               <li>
-                <button onClick={onOpenConsultation} className="hover:text-white transition-colors text-left">
-                  {lang === 'en' ? 'Book Discovery Call' : 'Réserver un Échange'}
+                <button onClick={onOpenConsultation} className="hover:text-white transition-colors text-left text-violet-400 font-semibold">
+                  {lang === 'en' ? 'Book Discovery Call →' : 'Planifier un Rendez-vous →'}
                 </button>
               </li>
             </ul>
@@ -117,9 +162,9 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Bottom copyright & back to top */}
-        <div className="pt-8 border-t border-slate-900 flex flex-wrap items-center justify-between gap-4 text-[11px] text-slate-500">
+        <div className="pt-8 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-4 text-[11px] text-slate-500">
           <div>
-            © {new Date().getFullYear()} Kinetix Systems Inc. All rights reserved. Intellectual property transferred in full upon delivery.
+            © {new Date().getFullYear()} GHENA SYSTEMS. All rights reserved. Intellectual property transferred in full upon client delivery.
           </div>
           <button
             onClick={scrollToTop}

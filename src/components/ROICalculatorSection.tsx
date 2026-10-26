@@ -14,44 +14,39 @@ export const ROICalculatorSection: React.FC<ROICalculatorSectionProps> = ({
   const [manualHoursPerWeek, setManualHoursPerWeek] = useState<number>(35);
   const [hourlyWage, setHourlyWage] = useState<number>(38);
 
-  // Math:
-  // Avg AI deflection = 72%
-  const deflectedTickets = Math.round(monthlyTickets * 0.72);
-  // Avg time spent per ticket = 7 minutes
+  const deflectedTickets = Math.round(monthlyTickets * 0.74);
   const supportHoursSavedMonthly = Math.round((deflectedTickets * 7) / 60);
-  // Back-office operations hours saved monthly (65% automation rate)
   const opsHoursSavedMonthly = Math.round(manualHoursPerWeek * 4.33 * 0.65);
   const totalHoursSavedMonthly = supportHoursSavedMonthly + opsHoursSavedMonthly;
 
   const monthlyFinancialSavings = Math.round(totalHoursSavedMonthly * hourlyWage);
   const annualSavings = monthlyFinancialSavings * 12;
 
-  // Typical cost of bespoke AI automation system with maintenance amortized
   const estimatedCost = 14500;
   const roiMultiple = ((annualSavings - estimatedCost) / estimatedCost).toFixed(1);
 
   return (
-    <section id="roi-calculator" className="py-20 md:py-28 border-b border-slate-800/80 bg-[#06080d]">
+    <section id="roi-calculator" className="py-20 md:py-28 border-b border-white/[0.08] bg-[#07050d]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-12">
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-blue-400 uppercase mb-3">
+          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-violet-400 uppercase mb-3">
             <span>04. Financial Impact</span>
             <span aria-hidden="true" className="text-slate-600">·</span>
             <span>{lang === 'en' ? 'Automation ROI Model' : 'Modèle de Rentabilité IA'}</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white text-balance">
+          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white text-balance">
             {lang === 'en'
               ? 'Calculate Your Company’s Projected Operational Savings'
               : 'Calculez les Économies d’Automatisation de Votre Entreprise'}
           </h2>
           <p className="mt-4 text-base text-slate-300">
             {lang === 'en'
-              ? 'See exactly how much payroll expense and human bottlenecks our AI customer service and custom logiciel eliminate each year.'
+              ? 'See exactly how much payroll expense and human bottlenecks our AI customer service, e-commerce automation, and custom logiciel eliminate each year.'
               : 'Évaluez précisément les charges salariales et les goulots d’étranglement que nos agents IA et logiciels sur-mesure suppriment chaque année.'}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-900/40 rounded-2xl border border-slate-800/90 p-6 sm:p-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#0c0a17]/50 rounded-2xl border border-white/[0.08] p-6 sm:p-10">
           {/* Left Inputs (6 cols) */}
           <div className="lg:col-span-6 space-y-6">
             {/* Input 1: Support Tickets */}
@@ -62,7 +57,7 @@ export const ROICalculatorSection: React.FC<ROICalculatorSectionProps> = ({
                     ? 'Monthly Customer Support Tickets / Inquiries'
                     : 'Tickets de Support Client / Mois'}
                 </span>
-                <span className="font-mono text-blue-400 font-bold tabular-nums">
+                <span className="font-mono text-violet-400 font-bold tabular-nums">
                   {monthlyTickets.toLocaleString()}
                 </span>
               </div>
@@ -73,7 +68,7 @@ export const ROICalculatorSection: React.FC<ROICalculatorSectionProps> = ({
                 step="500"
                 value={monthlyTickets}
                 onChange={(e) => setMonthlyTickets(Number(e.target.value))}
-                className="w-full accent-blue-600 cursor-pointer"
+                className="w-full accent-violet-500 cursor-pointer"
               />
               <div className="flex justify-between text-[11px] text-slate-500 font-mono">
                 <span>500 tickets</span>
@@ -86,10 +81,10 @@ export const ROICalculatorSection: React.FC<ROICalculatorSectionProps> = ({
               <div className="flex items-center justify-between text-xs sm:text-sm font-semibold">
                 <span className="text-slate-200">
                   {lang === 'en'
-                    ? 'Manual Operational Hours / Week (Invoicing, CRM, ERP)'
-                    : 'Heures Manuelles / Semaine (Factures, CRM, Tableurs)'}
+                    ? 'Manual Operational Hours / Week (Invoicing, Stock, ERP)'
+                    : 'Heures Manuelles / Semaine (Factures, Stock, Tableurs)'}
                 </span>
-                <span className="font-mono text-blue-400 font-bold tabular-nums">
+                <span className="font-mono text-violet-400 font-bold tabular-nums">
                   {manualHoursPerWeek} hrs / week
                 </span>
               </div>
@@ -100,7 +95,7 @@ export const ROICalculatorSection: React.FC<ROICalculatorSectionProps> = ({
                 step="5"
                 value={manualHoursPerWeek}
                 onChange={(e) => setManualHoursPerWeek(Number(e.target.value))}
-                className="w-full accent-blue-600 cursor-pointer"
+                className="w-full accent-violet-500 cursor-pointer"
               />
               <div className="flex justify-between text-[11px] text-slate-500 font-mono">
                 <span>5 hrs</span>
@@ -116,7 +111,7 @@ export const ROICalculatorSection: React.FC<ROICalculatorSectionProps> = ({
                     ? 'Average Loaded Employee Cost / Hour'
                     : 'Coût Horaire Chargé Moyen de l’Équipe'}
                 </span>
-                <span className="font-mono text-blue-400 font-bold tabular-nums">
+                <span className="font-mono text-violet-400 font-bold tabular-nums">
                   €{hourlyWage} / hr
                 </span>
               </div>
@@ -127,7 +122,7 @@ export const ROICalculatorSection: React.FC<ROICalculatorSectionProps> = ({
                 step="2"
                 value={hourlyWage}
                 onChange={(e) => setHourlyWage(Number(e.target.value))}
-                className="w-full accent-blue-600 cursor-pointer"
+                className="w-full accent-violet-500 cursor-pointer"
               />
               <div className="flex justify-between text-[11px] text-slate-500 font-mono">
                 <span>€20/hr</span>
@@ -137,14 +132,14 @@ export const ROICalculatorSection: React.FC<ROICalculatorSectionProps> = ({
 
             <div className="pt-2 text-xs text-slate-400">
               {lang === 'en'
-                ? '*Calculated using industry benchmarks of 72% autonomous customer ticket resolution and 65% internal document & data entry automation.'
-                : '*Basé sur les standards de 72% de résolution autonome du support et 65% d’automatisation des saisies et documents métier.'}
+                ? '*Calculated using industry benchmarks of 74% autonomous customer ticket resolution and 65% internal document & data entry automation.'
+                : '*Basé sur les standards de 74% de résolution autonome du support et 65% d’automatisation des saisies et documents métier.'}
             </div>
           </div>
 
           {/* Right Computed Outcome Cards (6 cols) */}
-          <div className="lg:col-span-6 bg-slate-950 rounded-xl border border-slate-800 p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+          <div className="lg:col-span-6 bg-black/60 rounded-xl border border-white/[0.08] p-6 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
               <span className="text-xs uppercase tracking-wider text-slate-400 font-mono font-semibold">
                 {lang === 'en' ? 'Projected Annual Value' : 'Valeur Annuelle Estimée'}
               </span>
@@ -167,7 +162,7 @@ export const ROICalculatorSection: React.FC<ROICalculatorSectionProps> = ({
 
             {/* Sub stats */}
             <div className="grid grid-cols-2 gap-3 pt-2">
-              <div className="p-3.5 rounded-lg bg-slate-900 border border-slate-800">
+              <div className="p-3.5 rounded-lg bg-white/[0.03] border border-white/[0.06]">
                 <div className="text-[11px] text-slate-400 font-mono uppercase">
                   {lang === 'en' ? 'Staff Hours Saved' : 'Heures Récupérées'}
                 </div>
@@ -176,12 +171,12 @@ export const ROICalculatorSection: React.FC<ROICalculatorSectionProps> = ({
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-lg bg-slate-900 border border-slate-800">
+              <div className="p-3.5 rounded-lg bg-white/[0.03] border border-white/[0.06]">
                 <div className="text-[11px] text-slate-400 font-mono uppercase">
                   {lang === 'en' ? 'Response Latency' : 'Temps de Réponse'}
                 </div>
-                <div className="text-xl font-bold font-mono text-blue-400 mt-0.5">
-                  &lt; 4 seconds
+                <div className="text-xl font-bold font-mono text-violet-400 mt-0.5">
+                  &lt; 3.8 seconds
                 </div>
               </div>
             </div>
@@ -189,7 +184,7 @@ export const ROICalculatorSection: React.FC<ROICalculatorSectionProps> = ({
             {/* Primary Action Button */}
             <button
               onClick={onOpenEstimator}
-              className="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-md shadow-blue-600/20"
+              className="w-full py-3.5 px-4 bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-lg shadow-violet-600/25"
             >
               <span>
                 {lang === 'en'

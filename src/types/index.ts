@@ -64,3 +64,39 @@ export interface EstimateOptions {
   aiFeatures: string[];
   budgetRange: string;
 }
+
+export interface AutomationWorkflowNode {
+  step: string;
+  name: string;
+  nameFr: string;
+  description: string;
+  descriptionFr: string;
+  tech: string;
+  status: 'idle' | 'running' | 'success';
+}
+
+export interface OpenSourceEngine {
+  id: 'clinic-automation' | 'ecom-automation' | 'omnichannel-voice-ai';
+  title: string;
+  titleFr: string;
+  subtitle: string;
+  subtitleFr: string;
+  category: 'clinic' | 'ecom' | 'omnichannel';
+  primaryRepo: string;
+  repoUrl: string;
+  stars: string;
+  channels: string[];
+  modalities: ('Text' | 'Audio / Voice Notes' | 'Image OCR' | 'Realtime Calls')[];
+  summary: string;
+  summaryFr: string;
+  ecosystem: {
+    name: string;
+    repo: string;
+    role: string;
+    stars: string;
+  }[];
+  pipelineNodes: AutomationWorkflowNode[];
+  envTemplate: string;
+  dockerCompose: string;
+  cliCloneScript: string;
+}

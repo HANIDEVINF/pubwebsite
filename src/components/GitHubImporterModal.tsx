@@ -17,7 +17,7 @@ export const GitHubImporterModal: React.FC<GitHubImporterModalProps> = ({
   lang,
 }) => {
   const [activeTab, setActiveTab] = useState<'import' | 'guide'>('import');
-  const [username, setUsername] = useState<string>('hanighena4');
+  const [username, setUsername] = useState<string>('HANIDEVINF');
   const [token, setToken] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -127,6 +127,21 @@ export const GitHubImporterModal: React.FC<GitHubImporterModalProps> = ({
         <div className="p-6 max-h-[70vh] overflow-y-auto space-y-6">
           {activeTab === 'import' ? (
             <>
+              {/* Filter Active Notice */}
+              <div className="p-3 rounded-lg bg-violet-950/30 border border-violet-800/40 text-violet-300 text-xs flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-violet-400 shrink-0" />
+                  <span>
+                    {lang === 'en'
+                      ? 'Smart Filter Active: Only pulling Websites, Mobile Apps & Enterprise Logiciel (AI models excluded).'
+                      : 'Filtre Actif : Importation exclusive des sites web, apps mobiles et logiciels (modèles IA exclus).'}
+                  </span>
+                </div>
+                <span className="font-mono text-[10px] bg-violet-900/50 px-2 py-0.5 rounded text-violet-200">
+                  Strict Mode
+                </span>
+              </div>
+
               {/* Fetch Form */}
               <form onSubmit={handleFetch} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
@@ -141,8 +156,8 @@ export const GitHubImporterModal: React.FC<GitHubImporterModalProps> = ({
                         type="text"
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
-                        placeholder="e.g. hanighena4 or username/my-repo"
-                        className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+                        placeholder="e.g. HANIDEVINF or username/my-repo"
+                        className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"
                         required
                       />
                     </div>

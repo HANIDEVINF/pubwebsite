@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { PortfolioProject, ServiceCategory } from '../types';
-import { ExternalLink, Github, Star, Sparkles, Plus, Code2, Check, ArrowRight } from 'lucide-react';
+import { ExternalLink, Github, Star, CheckCircle2, ArrowRight, Eye, Monitor, Smartphone, Maximize2, X } from 'lucide-react';
 
 interface PortfolioSectionProps {
   projects: PortfolioProject[];
@@ -16,7 +16,8 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
   lang,
 }) => {
   const [activeCategory, setActiveCategory] = useState<ServiceCategory>('all');
-  const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
+  const [previewProject, setPreviewProject] = useState<PortfolioProject | null>(null);
+  const [previewDevice, setPreviewDevice] = useState<'desktop' | 'mobile'>('desktop');
 
   const filteredProjects = projects.filter((p) => {
     if (activeCategory === 'all') return true;
@@ -26,68 +27,68 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
   const getCategoryLabel = (cat: ServiceCategory) => {
     switch (cat) {
       case 'all':
-        return lang === 'en' ? 'All Deliverables' : 'Tous les Projets';
-      case 'ai-automation':
-        return lang === 'en' ? 'AI Automation' : 'Automatisation IA';
+        return lang === 'en' ? 'All Live Deliverables' : 'Toutes les Réalisations';
       case 'websites':
-        return lang === 'en' ? 'Websites & Platforms' : 'Sites & Plateformes Web';
-      case 'mobile':
-        return lang === 'en' ? 'Mobile Apps' : 'Applications Mobiles';
+        return lang === 'en' ? 'Websites & E-Commerce' : 'Sites Web & E-Commerce';
       case 'logiciel':
-        return lang === 'en' ? 'Custom Logiciel' : 'Logiciels Sur-Mesure';
+        return lang === 'en' ? 'Enterprise Logiciel & ERP' : 'Logiciels & ERP';
+      case 'mobile':
+        return lang === 'en' ? 'Mobile Storefronts' : 'Boutiques Mobiles';
+      case 'ai-automation':
+        return lang === 'en' ? 'AI Automations' : 'Automatisations IA';
       default:
         return cat;
     }
   };
 
   return (
-    <section id="portfolio" className="py-20 md:py-28 border-b border-slate-800/80 bg-[#07090e]">
+    <section id="portfolio" className="py-20 md:py-28 border-b border-white/[0.08] bg-[#07050d]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header & GitHub Sync Action */}
+        {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-blue-400 uppercase mb-3">
-              <span>03. Proven Delivery</span>
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-violet-400 uppercase mb-3">
+              <span>01. Production Case Studies</span>
               <span aria-hidden="true" className="text-slate-600">·</span>
-              <span>{lang === 'en' ? 'Production Case Studies' : 'Cas Clients & Dépôts'}</span>
+              <span>{lang === 'en' ? 'Real Client Systems' : 'Systèmes Déployés en Production'}</span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white text-balance">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white text-balance">
               {lang === 'en'
-                ? 'Flagship Systems & GitHub Open Source Deployments'
-                : 'Systèmes Déployés & Réalisations Open Source GitHub'}
+                ? 'Client Websites, Multi-Role Logiciel & E-Commerce Platforms'
+                : 'Sites Web Clients, Logiciels Métier & Plateformes E-Commerce'}
             </h2>
             <p className="mt-4 text-base text-slate-300">
               {lang === 'en'
-                ? 'Explore real enterprise platforms, autonomous customer service agents, and custom logiciel architectures. You can also sync your own GitHub repositories directly into this portfolio.'
-                : 'Découvrez des plateformes d’entreprise, des agents IA autonomes et des logiciels métier sur-mesure. Vous pouvez aussi synchroniser vos propres dépôts GitHub.'}
+                ? 'Explore our commercial software and web engineering track record. From medical clinic platforms (Tadjmeel) to Algerian multi-role ERP suites in DZD and sartorial luxury retail.'
+                : 'Explorez nos réalisations réelles : de la plateforme médicale Tadjmeel Clinica aux suites logicielles ERP algériennes en DZD et boutiques de luxe.'}
             </p>
           </div>
 
-          {/* Connect GitHub Button */}
+          {/* GitHub Sync Button */}
           <div className="flex items-center gap-3 shrink-0">
             <button
               onClick={onOpenGitHubModal}
-              className="px-4 py-3 text-xs sm:text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-slate-600 rounded-lg transition-all flex items-center gap-2.5 shadow-sm"
+              className="px-4 py-3 text-xs sm:text-sm font-semibold text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] hover:border-violet-500/50 rounded-xl transition-all flex items-center gap-2.5 shadow-sm"
             >
               <Github className="w-4 h-4 text-white" />
-              <span>{lang === 'en' ? 'Sync From Your GitHub' : 'Importer Depuis Votre GitHub'}</span>
+              <span>{lang === 'en' ? 'Sync From HANIDEVINF GitHub' : 'Synchroniser Depuis GitHub'}</span>
             </button>
           </div>
         </div>
 
         {/* Interactive Segmented Filter Controls */}
-        <div className="flex items-center gap-1.5 p-1 bg-slate-900/90 rounded-xl border border-slate-800 w-fit max-w-full overflow-x-auto mb-10">
-          {(['all', 'ai-automation', 'websites', 'mobile', 'logiciel'] as ServiceCategory[]).map(
+        <div className="flex items-center gap-1.5 p-1 bg-white/[0.03] rounded-xl border border-white/[0.08] w-fit max-w-full overflow-x-auto mb-10">
+          {(['all', 'websites', 'logiciel'] as ServiceCategory[]).map(
             (cat) => {
               const isActive = activeCategory === cat;
               return (
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'text-slate-400 hover:text-white hover:bg-slate-800/40'
+                      ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-md shadow-violet-600/30'
+                      : 'text-slate-400 hover:text-white hover:bg-white/[0.03]'
                   }`}
                 >
                   {getCategoryLabel(cat)}
@@ -102,7 +103,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
           {filteredProjects.map((project) => (
             <div
               key={project.id}
-              className="group rounded-2xl bg-slate-900/40 border border-slate-800/90 overflow-hidden flex flex-col justify-between hover:border-slate-700 transition-all duration-300 hover:shadow-xl"
+              className="group rounded-2xl bg-[#0c0a17]/60 border border-white/[0.08] overflow-hidden flex flex-col justify-between hover:border-violet-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-violet-900/10"
             >
               <div>
                 {/* Media frame */}
@@ -110,53 +111,51 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-103"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-103"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0c0a17] via-[#0c0a17]/20 to-transparent" />
 
-                  {/* Badges / indicators */}
+                  {/* Header badges */}
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between text-xs">
-                    <span className="font-mono text-[11px] font-semibold text-blue-300 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded border border-slate-800">
+                    <span className="font-mono text-[10px] font-bold text-violet-300 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/[0.1]">
                       {getCategoryLabel(project.category)}
                     </span>
 
-                    {project.source === 'github' ? (
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-amber-300 bg-black/80 px-2 py-0.5 rounded border border-slate-800">
-                        <Github className="w-3 h-3" />
-                        <span>GitHub Repo</span>
-                      </span>
-                    ) : (
-                      <span className="font-mono text-[11px] text-emerald-400 bg-black/70 px-2 py-0.5 rounded">
-                        Live Client
-                      </span>
-                    )}
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-emerald-400 bg-black/80 backdrop-blur-md px-2 py-0.5 rounded-md border border-emerald-900/50">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      <span>Live Client Production</span>
+                    </span>
                   </div>
+
+                  {/* Quick Preview Hover Trigger */}
+                  {project.liveDemoUrl && (
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 backdrop-blur-xs">
+                      <button
+                        onClick={() => setPreviewProject(project)}
+                        className="px-4 py-2 bg-violet-600 hover:bg-violet-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-xl transition-transform hover:scale-105"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>{lang === 'en' ? 'Open Live Preview' : 'Aperçu en Direct'}</span>
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 {/* Content body */}
                 <div className="p-6 space-y-4">
-                  {/* Clean unboxed metadata with separators */}
+                  {/* Clean unboxed metadata */}
                   <div className="flex items-center gap-2 text-xs text-slate-400 font-mono">
-                    <span>{project.client}</span>
+                    <span className="text-violet-300 font-semibold">{project.client}</span>
                     {project.language && (
                       <>
-                        <span aria-hidden="true">·</span>
-                        <span className="text-blue-400">{project.language}</span>
-                      </>
-                    )}
-                    {project.stars !== undefined && project.stars > 0 && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span className="flex items-center gap-1 text-amber-400">
-                          <Star className="w-3 h-3 fill-amber-400" />
-                          <span>{project.stars}</span>
-                        </span>
+                        <span aria-hidden="true" className="text-slate-600">·</span>
+                        <span>{project.language}</span>
                       </>
                     )}
                   </div>
 
-                  <h3 className="text-lg font-bold text-white group-hover:text-blue-400 transition-colors line-clamp-1">
+                  <h3 className="text-lg font-bold text-white group-hover:text-violet-300 transition-colors line-clamp-1">
                     {project.title}
                   </h3>
 
@@ -165,13 +164,13 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                   </p>
 
                   {/* Quantitative proof metrics */}
-                  <div className="grid grid-cols-2 gap-2 py-2 border-y border-slate-800/80">
+                  <div className="grid grid-cols-2 gap-2 py-2 border-y border-white/[0.08]">
                     {project.metrics.slice(0, 2).map((m, idx) => (
-                      <div key={idx} className="p-2 rounded-lg bg-slate-950/60">
+                      <div key={idx} className="p-2.5 rounded-lg bg-black/40 border border-white/[0.04]">
                         <div className="text-[10px] text-slate-400 uppercase tracking-wider font-mono">
                           {m.label}
                         </div>
-                        <div className="text-sm font-bold font-mono text-emerald-400 tabular-nums">
+                        <div className="text-xs sm:text-sm font-bold font-mono text-emerald-400 mt-0.5 tabular-nums">
                           {m.value}
                         </div>
                       </div>
@@ -184,7 +183,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                       <React.Fragment key={tag}>
                         <span>{tag}</span>
                         {idx < project.tags.length - 1 && (
-                          <span aria-hidden="true" className="text-slate-600">
+                          <span aria-hidden="true" className="text-slate-700">
                             /
                           </span>
                         )}
@@ -195,35 +194,46 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
               </div>
 
               {/* Action footer */}
-              <div className="px-6 py-4 bg-slate-950/60 border-t border-slate-800/80 flex items-center justify-between">
-                <button
-                  onClick={() => setSelectedProject(project)}
-                  className="text-xs font-semibold text-blue-400 hover:text-blue-300 flex items-center gap-1.5 transition-colors"
-                >
-                  <span>{lang === 'en' ? 'View Architecture' : 'Voir l’Architecture'}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+              <div className="px-6 py-4 bg-black/30 border-t border-white/[0.08] flex items-center justify-between">
+                {project.liveDemoUrl ? (
+                  <a
+                    href={project.liveDemoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold text-violet-400 hover:text-violet-300 flex items-center gap-1.5 transition-colors"
+                  >
+                    <span>{lang === 'en' ? 'Launch Website' : 'Ouvrir le Site'}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                ) : (
+                  <button
+                    onClick={() => setPreviewProject(project)}
+                    className="text-xs font-semibold text-violet-400 hover:text-violet-300 flex items-center gap-1.5 transition-colors"
+                  >
+                    <span>{lang === 'en' ? 'Inspect Details' : 'Détails du Projet'}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                )}
 
                 <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setPreviewProject(project)}
+                    className="p-1.5 text-slate-400 hover:text-white rounded hover:bg-white/[0.06] transition-colors"
+                    title="Interactive Preview"
+                  >
+                    <Eye className="w-4 h-4" />
+                  </button>
+
                   {project.githubUrl && (
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-1.5 text-slate-400 hover:text-white rounded hover:bg-slate-800 transition-colors"
-                      title="Inspect GitHub Repository"
+                      className="p-1.5 text-slate-400 hover:text-white rounded hover:bg-white/[0.06] transition-colors"
+                      title="Inspect GitHub Source"
                     >
                       <Github className="w-4 h-4" />
                     </a>
-                  )}
-                  {project.liveDemoUrl && (
-                    <button
-                      onClick={() => setSelectedProject(project)}
-                      className="p-1.5 text-slate-400 hover:text-white rounded hover:bg-slate-800 transition-colors"
-                      title="View Live Demo"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                    </button>
                   )}
                 </div>
               </div>
@@ -231,108 +241,136 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
           ))}
         </div>
 
-        {/* Empty state if user filters to something with 0 */}
-        {filteredProjects.length === 0 && (
-          <div className="text-center py-16 bg-slate-900/30 rounded-2xl border border-slate-800 p-8">
-            <p className="text-sm text-slate-400">
-              {lang === 'en'
-                ? 'No projects in this category yet. Click "Sync From Your GitHub" to import your own repositories!'
-                : 'Aucun projet dans cette catégorie pour le moment. Cliquez sur "Importer Depuis Votre GitHub" !'}
-            </p>
-            <button
-              onClick={onOpenGitHubModal}
-              className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold"
-            >
-              {lang === 'en' ? 'Import GitHub Projects Now' : 'Importer Vos Dépôts Maintenant'}
-            </button>
-          </div>
-        )}
-
-        {/* Modal for detailed project architecture */}
-        {selectedProject && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-            <div className="bg-[#090d16] border border-slate-800 rounded-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 max-h-[85vh] overflow-y-auto">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <span className="text-xs font-mono uppercase text-blue-400">
-                    {getCategoryLabel(selectedProject.category)}
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-bold text-white mt-1">
-                    {selectedProject.title}
-                  </h3>
-                  <div className="text-xs text-slate-400 mt-1 font-mono">
-                    Client: {selectedProject.client}
+        {/* Interactive Live In-App Preview Modal */}
+        {previewProject && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md">
+            <div className="bg-[#090714] border border-white/[0.1] rounded-2xl w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+              {/* Top bar of modal */}
+              <div className="px-6 py-4 border-b border-white/[0.08] bg-black/40 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <div>
+                    <h4 className="text-sm sm:text-base font-bold text-white">
+                      {previewProject.title}
+                    </h4>
+                    <p className="text-xs text-slate-400 font-mono">
+                      Client: {previewProject.client}
+                    </p>
                   </div>
                 </div>
-                <button
-                  onClick={() => setSelectedProject(null)}
-                  className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800"
-                >
-                  ✕
-                </button>
+
+                {/* Device viewport switcher + direct link + close */}
+                <div className="flex items-center gap-3">
+                  <div className="hidden sm:flex items-center gap-1 p-1 bg-white/[0.04] rounded-lg border border-white/[0.08]">
+                    <button
+                      onClick={() => setPreviewDevice('desktop')}
+                      className={`p-1.5 rounded text-xs transition-colors ${
+                        previewDevice === 'desktop'
+                          ? 'bg-violet-600 text-white'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                      title="Desktop View"
+                    >
+                      <Monitor className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => setPreviewDevice('mobile')}
+                      className={`p-1.5 rounded text-xs transition-colors ${
+                        previewDevice === 'mobile'
+                          ? 'bg-violet-600 text-white'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                      title="Mobile View"
+                    >
+                      <Smartphone className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  {previewProject.liveDemoUrl && (
+                    <a
+                      href={previewProject.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1.5 bg-violet-600 hover:bg-violet-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                    >
+                      <span>{lang === 'en' ? 'Open in New Tab' : 'Ouvrir'}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+
+                  <button
+                    onClick={() => setPreviewProject(null)}
+                    className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/[0.08]"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
               </div>
 
-              <div className="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                <p>{selectedProject.fullDescription}</p>
+              {/* Viewport frame */}
+              <div className="flex-1 bg-black/60 p-4 sm:p-6 overflow-y-auto flex items-center justify-center">
+                {previewProject.liveDemoUrl ? (
+                  <div
+                    className={`transition-all duration-300 h-full rounded-xl overflow-hidden border border-white/[0.1] bg-white shadow-2xl ${
+                      previewDevice === 'mobile' ? 'w-[375px]' : 'w-full'
+                    }`}
+                  >
+                    <iframe
+                      src={previewProject.liveDemoUrl}
+                      title={previewProject.title}
+                      className="w-full h-full border-0"
+                      sandbox="allow-scripts allow-same-origin allow-forms"
+                    />
+                  </div>
+                ) : (
+                  <div className="max-w-2xl text-center space-y-4 p-8 bg-[#0c0a17] border border-white/[0.08] rounded-2xl">
+                    <img
+                      src={previewProject.image}
+                      alt={previewProject.title}
+                      className="w-full h-64 object-cover rounded-xl"
+                    />
+                    <h3 className="text-xl font-bold text-white">{previewProject.title}</h3>
+                    <p className="text-sm text-slate-300">{previewProject.fullDescription}</p>
+                  </div>
+                )}
+              </div>
 
-                <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
-                    {lang === 'en' ? 'Verified Outcomes' : 'Résultats Mesurés'}
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    {selectedProject.metrics.map((m, idx) => (
-                      <div key={idx} className="p-2.5 rounded-lg bg-slate-900">
-                        <div className="text-[11px] text-slate-400">{m.label}</div>
-                        <div className="text-base font-bold font-mono text-emerald-400 mt-0.5">
-                          {m.value}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
-                    {lang === 'en' ? 'Engineering Stack' : 'Stack Technique'}
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedProject.tags.map((t) => (
-                      <span
-                        key={t}
-                        className="px-2.5 py-1 rounded bg-slate-800 text-xs font-mono text-slate-200"
-                      >
+              {/* Bottom Project Architecture Bar */}
+              <div className="px-6 py-3.5 border-t border-white/[0.08] bg-black/40 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+                <div className="flex items-center gap-3 text-slate-400">
+                  <span>Stack:</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {previewProject.tags.slice(0, 4).map((t) => (
+                      <span key={t} className="px-2 py-0.5 rounded bg-white/[0.05] text-slate-200">
                         {t}
                       </span>
                     ))}
                   </div>
                 </div>
-              </div>
 
-              <div className="pt-4 border-t border-slate-800 flex items-center justify-between gap-4">
-                {selectedProject.githubUrl ? (
-                  <a
-                    href={selectedProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-medium text-slate-300 hover:text-white"
+                <div className="flex items-center gap-3">
+                  {previewProject.githubUrl && (
+                    <a
+                      href={previewProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white"
+                    >
+                      <Github className="w-3.5 h-3.5" />
+                      <span>{previewProject.githubUrl.replace('https://github.com/', '')}</span>
+                    </a>
+                  )}
+
+                  <button
+                    onClick={() => {
+                      setPreviewProject(null);
+                      onOpenConsultation();
+                    }}
+                    className="px-3.5 py-1.5 bg-white text-slate-900 rounded-md font-semibold hover:bg-slate-200 transition-colors"
                   >
-                    <Github className="w-4 h-4" />
-                    <span>View Repository on GitHub</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                ) : (
-                  <div />
-                )}
-
-                <button
-                  onClick={() => {
-                    setSelectedProject(null);
-                    onOpenConsultation();
-                  }}
-                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-semibold transition-colors"
-                >
-                  {lang === 'en' ? 'Request Similar Build' : 'Demander un Système Similaire'}
-                </button>
+                    {lang === 'en' ? 'Commission Similar System' : 'Demander un Système Similaire'}
+                  </button>
+                </div>
               </div>
             </div>
           </div>

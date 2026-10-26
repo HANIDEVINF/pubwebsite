@@ -24,55 +24,55 @@ interface CustomerSampleQuery {
 
 const CUSTOMER_QUERIES: CustomerSampleQuery[] = [
   {
-    id: 'order-tracking',
-    label: 'Order Tracking & Delivery',
-    labelFr: 'Suivi de commande & livraison',
-    query: 'Where is my order #KX-9204? Has it been dispatched yet?',
-    queryFr: 'Où en est ma commande #KX-9204 ? Est-elle déjà expédiée ?',
-    intent: 'Order Fulfillment Lookup',
-    intentFr: 'Recherche Statut Commande',
-    confidence: '99.4%',
-    toolCall: 'erp_db.queryOrder({ id: "KX-9204" }) -> Status: Dispatched via DHL Express',
+    id: 'tadjmeel-appointment',
+    label: 'Tadjmeel Clinica Appointment Booking',
+    labelFr: 'Prise de RDV Tadjmeel Clinica',
+    query: 'Can I book a HydraFacial and laser consultation with Dr. Mansouri this Thursday in Algiers?',
+    queryFr: 'Puis-je réserver un HydraFacial et une consultation laser avec le Dr Mansouri ce jeudi à Alger ?',
+    intent: 'Doctor Schedule & Slot Reservation',
+    intentFr: 'Réservation de Créneau Médecin',
+    confidence: '99.6%',
+    toolCall: 'tadjmeel_electron_api.checkSlots({ practitioner: "Dr. Mansouri", date: "2026-10-29", service: "HydraFacial" }) -> Available: 14:30',
     response:
-      'Hello Alex! Your order #KX-9204 was dispatched yesterday via DHL Express (Tracking: DHL-88392019). Current location: Leipzig Hub, expected delivery tomorrow by 2:00 PM. Would you like SMS updates sent to your phone?',
+      'Bonjour! Dr. Mansouri has a confirmed opening this Thursday at 2:30 PM at our clinic in Algiers. I have provisionally reserved this slot for your HydraFacial + Laser diagnostic. Would you like me to confirm your booking and send the clinic location to your WhatsApp?',
     responseFr:
-      'Bonjour Alex ! Votre commande #KX-9204 a été expédiée hier via DHL Express (Suivi: DHL-88392019). Actuellement au hub de Leipzig, livraison estimée demain avant 14h. Souhaitez-vous recevoir des notifications par SMS ?',
-    actionTaken: 'Autonomously resolved in 340ms · 0 human agent time spent',
-    actionTakenFr: 'Résolu en autonomie en 340ms · 0 minute d’intervention humaine requise',
+      'Bonjour ! Le Dr Mansouri a un créneau disponible ce jeudi à 14h30 à notre clinique d’Alger. J’ai pré-réservé ce rendez-vous pour votre soin HydraFacial + diagnostic laser. Souhaitez-vous que je confirme et vous envoie la localisation sur WhatsApp ?',
+    actionTaken: 'Synced directly with Receptionist & Doctor Electron Desktop Workspace in 280ms',
+    actionTakenFr: 'Synchronisé avec le logiciel bureau Réceptionniste & Médecin en 280ms',
   },
   {
-    id: 'billing-dispute',
-    label: 'Duplicate Invoice Query',
-    labelFr: 'Facture en double & comptabilité',
-    query: 'I noticed a charge for invoice INV-4091 on both Visa and Bank Transfer. Can you verify?',
-    queryFr: 'J’ai constaté un prélèvement pour la facture INV-4091 sur ma carte Visa et par virement. Pouvez-vous vérifier ?',
-    intent: 'Financial Transaction Audit',
-    intentFr: 'Audit de Transaction Financière',
-    confidence: '98.8%',
-    toolCall: 'stripe_gateway.auditCharges({ invoiceId: "INV-4091" }) -> Found 1 pending authorization, 1 settled transfer',
+    id: 'allure-delivery',
+    label: 'ALLURE HOMME 58-Wilaya COD Tracking',
+    labelFr: 'Suivi Commande ALLURE 58 Wilayas',
+    query: 'Where is my order #AL-8492 for the sartorial blazer shipped to Oran (31)?',
+    queryFr: 'Où en est ma commande #AL-8492 pour le blazer sartorial expédié à Oran (31) ?',
+    intent: 'Carrier Logistics & COD Verification',
+    intentFr: 'Suivi Logistique & Paiement à la Livraison',
+    confidence: '99.2%',
+    toolCall: 'yalidine_carrier_api.track({ trackingId: "ZR-ORAN-8492" }) -> In Transit: Wilaya 31 (Oran Agence)',
     response:
-      'I audited invoice INV-4091: The bank transfer of €1,240.00 settled successfully this morning. The card transaction was an automatic temporary hold and has been automatically released back to your card ending in 4192. An updated statement has been sent to your email.',
+      'Your sartorial navy blazer (#AL-8492) has arrived at the carrier agency in Oran (Wilaya 31). The delivery agent will contact you this afternoon for home handover with Cash on Delivery (COD) payment of 18,500 DZD.',
     responseFr:
-      'J’ai analysé la facture INV-4091 : le virement de 1 240,00 € a été validé ce matin. La transaction carte était une pré-autorisation temporaire qui a été automatiquement libérée sur votre carte finissant par 4192. Un relevé corrigé vous a été envoyé.',
-    actionTaken: 'Executed Stripe release hook & issued reconciliation receipt',
-    actionTakenFr: 'Exécution du webhook Stripe & émission du reçu de régularisation',
+      'Votre blazer sartorial bleu nuit (#AL-8492) est arrivé au hub d’Oran (Wilaya 31). Le livreur vous contactera cet après-midi pour la livraison à domicile avec règlement contre remboursement (18 500 DZD).',
+    actionTaken: 'Queried Algerian carrier tracking webhook & updated store inventory',
+    actionTakenFr: 'Interrogation du webhook transporteur & mise à jour du stock',
   },
   {
-    id: 'custom-integration',
-    label: 'API & Logiciel Support',
-    labelFr: 'Support API & Logiciel',
-    query: 'Can your AI system sync with our on-premise PostgreSQL database and SAP ERP?',
-    queryFr: 'Votre système d’IA peut-il se connecter à notre base PostgreSQL sur site et à SAP ERP ?',
-    intent: 'Technical Architecture Inquiry',
-    intentFr: 'Question d’Architecture Technique',
-    confidence: '99.1%',
-    toolCall: 'knowledge_base.search({ query: "SAP ERP on-premise connector protocols" })',
+    id: 'dzd-erp-audit',
+    label: 'Enterprise DZD ERP & G50 Fiscal Query',
+    labelFr: 'Audit ERP DZD & Déclaration G50',
+    query: 'What is our Q3 taxable turnover and TAP deduction on the Algerian G50 ledger?',
+    queryFr: 'Quel est notre chiffre d’affaires imposable T3 et la TAP sur le livre fiscal G50 ?',
+    intent: 'Fiscal Ledger & Accounting Telemetry',
+    intentFr: 'Extraction Fiscale & Comptabilité G50',
+    confidence: '98.9%',
+    toolCall: 'erp_g50_engine.computeQuarterlyTax({ quarter: "Q3", currency: "DZD" }) -> CA: 14,850,000 DZD | TAP (1.5%): 222,750 DZD',
     response:
-      'Yes, absolutely. We architect hybrid connector bridges using encrypted TLS microservices or secure Webhook relays that integrate with on-premise PostgreSQL, SAP, and legacy ERPs without requiring public database port exposure. We also include full role-based access control (RBAC).',
+      'Q3 Taxable Ledger Summary: Gross commercial sales across our retail branches totaled 14,850,000 DZD. TAP liability at 1.5% is 222,750 DZD, and deductible VAT balance is 1,940,000 DZD. An official formatted G50 PDF report has been generated and queued for your accountant.',
     responseFr:
-      'Oui, absolument. Nous concevons des passerelles sécurisées via des microservices TLS chiffrés ou des relais Webhook qui s’interfacent avec votre PostgreSQL local, SAP et vos ERP existants, sans ouvrir de port public non sécurisé, avec gestion fine des rôles (RBAC).',
-    actionTaken: 'Queried engineering architecture specs & technical compliance sheet',
-    actionTakenFr: 'Consultation des spécifications techniques et de la conformité',
+      'Récapitulatif Fiscal T3 : le chiffre d’affaires brut imposable s’élève à 14 850 000 DZD. La TAP (1,5%) ressort à 222 750 DZD et la TVA déductible à 1 940 000 DZD. La liasse fiscale officielle G50 au format PDF a été générée pour votre comptable.',
+    actionTaken: 'Calculated compliant Algerian fiscal ledger in 420ms',
+    actionTakenFr: 'Calcul de la liasse fiscale algérienne certifiée en 420ms',
   },
 ];
 
@@ -84,15 +84,13 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
     'customer-service'
   );
 
-  // Customer service state
-  const [selectedQueryId, setSelectedQueryId] = useState<string>('order-tracking');
+  const [selectedQueryId, setSelectedQueryId] = useState<string>('tadjmeel-appointment');
   const [customInput, setCustomInput] = useState<string>('');
   const [isSimulatingAgent, setIsSimulatingAgent] = useState<boolean>(false);
   const [simulatedResult, setSimulatedResult] = useState<CustomerSampleQuery | null>(
     CUSTOMER_QUERIES[0]
   );
 
-  // Business operations state
   const [pipelineStep, setPipelineStep] = useState<number>(0);
   const [isPipelineRunning, setIsPipelineRunning] = useState<boolean>(false);
 
@@ -147,16 +145,16 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
   };
 
   return (
-    <section id="ai-systems" className="py-20 md:py-28 border-b border-slate-800/80 bg-[#06080d]">
+    <section id="ai-systems" className="py-20 md:py-28 border-b border-white/[0.08] bg-[#07050d]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mb-12">
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-blue-400 uppercase mb-3">
-            <span>02. Live Simulation</span>
+          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-violet-400 uppercase mb-3">
+            <span>03. Live Simulation</span>
             <span aria-hidden="true" className="text-slate-600">·</span>
             <span>{lang === 'en' ? 'AI Systems in Action' : 'Systèmes d’IA en Action'}</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white text-balance">
+          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white text-balance">
             {lang === 'en'
               ? 'Autonomous AI Systems for Customer Support & Internal Operations'
               : 'Systèmes d’IA Autonomes : Support Client & Opérations Internes'}
@@ -172,10 +170,10 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
         <div className="flex flex-wrap items-center gap-2 mb-8">
           <button
             onClick={() => setActiveTab('customer-service')}
-            className={`px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 ${
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 ${
               activeTab === 'customer-service'
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
-                : 'text-slate-400 bg-slate-900 border border-slate-800 hover:text-white'
+                ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-600/30'
+                : 'text-slate-400 bg-white/[0.03] border border-white/[0.08] hover:text-white'
             }`}
           >
             <Bot className="w-4 h-4" />
@@ -184,10 +182,10 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
 
           <button
             onClick={() => setActiveTab('business-operations')}
-            className={`px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 ${
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 ${
               activeTab === 'business-operations'
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
-                : 'text-slate-400 bg-slate-900 border border-slate-800 hover:text-white'
+                ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-600/30'
+                : 'text-slate-400 bg-white/[0.03] border border-white/[0.08] hover:text-white'
             }`}
           >
             <Layers className="w-4 h-4" />
@@ -197,12 +195,12 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
 
         {/* Tab 1: Customer Service Agent Simulator */}
         {activeTab === 'customer-service' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-slate-900/40 rounded-2xl border border-slate-800 p-6 sm:p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-[#0c0a17]/50 rounded-2xl border border-white/[0.08] p-6 sm:p-8">
             {/* Left Controls & Query Presets (5 cols) */}
             <div className="lg:col-span-5 space-y-5">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">
-                  {lang === 'en' ? 'Select a Real Customer Inquiry' : 'Sélectionnez une demande type client'}
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5 font-mono">
+                  {lang === 'en' ? 'Select a Real Commercial Inquiry' : 'Sélectionnez une demande réelle'}
                 </label>
                 <div className="space-y-2">
                   {CUSTOMER_QUERIES.map((q) => {
@@ -213,14 +211,14 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
                         onClick={() => handleSelectQuery(q)}
                         className={`w-full text-left p-3.5 rounded-xl text-xs sm:text-sm transition-all border ${
                           isSelected
-                            ? 'bg-slate-800/90 border-blue-500/80 text-white shadow-sm'
-                            : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700'
+                            ? 'bg-white/[0.08] border-violet-500/80 text-white shadow-lg shadow-violet-600/10'
+                            : 'bg-black/40 border-white/[0.06] text-slate-300 hover:border-white/[0.15]'
                         }`}
                       >
-                        <div className="font-semibold text-slate-200">
+                        <div className="font-semibold text-slate-100">
                           {lang === 'en' ? q.label : q.labelFr}
                         </div>
-                        <div className="text-xs text-slate-400 mt-1 line-clamp-1 italic">
+                        <div className="text-xs text-slate-400 mt-1 line-clamp-1 italic font-sans">
                           "{lang === 'en' ? q.query : q.queryFr}"
                         </div>
                       </button>
@@ -231,8 +229,8 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
 
               {/* Custom Input Form */}
               <form onSubmit={handleCustomSubmit} className="pt-2">
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-                  {lang === 'en' ? 'Or Test Any Custom Question' : 'Ou testez votre propre question'}
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 font-mono">
+                  {lang === 'en' ? 'Or Test Any Custom Inquiry' : 'Ou testez votre propre question'}
                 </label>
                 <div className="flex gap-2">
                   <input
@@ -241,15 +239,15 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
                     onChange={(e) => setCustomInput(e.target.value)}
                     placeholder={
                       lang === 'en'
-                        ? 'e.g. Can you cancel reservation #4812?'
-                        : 'ex : Pouvez-vous annuler la réservation #4812 ?'
+                        ? 'e.g. Can I return unworn blazer in Mascara?'
+                        : 'ex : Puis-je échanger un article à Mascara ?'
                     }
-                    className="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+                    className="flex-1 bg-black/60 border border-white/[0.1] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"
                   />
                   <button
                     type="submit"
                     disabled={isSimulatingAgent || !customInput.trim()}
-                    className="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors"
+                    className="px-4 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 disabled:opacity-40 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>{lang === 'en' ? 'Ask Agent' : 'Tester'}</span>
@@ -259,10 +257,10 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
             </div>
 
             {/* Right Execution & Telemetry Window (7 cols) */}
-            <div className="lg:col-span-7 bg-slate-950 rounded-xl border border-slate-800 p-5 sm:p-6 flex flex-col justify-between">
+            <div className="lg:col-span-7 bg-black/60 rounded-xl border border-white/[0.08] p-5 sm:p-6 flex flex-col justify-between">
               {isSimulatingAgent ? (
                 <div className="py-20 flex flex-col items-center justify-center text-center space-y-3">
-                  <RefreshCw className="w-7 h-7 text-blue-400 animate-spin" />
+                  <RefreshCw className="w-7 h-7 text-violet-400 animate-spin" />
                   <div className="text-sm font-mono text-slate-300">
                     {lang === 'en' ? 'Autonomous AI agent routing query...' : 'L’agent IA analyse la requête...'}
                   </div>
@@ -273,12 +271,12 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
               ) : simulatedResult ? (
                 <div className="space-y-5">
                   {/* Pipeline header info */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/[0.08] text-xs">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-white">
+                      <span className="font-semibold text-white font-mono">
                         {lang === 'en' ? 'Intent' : 'Intention'} :
                       </span>
-                      <span className="text-blue-400 font-mono">
+                      <span className="text-violet-400 font-mono">
                         {lang === 'en' ? simulatedResult.intent : simulatedResult.intentFr}
                       </span>
                     </div>
@@ -293,9 +291,9 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
                   {/* Customer Message bubble */}
                   <div>
                     <div className="text-[11px] uppercase tracking-wider text-slate-500 font-mono mb-1">
-                      {lang === 'en' ? 'Customer Inbound Query' : 'Message entrant client'}
+                      {lang === 'en' ? 'Inbound Customer Message' : 'Message entrant client'}
                     </div>
-                    <div className="p-3.5 rounded-lg bg-slate-900 border border-slate-800 text-xs sm:text-sm text-slate-200">
+                    <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-xs sm:text-sm text-slate-200">
                       "{lang === 'en' ? simulatedResult.query : simulatedResult.queryFr}"
                     </div>
                   </div>
@@ -303,10 +301,10 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
                   {/* Automated Tool / Database Execution */}
                   <div>
                     <div className="text-[11px] uppercase tracking-wider text-slate-500 font-mono mb-1 flex items-center gap-1.5">
-                      <Database className="w-3.5 h-3.5 text-blue-400" />
-                      <span>{lang === 'en' ? 'Automated Logiciel Action' : 'Action Logicielle Exécutée'}</span>
+                      <Database className="w-3.5 h-3.5 text-violet-400" />
+                      <span>{lang === 'en' ? 'Automated Logiciel / Database Action' : 'Action Logicielle / Base de Données'}</span>
                     </div>
-                    <div className="p-3 rounded-lg bg-black/60 border border-slate-800 text-xs font-mono text-slate-300 break-all">
+                    <div className="p-3 rounded-lg bg-black/90 border border-white/[0.08] text-xs font-mono text-slate-300 break-all">
                       <code>{simulatedResult.toolCall}</code>
                     </div>
                   </div>
@@ -315,9 +313,9 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
                   <div>
                     <div className="text-[11px] uppercase tracking-wider text-slate-500 font-mono mb-1 flex items-center gap-1.5">
                       <Bot className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>{lang === 'en' ? 'AI Agent Resolution' : 'Réponse Générée par l’IA'}</span>
+                      <span>{lang === 'en' ? 'Autonomous AI Resolution' : 'Résolution par l’Agent IA'}</span>
                     </div>
-                    <div className="p-4 rounded-lg bg-blue-950/20 border border-blue-900/50 text-xs sm:text-sm text-slate-100 leading-relaxed">
+                    <div className="p-4 rounded-xl bg-violet-950/20 border border-violet-800/40 text-xs sm:text-sm text-slate-100 leading-relaxed">
                       {lang === 'en' ? simulatedResult.response : simulatedResult.responseFr}
                     </div>
                   </div>
@@ -335,15 +333,15 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
               ) : null}
 
               {/* Bottom CTA within simulator */}
-              <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between flex-wrap gap-4">
+              <div className="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between flex-wrap gap-4">
                 <div className="text-xs text-slate-400">
                   {lang === 'en'
-                    ? 'Deploy this autonomous agent on WhatsApp, Zendesk, or your website.'
-                    : 'Déployez cet agent autonome sur WhatsApp, Zendesk ou votre site web.'}
+                    ? 'Deploy this autonomous system on WhatsApp, Web storefronts, or custom ERPs.'
+                    : 'Déployez cet agent autonome sur WhatsApp, vos sites e-commerce ou vos ERP.'}
                 </div>
                 <button
                   onClick={onOpenConsultation}
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm"
                 >
                   <span>{lang === 'en' ? 'Deploy for Your Business' : 'Déployer pour Votre Entreprise'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -355,25 +353,25 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
 
         {/* Tab 2: Internal Operations Pipeline Simulator */}
         {activeTab === 'business-operations' && (
-          <div className="bg-slate-900/40 rounded-2xl border border-slate-800 p-6 sm:p-10 space-y-8">
+          <div className="bg-[#0c0a17]/50 rounded-2xl border border-white/[0.08] p-6 sm:p-10 space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h3 className="text-lg sm:text-xl font-bold text-white">
+                <h3 className="text-lg sm:text-xl font-extrabold text-white">
                   {lang === 'en'
                     ? 'Automated Invoice & Document Extraction Pipeline'
                     : 'Pipeline Automatisé de Traitement de Factures & Documents'}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-400 mt-1">
                   {lang === 'en'
-                    ? 'Watch an unstructured supplier PDF automatically extract, validate VAT & IBAN, and sync into accounting logiciel.'
-                    : 'Observez l’extraction automatique d’un PDF fournisseur, le contrôle TVA/IBAN et la synchronisation avec le logiciel comptable.'}
+                    ? 'Watch an unstructured supplier PDF automatically extract, validate VAT & IBAN, and sync into Algerian DZD accounting logiciel.'
+                    : 'Observez l’extraction automatique d’un PDF fournisseur, le contrôle TVA/IBAN et la synchronisation avec le logiciel comptable en DZD.'}
                 </p>
               </div>
 
               <button
                 onClick={handleRunPipeline}
                 disabled={isPipelineRunning}
-                className="px-5 py-3 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 shrink-0 transition-all shadow-md shadow-blue-600/20"
+                className="px-5 py-3 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 disabled:opacity-50 text-white rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 shrink-0 transition-all shadow-lg shadow-violet-600/20"
               >
                 {isPipelineRunning ? (
                   <>
@@ -395,8 +393,8 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
               <div
                 className={`p-4 rounded-xl border transition-all ${
                   pipelineStep >= 1
-                    ? 'bg-slate-900 border-blue-500/80 text-white'
-                    : 'bg-slate-950/50 border-slate-800 text-slate-500'
+                    ? 'bg-white/[0.06] border-violet-500/80 text-white'
+                    : 'bg-black/30 border-white/[0.06] text-slate-500'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
@@ -406,8 +404,8 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
                 <div className="font-semibold text-sm text-slate-200">
                   {lang === 'en' ? 'Inbound PDF Ingested' : 'Ingestion du PDF'}
                 </div>
-                <div className="text-xs text-slate-400 mt-1">
-                  invoice_acme_march.pdf received via email webhook.
+                <div className="text-xs text-slate-400 mt-1 font-mono">
+                  bon_livraison_oran.pdf received via webhook.
                 </div>
               </div>
 
@@ -415,8 +413,8 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
               <div
                 className={`p-4 rounded-xl border transition-all ${
                   pipelineStep >= 2
-                    ? 'bg-slate-900 border-blue-500/80 text-white'
-                    : 'bg-slate-950/50 border-slate-800 text-slate-500'
+                    ? 'bg-white/[0.06] border-violet-500/80 text-white'
+                    : 'bg-black/30 border-white/[0.06] text-slate-500'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
@@ -427,7 +425,7 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
                   {lang === 'en' ? 'Smart Data Extraction' : 'Extraction Intelligente'}
                 </div>
                 <div className="text-xs text-slate-400 mt-1 font-mono">
-                  Total: €4,850.00 · VAT: FR82910 · IBAN: Verified
+                  Total: 245,000 DZD · NIF/NIS: Verified · Stock: 40 Units
                 </div>
               </div>
 
@@ -435,8 +433,8 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
               <div
                 className={`p-4 rounded-xl border transition-all ${
                   pipelineStep >= 3
-                    ? 'bg-slate-900 border-blue-500/80 text-white'
-                    : 'bg-slate-950/50 border-slate-800 text-slate-500'
+                    ? 'bg-white/[0.06] border-violet-500/80 text-white'
+                    : 'bg-black/30 border-white/[0.06] text-slate-500'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
@@ -444,10 +442,10 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
                   {pipelineStep >= 3 && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
                 </div>
                 <div className="font-semibold text-sm text-slate-200">
-                  {lang === 'en' ? 'ERP Match & Compliance' : 'Contrôle ERP & Fraude'}
+                  {lang === 'en' ? 'G50 Ledger Audit' : 'Contrôle G50 & Magasinier'}
                 </div>
                 <div className="text-xs text-slate-400 mt-1">
-                  PO #PO-941 matched. No duplicate invoice detected.
+                  PO #BL-2026 matched against warehouse stock.
                 </div>
               </div>
 
@@ -455,8 +453,8 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
               <div
                 className={`p-4 rounded-xl border transition-all ${
                   pipelineStep >= 4
-                    ? 'bg-slate-900 border-emerald-500/80 text-white'
-                    : 'bg-slate-950/50 border-slate-800 text-slate-500'
+                    ? 'bg-white/[0.06] border-emerald-500/80 text-white'
+                    : 'bg-black/30 border-white/[0.06] text-slate-500'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
@@ -464,31 +462,31 @@ export const AIPlaygroundSection: React.FC<AIPlaygroundSectionProps> = ({
                   {pipelineStep >= 4 && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
                 </div>
                 <div className="font-semibold text-sm text-slate-200">
-                  {lang === 'en' ? 'Logiciel & Slack Sync' : 'Synchro Logiciel & Slack'}
+                  {lang === 'en' ? 'Logiciel & WhatsApp Sync' : 'Synchro Logiciel & WhatsApp'}
                 </div>
                 <div className="text-xs text-slate-400 mt-1">
-                  Payment queued in ERP. Finance alert posted in Slack.
+                  Stock incremented in ERP. Manager notified on WhatsApp.
                 </div>
               </div>
             </div>
 
             {/* Total Telemetry Box */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+            <div className="p-4 rounded-xl bg-black/60 border border-white/[0.08] flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
               <div className="flex items-center gap-3">
                 <span className="text-slate-400">
                   {lang === 'en' ? 'Total Pipeline Duration:' : 'Durée Totale d’Exécution :'}
                 </span>
-                <span className="text-emerald-400 font-bold tabular-nums">740 ms</span>
+                <span className="text-emerald-400 font-bold tabular-nums">680 ms</span>
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-slate-400">
                   {lang === 'en' ? 'Manual Labor Saved:' : 'Temps Humain Économisé :'}
                 </span>
-                <span className="text-white font-bold">~ 18 minutes / invoice</span>
+                <span className="text-white font-bold">~ 22 minutes / invoice</span>
               </div>
               <div className="flex items-center gap-2 text-slate-300">
-                <ShieldCheck className="w-4 h-4 text-blue-400" />
-                <span>SOC2 & GDPR Compliant Pipeline</span>
+                <ShieldCheck className="w-4 h-4 text-violet-400" />
+                <span>Encrypted & Compliant Pipeline</span>
               </div>
             </div>
           </div>

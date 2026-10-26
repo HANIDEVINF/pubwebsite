@@ -52,7 +52,42 @@ export async function fetchUserRepos(username: string, token?: string): Promise<
       return { success: false, error: `GitHub API error: ${response.statusText}` };
     }
 
-    const repos: GitHubRepo[] = await response.json();
+    const rawRepos: GitHubRepo[] = await response.json();
+
+    // User explicitly requested: "dont pull my ai projects"
+    // Exclude research neural nets, ML labs, ECG anomaly models, and deep learning experiments
+    const isAiResearchProject = (repo: GitHubRepo) => {
+      const name = (repo.name || '').toLowerCase();
+      const desc = (repo.description || '').toLowerCase();
+      const topics = (repo.topics || []).map((t) => t.toLowerCase());
+
+      return (
+        name.includes('deep-learning') ||
+        name.includes('anomaly-detection') ||
+        name.includes('ecg') ||
+        name.includes('blood-glucose') ||
+        name.includes('fall-detection') ||
+        name.includes('mucat') ||
+        name.includes('transformer') ||
+        name.includes('asthma-expert') ||
+        name.includes('llm-evaluation') ||
+        name.includes('speech-to-text') ||
+        name.includes('document-clustering') ||
+        name.includes('image-classification') ||
+        name.includes('tool-calling') ||
+        name.includes('content-moderation') ||
+        name.includes('coderefactor-ai') ||
+        name.includes('master-1') ||
+        desc.includes('mit-bih') ||
+        desc.includes('cerist research') ||
+        desc.includes('cifar-10') ||
+        desc.includes('transformer-based') ||
+        topics.includes('deep-learning') ||
+        topics.includes('machine-learning')
+      );
+    };
+
+    const repos = rawRepos.filter((r) => !isAiResearchProject(r));
     return { success: true, repos };
   } catch (err) {
     return {
