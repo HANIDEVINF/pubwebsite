@@ -6,6 +6,8 @@ export const SHOWCASE_ERP_DZD = '/src/assets/images/preview_dzd_enterprise_erp_1
 export const SHOWCASE_ALLURE = '/src/assets/images/preview_allure_homme_1793039695042.jpg';
 export const SHOWCASE_AURA = '/src/assets/images/preview_aura_retail_os_1793039695379.jpg';
 export const SHOWCASE_AI_IMAGE = '/src/assets/images/showcase_ai_automation_1793038651515.jpg';
+export const HERO_AI_INTERFACE = '/src/assets/images/hero_ai_client_interface_1793045246477.jpg';
+export const HERO_CLINICAL_ECOM = '/src/assets/images/hero_clinical_ecom_suite_1793045246522.jpg';
 export const SHOWCASE_LOGICIEL_IMAGE = SHOWCASE_ERP_DZD;
 export const SHOWCASE_WEB_IMAGE = SHOWCASE_TADJMEEL;
 

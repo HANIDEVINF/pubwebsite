@@ -181,6 +181,66 @@ export const CapabilitiesSection: React.FC<CapabilitiesSectionProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Client Trust: Before vs With Ghena Systems */}
+        <div className="mt-14 rounded-2xl bg-black/40 border border-white/[0.08] p-6 sm:p-8">
+          <div className="text-center max-w-xl mx-auto mb-8">
+            <h4 className="text-lg sm:text-xl font-bold text-white">
+              {lang === 'en'
+                ? 'The Tangible Impact on Your Business'
+                : 'L’Impact Concret sur Votre Entreprise'}
+            </h4>
+            <p className="text-xs sm:text-sm text-slate-400 mt-1">
+              {lang === 'en'
+                ? 'Why growing businesses switch from manual chaos to our bespoke engineering:'
+                : 'Pourquoi nos clients remplacent les processus manuels par nos systèmes sur-mesure :'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* The Old Way */}
+            <div className="p-5 rounded-xl bg-red-950/20 border border-red-900/40 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-red-400 uppercase">
+                <span>Traditional Manual Way</span>
+              </div>
+              <ul className="space-y-2.5 text-xs text-slate-300">
+                <li className="flex items-start gap-2">
+                  <span className="text-red-400">✕</span>
+                  <span>Manual WhatsApp replies with 2 to 6 hours delay, losing high-intent weekend buyers.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-red-400">✕</span>
+                  <span>Scattered Excel spreadsheets causing stock discrepancies between shop and online orders.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-red-400">✕</span>
+                  <span>Hours spent typing invoices and re-entering tracking numbers for carrier delivery.</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* With Ghena Systems */}
+            <div className="p-5 rounded-xl bg-emerald-950/20 border border-emerald-900/50 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 uppercase">
+                <span>With Ghena Systems Engineering</span>
+              </div>
+              <ul className="space-y-2.5 text-xs text-slate-200">
+                <li className="flex items-start gap-2">
+                  <span className="text-emerald-400">✓</span>
+                  <span><strong>Instant 3-Second Responses:</strong> 24/7 autonomous WhatsApp, Instagram & phone reception.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-emerald-400">✓</span>
+                  <span><strong>Unified Multi-Role Logiciel:</strong> Instant stock sync across POS cashiers, warehouse & web.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-emerald-400">✓</span>
+                  <span><strong>100% Code Ownership:</strong> Zero monthly subscription tax to third-party American SaaS.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

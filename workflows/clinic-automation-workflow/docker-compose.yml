@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  medplum-server:
+    image: medplum/medplum-server:latest
+    container_name: clinic_medplum
+    restart: always
+    ports:
+      - "8103:8103"
+    environment:
+      - MEDPLUM_DATABASE_URL=postgres://postgres:medplum_secret_2026@postgres:5432/medplum
+      - MEDPLUM_BASE_URL=http://localhost:8103
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: clinic_postgres
+    restart: always
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=medplum_secret_2026
+      - POSTGRES_DB=medplum
+    volumes:
+      - clinic_pg_data:/var/lib/postgresql/data
+
+  n8n-orchestrator:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: clinic_n8n
+    restart: always
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=http://localhost:5678/
+    volumes:
+      - clinic_n8n_data:/home/node/.n8n
+
+volumes:
+  clinic_pg_data:
+  clinic_n8n_data:

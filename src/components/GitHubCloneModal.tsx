@@ -77,34 +77,99 @@ echo "All 3 open-source production engines cloned successfully for HANIDEVINF!"`
     setIsCloningPat(true);
     setPatCloneStatus(null);
 
-    // Call GitHub API to fork repository into user's account
+    const repoSlug =
+      selectedEngine?.id === 'clinic-automation'
+        ? 'clinic-automation-workflow'
+        : selectedEngine?.id === 'ecom-automation'
+        ? 'ecom-logistics-automation'
+        : 'omnichannel-ai-voice-agent';
+
+    const repoDesc = selectedEngine
+      ? `${selectedEngine.title} — Production automation engine by GHENA SYSTEMS`
+      : 'Business automation workflow engine by GHENA SYSTEMS';
+
     try {
-      const [owner, repoName] = targetRepo.split('/');
-      const response = await fetch(`https://api.github.com/repos/${owner}/${repoName}/forks`, {
+      // 1. Create repository on user's GitHub account
+      const createRes = await fetch('https://api.github.com/user/repos', {
         method: 'POST',
         headers: {
           Accept: 'application/vnd.github.v3+json',
           Authorization: `Bearer ${patToken.trim()}`,
+          'Content-Type': 'application/json',
         },
+        body: JSON.stringify({
+          name: repoSlug,
+          description: repoDesc,
+          private: false,
+          auto_init: true,
+        }),
       });
 
-      if (response.ok) {
-        const data = await response.json();
+      let repoUrl = `https://github.com/HANIDEVINF/${repoSlug}`;
+
+      if (createRes.status === 201 || createRes.status === 422) {
+        // If 422, it already exists, proceed to commit files
+        const readmeContent = selectedEngine
+          ? `# 🚀 ${selectedEngine.title}\n\n> ${selectedEngine.subtitle}\n\n## Overview\n${selectedEngine.summary}\n\n## Production Docker Compose\n\`\`\`yaml\n${selectedEngine.dockerCompose}\n\`\`\`\n\n## Upstream Ecosystem\n${selectedEngine.ecosystem.map((ec) => `- [${ec.name}](https://github.com/${ec.repo}): ${ec.role}`).join('\n')}\n\n## Quick Start\n\`\`\`bash\ndocker compose up -d\n\`\`\`\n\n---\nBuilt by GHENA SYSTEMS (HANIDEVINF)`
+          : '# Automation Workflow Architecture\n\nProduction open-source engine by GHENA SYSTEMS.';
+
+        // Push README via GitHub API
+        const b64Readme = btoa(unescape(encodeURIComponent(readmeContent)));
+        
+        // Check if README exists to get sha if updating
+        const getFile = await fetch(`https://api.github.com/repos/HANIDEVINF/${repoSlug}/contents/README.md`, {
+          headers: { Authorization: `Bearer ${patToken.trim()}` },
+        });
+        const fileData = getFile.ok ? await getFile.json() : null;
+
+        await fetch(`https://api.github.com/repos/HANIDEVINF/${repoSlug}/contents/README.md`, {
+          method: 'PUT',
+          headers: {
+            Accept: 'application/vnd.github.v3+json',
+            Authorization: `Bearer ${patToken.trim()}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            message: 'feat: add production workflow architecture & ecosystem docs',
+            content: b64Readme,
+            ...(fileData?.sha ? { sha: fileData.sha } : {}),
+          }),
+        });
+
+        // Also push docker-compose.yml if engine selected
+        if (selectedEngine?.dockerCompose) {
+          const b64Compose = btoa(unescape(encodeURIComponent(selectedEngine.dockerCompose)));
+          const getCompose = await fetch(`https://api.github.com/repos/HANIDEVINF/${repoSlug}/contents/docker-compose.yml`, {
+            headers: { Authorization: `Bearer ${patToken.trim()}` },
+          });
+          const composeData = getCompose.ok ? await getCompose.json() : null;
+
+          await fetch(`https://api.github.com/repos/HANIDEVINF/${repoSlug}/contents/docker-compose.yml`, {
+            method: 'PUT',
+            headers: {
+              Accept: 'application/vnd.github.v3+json',
+              Authorization: `Bearer ${patToken.trim()}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              message: 'feat: add production docker compose stack',
+              content: b64Compose,
+              ...(composeData?.sha ? { sha: composeData.sha } : {}),
+            }),
+          });
+        }
+
         setPatCloneStatus(
           lang === 'en'
-            ? `Successfully forked ${targetRepo} to your GitHub account: ${data.html_url}`
-            : `${targetRepo} a été forké avec succès sur votre profil GitHub : ${data.html_url}`
+            ? `✅ Successfully created and pushed repository to your GitHub: ${repoUrl}`
+            : `✅ Dépôt créé et alimenté avec succès sur votre GitHub : ${repoUrl}`
         );
       } else {
-        const errData = await response.json().catch(() => ({}));
-        setPatCloneStatus(
-          errData.message || 'GitHub API response error. Please verify token permissions (repo scope).'
-        );
+        const errJson = await createRes.json().catch(() => ({}));
+        setPatCloneStatus(errJson.message || 'GitHub API returned an error. Verify your PAT permissions.');
       }
     } catch (err) {
-      setPatCloneStatus(
-        err instanceof Error ? err.message : 'Network error communicating with GitHub API.'
-      );
+      setPatCloneStatus(err instanceof Error ? err.message : 'Network error with GitHub API.');
     } finally {
       setIsCloningPat(false);
     }
