@@ -1,0 +1,66 @@
+export type ServiceCategory = 'all' | 'websites' | 'mobile' | 'logiciel' | 'ai-automation';
+
+export interface ProjectMetric {
+  label: string;
+  value: string;
+}
+
+export interface PortfolioProject {
+  id: string;
+  title: string;
+  category: 'websites' | 'mobile' | 'logiciel' | 'ai-automation';
+  summary: string;
+  fullDescription: string;
+  client: string;
+  tags: string[];
+  metrics: ProjectMetric[];
+  image: string;
+  githubUrl?: string;
+  liveDemoUrl?: string;
+  stars?: number;
+  language?: string;
+  source: 'preset' | 'github' | 'custom';
+  featured?: boolean;
+}
+
+export interface ServiceItem {
+  id: 'websites' | 'mobile' | 'logiciel' | 'ai-automation';
+  title: string;
+  titleFr: string;
+  tagline: string;
+  taglineFr: string;
+  description: string;
+  descriptionFr: string;
+  deliverables: string[];
+  deliverablesFr: string[];
+  technologies: string[];
+  highlightMetric: {
+    value: string;
+    label: string;
+    labelFr: string;
+  };
+  image: string;
+}
+
+export interface GitHubRepo {
+  id: number;
+  name: string;
+  full_name: string;
+  description: string | null;
+  html_url: string;
+  homepage: string | null;
+  stargazers_count: number;
+  language: string | null;
+  topics: string[];
+  updated_at: string;
+  private: boolean;
+  fork: boolean;
+}
+
+export interface EstimateOptions {
+  serviceTypes: ('websites' | 'mobile' | 'logiciel' | 'ai-automation')[];
+  scale: 'startup' | 'smb' | 'enterprise';
+  timeline: 'urgent' | 'standard' | 'flexible';
+  aiFeatures: string[];
+  budgetRange: string;
+}
