@@ -1,17 +1,18 @@
 import React from 'react';
-import { Github, Globe, ArrowUp, Mail, ShieldCheck, ExternalLink } from 'lucide-react';
+import { Github, Globe, ArrowUp, ExternalLink } from 'lucide-react';
 import { FooterFAQ } from './FooterFAQ';
+import { Language } from '../types';
 
 interface FooterProps {
   onOpenGitHubModal: () => void;
   onOpenConsultation: () => void;
-  lang: 'en' | 'fr';
+  lang?: Language;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   onOpenGitHubModal,
   onOpenConsultation,
-  lang,
+  lang = 'en',
 }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -35,19 +36,21 @@ export const Footer: React.FC<FooterProps> = ({
                   GHENA SYSTEMS
                 </span>
                 <span className="text-[10px] font-mono uppercase tracking-widest text-violet-400/80 -mt-0.5">
-                  Full-Stack Architecture & Logiciel
+                  {lang === 'ar' ? 'هندسة برمجيات المؤسسات والأتمتة' : 'Full-Stack Architecture & Logiciel'}
                 </span>
               </div>
             </div>
             <p className="text-slate-400 text-xs sm:text-sm max-w-sm leading-relaxed">
-              {lang === 'en'
-                ? 'Engineering high-performance web platforms, multi-role desktop software (Tadjmeel Clinica, DZD ERP), and autonomous AI automation systems.'
-                : 'Conception de plateformes web haute performance, suites logicielles multi-rôles (Tadjmeel Clinica, ERP en DZD) et systèmes d’automatisation IA.'}
+              {lang === 'ar'
+                ? 'هندسة وتطوير منصات الويب فائقة الأداء، وبرمجيات سطح المكتب متعددة الأدوار (Tadjmeel Clinica ونظام ERP بالدينار الجزائري)، وأنظمة الذكاء الاصطناعي الذاتية.'
+                : lang === 'fr'
+                ? 'Conception de plateformes web haute performance, suites logicielles multi-rôles (Tadjmeel Clinica, ERP en DZD) et systèmes d’automatisation IA.'
+                : 'Engineering high-performance web platforms, multi-role desktop software (Tadjmeel Clinica, DZD ERP), and autonomous AI automation systems.'}
             </p>
             <div className="pt-2 flex items-center gap-4">
               <button
                 onClick={onOpenGitHubModal}
-                className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white transition-colors cursor-pointer"
               >
                 <Github className="w-4 h-4" />
                 <span>HANIDEVINF GitHub</span>
@@ -69,7 +72,11 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Real Live Systems */}
           <div className="space-y-3">
             <div className="font-semibold text-white uppercase tracking-wider font-mono text-[11px]">
-              {lang === 'en' ? 'Live Client Production' : 'Sites & Logiciels Déployés'}
+              {lang === 'ar'
+                ? 'أنظمة منشورة للعملاء'
+                : lang === 'fr'
+                ? 'Sites & Logiciels Déployés'
+                : 'Live Client Production'}
             </div>
             <ul className="space-y-2">
               <li>
@@ -133,42 +140,73 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Engineering Pillars */}
           <div className="space-y-3">
             <div className="font-semibold text-white uppercase tracking-wider font-mono text-[11px]">
-              {lang === 'en' ? 'Core Capabilities' : 'Prestations'}
+              {lang === 'ar' ? 'الخدمات والركائز' : lang === 'fr' ? 'Prestations' : 'Core Capabilities'}
             </div>
             <ul className="space-y-2">
               <li>
                 <a href="#capabilities" className="hover:text-white transition-colors">
-                  {lang === 'en' ? 'Bespoke Web Platforms' : 'Plateformes Web Sur-Mesure'}
+                  {lang === 'ar'
+                    ? 'منصات ويب فائقة السرعة'
+                    : lang === 'fr'
+                    ? 'Plateformes Web Sur-Mesure'
+                    : 'Bespoke Web Platforms'}
                 </a>
               </li>
               <li>
                 <a href="#capabilities" className="hover:text-white transition-colors">
-                  {lang === 'en' ? 'Electron Desktop & Logiciel' : 'Logiciels Bureau Electron'}
+                  {lang === 'ar'
+                    ? 'برمجيات مكتبية Electron'
+                    : lang === 'fr'
+                    ? 'Logiciels Bureau Electron'
+                    : 'Electron Desktop & Logiciel'}
                 </a>
               </li>
               <li>
                 <a href="#capabilities" className="hover:text-white transition-colors">
-                  {lang === 'en' ? 'Algerian DZD ERP & POS' : 'ERP DZD & Terminaux POS'}
+                  {lang === 'ar'
+                    ? 'نظام ERP ونقاط بيع بالدينار'
+                    : lang === 'fr'
+                    ? 'ERP DZD & Terminaux POS'
+                    : 'Algerian DZD ERP & POS'}
                 </a>
               </li>
               <li>
                 <a href="#ai-systems" className="hover:text-white transition-colors">
-                  {lang === 'en' ? 'AI WhatsApp Ordering Bots' : 'Bots WhatsApp Autonomes'}
+                  {lang === 'ar'
+                    ? 'روبوتات طلب واتساب ذكية'
+                    : lang === 'fr'
+                    ? 'Bots WhatsApp Autonomes'
+                    : 'AI WhatsApp Ordering Bots'}
                 </a>
               </li>
               <li>
                 <a href="#testimonials" className="hover:text-white transition-colors">
-                  {lang === 'en' ? 'Client Reviews & Proof' : 'Avis & Preuves Clients'}
+                  {lang === 'ar'
+                    ? 'توصيات العملاء والأدلة'
+                    : lang === 'fr'
+                    ? 'Avis & Preuves Clients'
+                    : 'Client Reviews & Proof'}
                 </a>
               </li>
               <li>
                 <a href="#faq" className="hover:text-white transition-colors">
-                  {lang === 'en' ? 'Enterprise AI FAQ' : 'FAQ Déploiements IA'}
+                  {lang === 'ar'
+                    ? 'الأسئلة الشائعة للذكاء الاصطناعي'
+                    : lang === 'fr'
+                    ? 'FAQ Déploiements IA'
+                    : 'Enterprise AI FAQ'}
                 </a>
               </li>
               <li>
-                <button onClick={onOpenConsultation} className="hover:text-white transition-colors text-left text-violet-400 font-semibold cursor-pointer">
-                  {lang === 'en' ? 'Book Discovery Call →' : 'Planifier un Rendez-vous →'}
+                <button
+                  onClick={onOpenConsultation}
+                  className="hover:text-white transition-colors text-left rtl:text-right text-violet-400 font-semibold cursor-pointer"
+                >
+                  {lang === 'ar'
+                    ? '← حجز مكالمة اكتشاف تقنية'
+                    : lang === 'fr'
+                    ? 'Planifier un Rendez-vous →'
+                    : 'Book Discovery Call →'}
                 </button>
               </li>
             </ul>
@@ -178,13 +216,13 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Bottom copyright & back to top */}
         <div className="pt-8 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-4 text-[11px] text-slate-500">
           <div>
-            © {new Date().getFullYear()} GHENA SYSTEMS. All rights reserved. Intellectual property transferred in full upon client delivery.
+            © {new Date().getFullYear()} GHENA SYSTEMS. All rights reserved. {lang === 'ar' ? 'الملكية الفكرية منقولة بالكامل للعميل فور التسليم.' : 'Intellectual property transferred in full upon client delivery.'}
           </div>
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-1.5 hover:text-slate-300 transition-colors"
+            className="flex items-center gap-1.5 hover:text-slate-300 transition-colors cursor-pointer"
           >
-            <span>{lang === 'en' ? 'Back to top' : 'Haut de page'}</span>
+            <span>{lang === 'ar' ? 'العودة للأعلى' : lang === 'fr' ? 'Haut de page' : 'Back to top'}</span>
             <ArrowUp className="w-3.5 h-3.5" />
           </button>
         </div>

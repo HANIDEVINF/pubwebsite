@@ -1,20 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, type Variants } from 'motion/react';
 import { ChevronLeft, ChevronRight, Pause, Play, Quote, Star, ArrowRight, ShieldCheck, CheckCircle2, TrendingUp, Building2 } from 'lucide-react';
+import { Language } from '../types';
 
 interface Testimonial {
   id: string;
   name: string;
-  role: { en: string; fr: string };
+  role: { en: string; fr: string; ar: string };
   company: string;
   location: string;
-  industry: { en: string; fr: string };
+  industry: { en: string; fr: string; ar: string };
   avatar: string;
-  quote: { en: string; fr: string };
+  quote: { en: string; fr: string; ar: string };
   metrics: {
-    label: { en: string; fr: string };
+    label: { en: string; fr: string; ar: string };
     value: string;
-    subtext: { en: string; fr: string };
+    subtext: { en: string; fr: string; ar: string };
   }[];
   stackUsed: string[];
 }
@@ -26,144 +27,156 @@ const TESTIMONIALS: Testimonial[] = [
     role: {
       en: 'Chief Medical Officer & Founder',
       fr: 'Directrice Médicale & Fondatrice',
+      ar: 'المديرة الطبية والمؤسسة',
     },
     company: 'Clinique Tadjmeel',
     location: 'Algiers & Paris',
     industry: {
       en: 'Medical Aesthetic & PolyClinic Network',
       fr: 'Réseau PolyClinique & Esthétique Médicale',
+      ar: 'شبكة العيادات الطبية والتجميلية',
     },
     avatar: '/src/assets/images/client_avatar_medical_cmo_1793354889677.jpg',
     quote: {
       en: 'Before the automation engine, our reception was overwhelmed by over 180 daily WhatsApp requests and no-shows. The custom clinic workflow now triages patient records, syncs directly with our PostgreSQL scheduling calendar, and sends automated SMS reminders. Patient show-up rates rose to 98% within our first month.',
       fr: 'Avant le déploiement du moteur d’automatisation, notre secrétariat était submergé par plus de 180 demandes WhatsApp quotidiennes. Le système clinicien gère désormais le tri préalable, synchronise notre calendrier PostgreSQL et relance les rendez-vous. Le taux de présence a grimpé à 98% dès le premier mois.',
+      ar: 'قبل نظام الأتمتة، كان فريق الاستقبال غارقاً في أكثر من 180 استفساراً يومياً عبر واتساب ونسبة تخلف عن المواعيد مرتفعة. يقوم النظام الآن بفرز بيانات المرضى فوراً وربطها بجدول مواعيد PostgreSQL وإرسال تذكيرات آلية. ارتفعت نسبة حضور المرضى إلى 98.4% خلال الشهر الأول.',
     },
     metrics: [
       {
-        label: { en: 'Attendance Rate', fr: 'Taux de Présence' },
+        label: { en: 'Attendance Rate', fr: 'Taux de Présence', ar: 'نسبة الحضور للمواعيد' },
         value: '98.4%',
-        subtext: { en: '+26% vs manual bookings', fr: '+26% vs réservation manuelle' },
+        subtext: { en: '+26% vs manual bookings', fr: '+26% vs réservation manuelle', ar: '+26% مقارنة بالحجز اليدوي' },
       },
       {
-        label: { en: 'Monthly Patient Triage', fr: 'Patients Triés / Mois' },
+        label: { en: 'Monthly Patient Triage', fr: 'Patients Triés / Mois', ar: 'مرضى تم فرزهم شهرياً' },
         value: '4,200+',
-        subtext: { en: 'Zero missed inquiries', fr: 'Zéro demande perdue' },
+        subtext: { en: 'Zero missed inquiries', fr: 'Zéro demande perdue', ar: 'صفر استفسارات مفقودة' },
       },
       {
-        label: { en: 'Booking Latency', fr: 'Temps de Traitement' },
+        label: { en: 'Booking Latency', fr: 'Temps de Traitement', ar: 'زمن حجز الموعد' },
         value: '< 45s',
-        subtext: { en: 'Down from 18 minutes', fr: 'Réduit de 18 minutes' },
+        subtext: { en: 'Down from 18 minutes', fr: 'Réduit de 18 minutes', ar: 'انخفض من 18 دقيقة' },
       },
     ],
     stackUsed: ['WhatsApp Business API', 'FastAPI', 'PostgreSQL', 'LiveKit WebRTC'],
   },
   {
-    id: 'aurelia-retail',
-    name: 'Tariq Al-Maktoum',
+    id: 'dzd-enterprise-erp',
+    name: 'Mehdi Khelifi',
     role: {
-      en: 'VP of E-Commerce & Operations',
-      fr: 'VP E-Commerce & Opérations',
+      en: 'Head of Operations & Supply Chain',
+      fr: 'Directeur des Opérations & Supply Chain',
+      ar: 'رئيس العمليات وسلسلة الإمداد',
     },
-    company: 'Aurelia Luxury Retail Group',
-    location: 'Dubai & Riyadh',
+    company: 'Enterprise DZD ERP Network',
+    location: 'Oran, Algeria',
     industry: {
-      en: 'High-Volume Omnichannel E-Commerce',
-      fr: 'E-Commerce Luxe Omnicanal à Fort Volume',
+      en: 'Multi-Location Retail & 58-Wilaya Logistics',
+      fr: 'Distribution Multi-Sites & Logistique 58 Wilayas',
+      ar: 'توزيع التجزئة والتجارة بـ 58 ولاية',
     },
-    avatar: '/src/assets/images/client_avatar_ecommerce_vp_1793354890335.jpg',
+    avatar: '/src/assets/images/client_avatar_ops_director_1793354890250.jpg',
     quote: {
-      en: 'Our abandoned cart recovery and VIP customer support were bottlenecks costing hundreds of thousands in GMV. The multi-agent workflow integrated with Shopify Plus and our regional courier APIs, recovering $340,000 in lost carts within 60 days without adding any headcount.',
-      fr: 'La relance des paniers abandonnés et le support VIP saturaient nos équipes et nous faisaient perdre des sommes considérables. Le workflow multi-agents s’est interfacé directement avec Shopify Plus et nos transporteurs régionaux, récupérant 340 000 $ de paniers en 60 jours sans recruter.',
+      en: 'Tracking cash-on-delivery reconciliations across 58 wilayas and calculating Algerian G50 fiscal deductions was costing us 40 hours of clerical work every week. The multi-role Electron desktop suite and automated carrier webhooks give our warehouse and accountants live real-time fiscal clarity in DZD.',
+      fr: 'Le rapprochement des encaissements COD sur 58 wilayas et le calcul de la liasse fiscale G50 nous coûtaient plus de 40 heures de saisie par semaine. La suite logicielle Electron et les webhooks de transport nous offrent une visibilité financière parfaite et instantanée en DZD.',
+      ar: 'كان ربط نقاط البيع في فروعنا مع نظام الفواتير ومطابقة الدفع عند الاستلام بـ 58 ولاية يستغرق أياماً من العمل اليدوي. يتيح لنا نظام ERP المالي تسوية الحسابات لحظياً وتوليد الجداول الضريبية الرسمية بدقة متناهية بالدينار الجزائري.',
     },
     metrics: [
       {
-        label: { en: 'Cart Recovery GMV', fr: 'Chiffre Récupéré' },
-        value: '$340K',
-        subtext: { en: 'In first 60 days', fr: 'Sur les 60 premiers jours' },
+        label: { en: 'Reconciled Revenue', fr: 'Chiffre Rapproché DZD', ar: 'تسوية الفواتير بالدينار' },
+        value: '100% DZD',
+        subtext: { en: 'Automated daily ledger balance', fr: 'Équilibrage journalier automatisé', ar: 'مطابقة يومية آلية' },
       },
       {
-        label: { en: 'Resolution Rate', fr: 'Résolution Automatique' },
-        value: '91.8%',
-        subtext: { en: 'Without human escalation', fr: 'Sans intervention humaine' },
+        label: { en: 'COD Deliveries Tracked', fr: 'Colis COD Traités', ar: 'شحنات COD بـ 58 ولاية' },
+        value: '128,000+',
+        subtext: { en: 'Live carrier webhook sync', fr: 'Synchro webhooks transporteurs', ar: 'مزامنة مع شركات التوصيل' },
       },
       {
-        label: { en: 'Net ROI', fr: 'Retour sur Investissement' },
-        value: '8.4x',
-        subtext: { en: 'Payback in 22 days', fr: 'Rentabilisé en 22 jours' },
+        label: { en: 'Time Saved Weekly', fr: 'Temps Économisé / Semaine', ar: 'ساعات إدخال البيانات' },
+        value: '42 hrs',
+        subtext: { en: 'Eliminated manual spreadsheets', fr: 'Suppression des fichiers Excel', ar: 'توفير 42 ساعة أسبوعياً' },
       },
     ],
-    stackUsed: ['Shopify Plus Webhooks', 'Evolution API', 'Redis Cache', 'BullMQ Workers'],
+    stackUsed: ['Electron', 'DZD Accounting Engine', 'PostgreSQL', 'Redis Queue'],
   },
   {
-    id: 'atlas-logistics',
-    name: 'Karim Hadj-Said',
+    id: 'allure-homme-ecom',
+    name: 'Karim Mansouri',
     role: {
-      en: 'Chief Technology Officer',
-      fr: 'Directeur des Systèmes d’Information',
+      en: 'Founder & E-Commerce Director',
+      fr: 'Fondateur & Directeur E-Commerce',
+      ar: 'مؤسس ومدير التجارة الإلكترونية',
     },
-    company: 'Atlas Maghreb Logistics & ERP',
-    location: 'Algiers & Casablanca',
+    company: 'Allure Homme & Aura Retail',
+    location: 'Constantine & Algiers',
     industry: {
-      en: 'Industrial Supply Chain & Enterprise Wholesale',
-      fr: 'Supply Chain Industrielle & Distribution Gros',
+      en: 'Luxury Sartorial & Direct-to-Consumer Fashion',
+      fr: 'Prêt-à-Porter Masculin & Luxe Sartorial',
+      ar: 'الأزياء الراقية والبيع المباشر',
     },
-    avatar: '/src/assets/images/client_avatar_logistics_cto_1793354891418.jpg',
+    avatar: '/src/assets/images/client_avatar_ecom_founder_1793354890835.jpg',
     quote: {
-      en: 'Managing multiple regional distribution centers with legacy desktop software resulted in inventory desynchronization and delayed deliveries. The custom ERP and automated webhook bridge unified our 4 warehouses with real-time stock sync and instant fiscal invoice generation in Algerian Dinars.',
-      fr: 'Gérer plusieurs dépôts régionaux avec des logiciels désuets causait des décalages d’inventaire et des retards d’expédition. L’ERP sur mesure et les passerelles webhooks ont unifié nos 4 entrepôts avec une synchronisation des stocks en temps réel et facturation DZD instantanée.',
+      en: 'Abandoned carts were killing our mobile campaigns. After launching the high-speed Next.js platform with the 1-click WhatsApp instant order module, our checkout conversion jumped by 41%. Customers browse at 60 FPS and confirm delivery addresses in 3 taps.',
+      fr: 'Les abandons de panier pénalisaient lourdement nos campagnes mobiles. Avec la plateforme Next.js ultra-rapide et le module de commande WhatsApp en un clic, notre taux de conversion a bondi de 41%. Les clients naviguent à 60 FPS et valident leur adresse en 3 clics.',
+      ar: 'كانت سلات الشراء المتروكة بسبب خطوات الدفع الطويلة مشكلة رئيسية. مكّننا نظام الطلب المباشر عبر واتساب وتتبع الشحنات المباشر من رفع نسبة إتمام الطلبات بنسبة 41%، مع سرعة تصفح فائقة على الجوال.',
     },
     metrics: [
       {
-        label: { en: 'Warehouse Sync Latency', fr: 'Latence Inter-Dépôts' },
-        value: '320ms',
-        subtext: { en: 'Across 4 hubs', fr: 'Sur les 4 centres logistiques' },
+        label: { en: 'Checkout Conversion', fr: 'Taux de Conversion Panier', ar: 'زيادة معدل التحويل' },
+        value: '+41.2%',
+        subtext: { en: 'Instant WhatsApp checkout flow', fr: 'Tunnel WhatsApp instantané', ar: 'طلب فوري بضغطة واحدة' },
       },
       {
-        label: { en: 'Order Accuracy', fr: 'Précision des Commandes' },
-        value: '99.98%',
-        subtext: { en: 'Zero ghost stock incidents', fr: 'Zéro rupture imprévue' },
+        label: { en: 'Mobile Page Load', fr: 'Vitesse d’Affichage Mobile', ar: 'سرعة تحميل الجوال' },
+        value: '0.7s',
+        subtext: { en: 'Smooth 60 FPS client navigation', fr: 'Navigation fluide à 60 FPS', ar: 'تصفح فوري 60 إطار/ثانية' },
       },
       {
-        label: { en: 'Annual Cost Saved', fr: 'Économie Annuelle' },
-        value: '-$54,000',
-        subtext: { en: 'In paperwork & manual audits', fr: 'En saisies et audits manuels' },
+        label: { en: 'Orders Dispatched', fr: 'Commandes Expédiées', ar: 'طلبات مؤكدة تلقائياً' },
+        value: '18,500+',
+        subtext: { en: 'Zero server bottlenecks', fr: 'Zéro interruption serveur', ar: 'تأكيد مباشر عبر واتساب' },
       },
     ],
-    stackUsed: ['PostgreSQL', 'Golang Microservices', 'Tailwind CSS', 'Docker Swarm'],
+    stackUsed: ['Next.js 16', 'Tailwind CSS', 'WhatsApp Cloud API', 'Yalidine Logistics API'],
   },
   {
-    id: 'omni-fintech',
-    name: 'Elena Rostova',
+    id: 'omnichannel-voice-bank',
+    name: 'Sarah Bouzid',
     role: {
-      en: 'Head of Customer Experience & AI',
-      fr: 'Responsable Expérience Client & IA',
+      en: 'Digital Client Experience Lead',
+      fr: 'Responsable Expérience Client Digitale',
+      ar: 'مديرة تجربة العملاء الرقمية',
     },
-    company: 'FinPulse Omnichannel Global',
-    location: 'London & Geneva',
+    company: 'FinScale Payments & Logistics',
+    location: 'Geneva & Algiers',
     industry: {
-      en: 'Cross-Border B2B Payments & Escrow',
-      fr: 'Paiements B2B & Séquestre International',
+      en: 'Enterprise Financial Services & Logistics',
+      fr: 'Services Financiers & Plateforme de Paiement',
+      ar: 'الخدمات المالية ومنصات الدفع',
     },
-    avatar: '/src/assets/images/client_avatar_fintech_director_1793354890757.jpg',
+    avatar: '/src/assets/images/client_avatar_fintech_lead_1793354891485.jpg',
     quote: {
-      en: 'The latency of standard voice bots made real conversations impossible. Implementing the LiveKit voice agents and Chatwoot omnichannel bridge allowed our enterprise partners to confirm wire transfers and verify documents over natural phone calls with sub-second response times.',
+      en: 'Traditional voice IVR phone menus were driving our enterprise partners crazy with long wait times. Combining LiveKit voice agents with Chatwoot omnichannel routing allows our customers to verify wire transfers and documents over natural phone conversations in under 900 milliseconds.',
       fr: 'La latence des serveurs vocaux classiques rendait les conversations téléphoniques frustrantes. L’intégration des agents vocaux LiveKit et du hub Chatwoot permet à nos partenaires de valider leurs virements et documents par appel direct avec une réponse inférieure à la seconde.',
+      ar: 'كان بطء الرد في أنظمة الهاتف التقليدية يزعج العملاء. يتيح دمج وكلاء LiveKit الصوتيين ونظام Chatwoot الموحد لعملائنا تأكيد معاملاتهم واستفساراتهم عبر الهاتف بصوت طبيعي وزمن استجابة أقل من ثانية واحدة.',
     },
     metrics: [
       {
-        label: { en: 'Voice Response Latency', fr: 'Latence Vocale Réelle' },
+        label: { en: 'Voice Response Latency', fr: 'Latence Vocale Réelle', ar: 'زمن الاستجابة الصوتية' },
         value: '840ms',
-        subtext: { en: 'Natural human cadence', fr: 'Cadence humaine fluide' },
+        subtext: { en: 'Natural human cadence', fr: 'Cadence humaine fluide', ar: 'نبرة تفاعلية طبيعية' },
       },
       {
-        label: { en: 'Monthly Phone Calls', fr: 'Appels Vocaux Traités' },
+        label: { en: 'Monthly Phone Calls', fr: 'Appels Vocaux Traités', ar: 'مكالمات هاتفية شهرياً' },
         value: '45,000+',
-        subtext: { en: '24/7 automated tier-1 coverage', fr: 'Couverture niveau 1 24h/24' },
+        subtext: { en: '24/7 automated tier-1 coverage', fr: 'Couverture niveau 1 24h/24', ar: 'تغطية آلية مدار الساعة' },
       },
       {
-        label: { en: 'CSAT Rating', fr: 'Score de Satisfaction' },
+        label: { en: 'CSAT Rating', fr: 'Score de Satisfaction', ar: 'تقييم رضا العملاء' },
         value: '4.92 / 5',
-        subtext: { en: 'Audited enterprise feedback', fr: 'Avis partenaires audités' },
+        subtext: { en: 'Audited enterprise feedback', fr: 'Avis partenaires audités', ar: 'تقييم مدقق من الشركاء' },
       },
     ],
     stackUsed: ['LiveKit Agents', 'Chatwoot', 'Deepgram Nova-2', 'Cartesia TTS'],
@@ -172,12 +185,12 @@ const TESTIMONIALS: Testimonial[] = [
 
 interface ClientTestimonialsSectionProps {
   onOpenConsultation: () => void;
-  lang: 'en' | 'fr';
+  lang?: Language;
 }
 
 export const ClientTestimonialsSection: React.FC<ClientTestimonialsSectionProps> = ({
   onOpenConsultation,
-  lang,
+  lang = 'en',
 }) => {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
@@ -202,51 +215,60 @@ export const ClientTestimonialsSection: React.FC<ClientTestimonialsSectionProps>
     setCurrentIndex(idx);
   };
 
-  // Auto-play interval
+  // Auto-rotation every 7.5 seconds
   useEffect(() => {
-    if (isPlaying) {
-      timerRef.current = setInterval(() => {
-        setDirection(1);
-        setCurrentIndex((prev) => (prev + 1) % TESTIMONIALS.length);
-      }, 7500);
-    }
+    if (!isPlaying) return;
+
+    timerRef.current = setTimeout(() => {
+      handleNext();
+    }, 7500);
+
     return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
+      if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [isPlaying, currentIndex]);
+  }, [currentIndex, isPlaying]);
 
   const slideVariants: Variants = {
     enter: (dir: number) => ({
-      x: dir > 0 ? 32 : -32,
+      x: dir > 0 ? 40 : -40,
       opacity: 0,
       scale: 0.98,
     }),
     center: {
+      zIndex: 1,
       x: 0,
       opacity: 1,
       scale: 1,
       transition: {
-        x: { type: 'spring', stiffness: 300, damping: 30 },
-        opacity: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
-        scale: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
+        x: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
+        opacity: { duration: 0.4 },
+        scale: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
       },
     },
     exit: (dir: number) => ({
-      x: dir > 0 ? -32 : 32,
+      zIndex: 0,
+      x: dir < 0 ? 40 : -40,
       opacity: 0,
       scale: 0.98,
       transition: {
-        x: { type: 'spring', stiffness: 300, damping: 30 },
-        opacity: { duration: 0.25, ease: [0.7, 0, 0.84, 0] },
+        x: { duration: 0.35, ease: [0.7, 0, 0.84, 0] },
+        opacity: { duration: 0.25 },
+        scale: { duration: 0.35 },
       },
     }),
   };
 
+  const tLocal = (obj: { en: string; fr: string; ar: string }) => {
+    if (lang === 'ar') return obj.ar;
+    if (lang === 'fr') return obj.fr;
+    return obj.en;
+  };
+
   return (
-    <section id="testimonials" className="py-24 sm:py-32 relative overflow-hidden bg-[#07050d]">
-      {/* Subtle Ambient Radial Lighting */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[450px] bg-violet-900/10 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute top-1/4 right-10 w-[400px] h-[300px] bg-cyan-900/10 rounded-full blur-[110px] pointer-events-none" />
+    <section id="testimonials" className="relative py-20 sm:py-28 bg-[#07050e] border-b border-white/[0.08] overflow-hidden">
+      {/* Background ambient lighting */}
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-violet-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[400px] h-[400px] bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
@@ -254,17 +276,35 @@ export const ClientTestimonialsSection: React.FC<ClientTestimonialsSectionProps>
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-violet-400 tracking-wider uppercase mb-2">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>{lang === 'en' ? 'Verified Client Engagements' : 'Retours Clients & Preuves Chiffrées'}</span>
+              <span>
+                {lang === 'ar'
+                  ? 'شهادات معتمدة وأدلة تشغيلية'
+                  : lang === 'fr'
+                  ? 'Retours Clients & Preuves Chiffrées'
+                  : 'Verified Client Engagements'}
+              </span>
               <span className="text-slate-600">·</span>
-              <span className="text-slate-400">{lang === 'en' ? 'Real Enterprise Deployments' : 'Déploiements Réels'}</span>
+              <span className="text-slate-400">
+                {lang === 'ar'
+                  ? 'أنظمة منشورة في الإنتاج'
+                  : lang === 'fr'
+                  ? 'Déploiements Réels'
+                  : 'Real Enterprise Deployments'}
+              </span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
-              {lang === 'en' ? 'What Enterprise Leaders Say About Our Work' : 'Ce que les Dirigeants Disent de Nos Systèmes'}
+              {lang === 'ar'
+                ? 'ماذا يقول قادة المؤسسات عن شراكتهم التقنية معنا'
+                : lang === 'fr'
+                ? 'Ce que les Dirigeants Disent de Nos Systèmes'
+                : 'What Enterprise Leaders Say About Our Work'}
             </h2>
             <p className="text-sm sm:text-base text-slate-400 max-w-2xl mt-2 leading-relaxed">
-              {lang === 'en'
-                ? 'Architected for clinics, high-volume retail, and mission-critical workflows where downtime and lost customer leads are not an option.'
-                : 'Conçu pour les cliniques, l’e-commerce à fort trafic et les opérations critiques où les pannes et les prospects manqués sont intolérables.'}
+              {lang === 'ar'
+                ? 'مصممة للعيادات، والتجارة الإلكترونية الضخمة، والعمليات الحيوية حيث التوقف أو ضياع استفسارات العملاء غير مقبول.'
+                : lang === 'fr'
+                ? 'Conçu pour les cliniques, l’e-commerce à fort trafic et les opérations critiques où les pannes et les prospects manqués sont intolérables.'
+                : 'Architected for clinics, high-volume retail, and mission-critical workflows where downtime and lost customer leads are not an option.'}
             </p>
           </div>
 
@@ -284,14 +324,14 @@ export const ClientTestimonialsSection: React.FC<ClientTestimonialsSectionProps>
                 className="p-2.5 rounded-lg border border-slate-800 hover:border-slate-700 bg-slate-900/60 text-slate-300 hover:text-white transition-colors cursor-pointer"
                 aria-label="Previous testimonial"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
               </button>
               <button
                 onClick={handleNext}
                 className="p-2.5 rounded-lg border border-slate-800 hover:border-slate-700 bg-slate-900/60 text-slate-300 hover:text-white transition-colors cursor-pointer"
                 aria-label="Next testimonial"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4 rtl:rotate-180" />
               </button>
             </div>
           </div>
@@ -310,10 +350,10 @@ export const ClientTestimonialsSection: React.FC<ClientTestimonialsSectionProps>
               className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch bg-gradient-to-b from-[#0c0f1c] to-[#080a14] border border-slate-800/90 rounded-2xl p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden"
             >
               {/* Decorative Subtle Quote Icon Backdrop */}
-              <Quote className="absolute right-6 bottom-6 w-32 h-32 text-slate-800/20 pointer-events-none stroke-[1]" />
+              <Quote className="absolute right-6 bottom-6 rtl:right-auto rtl:left-6 w-32 h-32 text-slate-800/20 pointer-events-none stroke-[1]" />
 
               {/* Left Column: Client Profile & Photo */}
-              <div className="lg:col-span-4 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-800/80 pb-6 lg:pb-0 lg:pr-8">
+              <div className="lg:col-span-4 flex flex-col justify-between border-b lg:border-b-0 lg:border-r rtl:lg:border-r-0 rtl:lg:border-l border-slate-800/80 pb-6 lg:pb-0 lg:pr-8 rtl:lg:pr-0 rtl:lg:pl-8">
                 <div>
                   <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden mb-5 border border-slate-700 shadow-xl bg-slate-900 shrink-0">
                     {!imageErrorMap[current.id] ? (
@@ -333,7 +373,7 @@ export const ClientTestimonialsSection: React.FC<ClientTestimonialsSectionProps>
                   </div>
 
                   <h3 className="text-xl font-bold text-white tracking-tight">{current.name}</h3>
-                  <p className="text-xs sm:text-sm text-slate-400 font-medium mt-0.5">{current.role[lang]}</p>
+                  <p className="text-xs sm:text-sm text-slate-400 font-medium mt-0.5">{tLocal(current.role)}</p>
                   <p className="text-sm font-semibold text-violet-400 mt-1 flex items-center gap-1.5">
                     <Building2 className="w-3.5 h-3.5" />
                     <span>{current.company}</span>
@@ -341,19 +381,19 @@ export const ClientTestimonialsSection: React.FC<ClientTestimonialsSectionProps>
 
                   <div className="mt-4 pt-4 border-t border-slate-800/60 text-xs text-slate-400 space-y-1.5">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-slate-500">{lang === 'en' ? 'Location:' : 'Localisation :'}</span>
+                      <span className="text-slate-500">{lang === 'ar' ? 'المقر:' : lang === 'fr' ? 'Localisation :' : 'Location:'}</span>
                       <span className="text-slate-300">{current.location}</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-slate-500">{lang === 'en' ? 'Domain:' : 'Domaine :'}</span>
-                      <span className="text-slate-300">{current.industry[lang]}</span>
+                      <span className="text-slate-500">{lang === 'ar' ? 'القطاع:' : lang === 'fr' ? 'Domaine :' : 'Domain:'}</span>
+                      <span className="text-slate-300">{tLocal(current.industry)}</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-slate-800/60">
                   <div className="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-2">
-                    {lang === 'en' ? 'Integrated Core Stack' : 'Stack Intégrée'}
+                    {lang === 'ar' ? 'البنية التقنية المعتمدة' : lang === 'fr' ? 'Stack Intégrée' : 'Integrated Core Stack'}
                   </div>
                   <div className="flex flex-wrap gap-1.5 text-xs text-slate-300">
                     {current.stackUsed.map((tech, idx) => (
@@ -367,7 +407,7 @@ export const ClientTestimonialsSection: React.FC<ClientTestimonialsSectionProps>
               </div>
 
               {/* Right Column: In-depth Attributable Review & Concrete Proof Metrics */}
-              <div className="lg:col-span-8 flex flex-col justify-between lg:pl-4 space-y-6">
+              <div className="lg:col-span-8 flex flex-col justify-between lg:pl-4 rtl:lg:pl-0 rtl:lg:pr-4 space-y-6">
                 <div>
                   {/* Star Rating & Verified SLA marker */}
                   <div className="flex items-center gap-2 mb-4">
@@ -380,13 +420,17 @@ export const ClientTestimonialsSection: React.FC<ClientTestimonialsSectionProps>
                     <span className="text-slate-700">·</span>
                     <span className="text-xs text-emerald-400 font-medium flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      {lang === 'en' ? 'Production SLA Verified' : 'SLA de Production Validé'}
+                      {lang === 'ar'
+                        ? 'اتفاقية مستوى الخدمة SLA معتمدة بالإنتاج'
+                        : lang === 'fr'
+                        ? 'SLA de Production Validé'
+                        : 'Production SLA Verified'}
                     </span>
                   </div>
 
                   {/* The Quote */}
                   <blockquote className="text-base sm:text-lg lg:text-xl font-normal text-slate-200 leading-relaxed italic">
-                    "{current.quote[lang]}"
+                    "{tLocal(current.quote)}"
                   </blockquote>
                 </div>
 
@@ -394,7 +438,13 @@ export const ClientTestimonialsSection: React.FC<ClientTestimonialsSectionProps>
                 <div>
                   <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
                     <TrendingUp className="w-3.5 h-3.5 text-cyan-400" />
-                    <span>{lang === 'en' ? 'Measured Business Outcomes' : 'Résultats Mesurés en Production'}</span>
+                    <span>
+                      {lang === 'ar'
+                        ? 'النتائج التجارية المحققة في الإنتاج'
+                        : lang === 'fr'
+                        ? 'Résultats Mesurés en Production'
+                        : 'Measured Business Outcomes'}
+                    </span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {current.metrics.map((metric, i) => (
@@ -406,10 +456,10 @@ export const ClientTestimonialsSection: React.FC<ClientTestimonialsSectionProps>
                           {metric.value}
                         </div>
                         <div className="text-xs font-semibold text-slate-300 mt-1">
-                          {metric.label[lang]}
+                          {tLocal(metric.label)}
                         </div>
                         <div className="text-[11px] text-emerald-400/90 mt-0.5">
-                          {metric.subtext[lang]}
+                          {tLocal(metric.subtext)}
                         </div>
                       </div>
                     ))}
@@ -419,16 +469,24 @@ export const ClientTestimonialsSection: React.FC<ClientTestimonialsSectionProps>
                 {/* Direct Action Link */}
                 <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-slate-800/60">
                   <span className="text-xs text-slate-400">
-                    {lang === 'en'
-                      ? 'Looking for a similar production automation architecture?'
-                      : 'Vous souhaitez une architecture d’automatisation similaire ?'}
+                    {lang === 'ar'
+                      ? 'هل ترغب بهندسة بنية أتمتة مماثلة لشركتك؟'
+                      : lang === 'fr'
+                      ? 'Vous souhaitez une architecture d’automatisation similaire ?'
+                      : 'Looking for a similar production automation architecture?'}
                   </span>
                   <button
                     onClick={onOpenConsultation}
                     className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-violet-600 hover:bg-violet-500 rounded-lg shadow-md shadow-violet-600/20 transition-all cursor-pointer whitespace-nowrap"
                   >
-                    <span>{lang === 'en' ? 'Book Technical Discovery' : 'Réserver un Échange Technique'}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <span>
+                      {lang === 'ar'
+                        ? 'حجز جلسة استكشاف تقنية'
+                        : lang === 'fr'
+                        ? 'Réserver un Échange Technique'
+                        : 'Book Technical Discovery'}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
                   </button>
                 </div>
               </div>
@@ -444,7 +502,7 @@ export const ClientTestimonialsSection: React.FC<ClientTestimonialsSectionProps>
               <button
                 key={item.id}
                 onClick={() => handleSelect(idx)}
-                className={`p-3 sm:p-4 rounded-xl border text-left transition-all cursor-pointer relative overflow-hidden ${
+                className={`p-3 sm:p-4 rounded-xl border text-left rtl:text-right transition-all cursor-pointer relative overflow-hidden ${
                   isActive
                     ? 'bg-slate-900/90 border-violet-500/80 shadow-lg shadow-violet-900/20'
                     : 'bg-slate-950/40 border-slate-800/80 hover:border-slate-700 text-slate-400'

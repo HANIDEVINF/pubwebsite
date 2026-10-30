@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
-import { PortfolioProject, ServiceCategory } from '../types';
+import { PortfolioProject, ServiceCategory, Language } from '../types';
 import { ExternalLink, Github, Star, CheckCircle2, ArrowRight, Eye, Monitor, Smartphone, Maximize2, X } from 'lucide-react';
 
 interface PortfolioSectionProps {
   projects: PortfolioProject[];
   onOpenGitHubModal: () => void;
   onOpenConsultation: () => void;
-  lang: 'en' | 'fr';
+  lang?: Language;
 }
 
 export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
   projects,
   onOpenGitHubModal,
   onOpenConsultation,
-  lang,
+  lang = 'en',
 }) => {
   const [activeCategory, setActiveCategory] = useState<ServiceCategory>('all');
   const [previewProject, setPreviewProject] = useState<PortfolioProject | null>(null);
@@ -27,15 +27,15 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
   const getCategoryLabel = (cat: ServiceCategory) => {
     switch (cat) {
       case 'all':
-        return lang === 'en' ? 'All Live Deliverables' : 'Toutes les Réalisations';
+        return lang === 'ar' ? 'جميع الأعمال والأنظمة' : lang === 'fr' ? 'Toutes les Réalisations' : 'All Live Deliverables';
       case 'websites':
-        return lang === 'en' ? 'Websites & E-Commerce' : 'Sites Web & E-Commerce';
+        return lang === 'ar' ? 'مواقع وتجارة إلكترونية' : lang === 'fr' ? 'Sites Web & E-Commerce' : 'Websites & E-Commerce';
       case 'logiciel':
-        return lang === 'en' ? 'Enterprise Logiciel & ERP' : 'Logiciels & ERP';
+        return lang === 'ar' ? 'برمجيات مؤسسات وERP' : lang === 'fr' ? 'Logiciels & ERP' : 'Enterprise Logiciel & ERP';
       case 'mobile':
-        return lang === 'en' ? 'Mobile Storefronts' : 'Boutiques Mobiles';
+        return lang === 'ar' ? 'متاجر وتطبيقات جوال' : lang === 'fr' ? 'Boutiques Mobiles' : 'Mobile Storefronts';
       case 'ai-automation':
-        return lang === 'en' ? 'AI Automations' : 'Automatisations IA';
+        return lang === 'ar' ? 'أنظمة أتمتة الذكاء' : lang === 'fr' ? 'Automatisations IA' : 'AI Automations';
       default:
         return cat;
     }
@@ -48,18 +48,28 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
             <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-violet-400 uppercase mb-3">
-              <span>01. Production Case Studies</span>
+              <span>01. {lang === 'ar' ? 'دراسات الحالة للمشاريع' : 'Production Case Studies'}</span>
               <span aria-hidden="true" className="text-slate-600">·</span>
-              <span>{lang === 'en' ? 'Real Client Systems' : 'Systèmes Déployés en Production'}</span>
+              <span>
+                {lang === 'ar'
+                  ? 'أنظمة حقيقية منشورة للعملاء'
+                  : lang === 'fr'
+                  ? 'Systèmes Déployés en Production'
+                  : 'Real Client Systems'}
+              </span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white text-balance">
-              {lang === 'en'
-                ? 'Client Websites, Multi-Role Logiciel & E-Commerce Platforms'
-                : 'Sites Web Clients, Logiciels Métier & Plateformes E-Commerce'}
+              {lang === 'ar'
+                ? 'مواقع العملاء، برمجيات المؤسسات ومنصات التجارة الرقمية'
+                : lang === 'fr'
+                ? 'Sites Web Clients, Logiciels Métier & Plateformes E-Commerce'
+                : 'Client Websites, Multi-Role Logiciel & E-Commerce Platforms'}
             </h2>
             <p className="mt-4 text-base text-slate-300">
-              {lang === 'en'
-                ? 'Explore our commercial software and web engineering track record. From medical clinic platforms (Tadjmeel) to Algerian multi-role ERP suites in DZD and sartorial luxury retail.'
+              {lang === 'ar'
+                ? 'استكشف سجل إنجازاتنا البرمجية الميدانية، من منصة عيادات تجميل كلينيكا إلى أنظمة ERP بالدينار الجزائري وتطبيقات التجارة الفاخرة.'
+                : lang === 'fr'
+                ? 'Explorez nos réalisations réelles : de la plateforme médicale Tadjmeel Clinica aux suites logicielles ERP algériennes en DZD et boutiques de luxe.'
                 : 'Explorez nos réalisations réelles : de la plateforme médicale Tadjmeel Clinica aux suites logicielles ERP algériennes en DZD et boutiques de luxe.'}
             </p>
           </div>
@@ -68,10 +78,16 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
           <div className="flex items-center gap-3 shrink-0">
             <button
               onClick={onOpenGitHubModal}
-              className="px-4 py-3 text-xs sm:text-sm font-semibold text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] hover:border-violet-500/50 rounded-xl transition-all flex items-center gap-2.5 shadow-sm"
+              className="px-4 py-3 text-xs sm:text-sm font-semibold text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] hover:border-violet-500/50 rounded-xl transition-all flex items-center gap-2.5 shadow-sm cursor-pointer"
             >
               <Github className="w-4 h-4 text-white" />
-              <span>{lang === 'en' ? 'Sync From HANIDEVINF GitHub' : 'Synchroniser Depuis GitHub'}</span>
+              <span>
+                {lang === 'ar'
+                  ? 'مزامنة من مستودعات GitHub'
+                  : lang === 'fr'
+                  ? 'Synchroniser Depuis GitHub'
+                  : 'Sync From HANIDEVINF GitHub'}
+              </span>
             </button>
           </div>
         </div>

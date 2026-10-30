@@ -18,12 +18,13 @@ import {
 } from 'lucide-react';
 import { HERO_AI_INTERFACE, SHOWCASE_TADJMEEL, SHOWCASE_ERP_DZD } from '../data/agencyData';
 import { HeroParticles } from './HeroParticles';
+import { Language } from '../types';
 
 interface HeroSectionProps {
   onOpenConsultation: () => void;
   onOpenGitHubModal: () => void;
   onOpenEstimator: () => void;
-  lang: 'en' | 'fr';
+  lang?: Language;
 }
 
 type HeroScenario = 'clinic' | 'ecom' | 'voice-phone';
@@ -32,7 +33,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenConsultation,
   onOpenGitHubModal,
   onOpenEstimator,
-  lang,
+  lang = 'en',
 }) => {
   const [activeScenario, setActiveScenario] = useState<HeroScenario>('clinic');
   const [isPlayingAudio, setIsPlayingAudio] = useState<boolean>(false);
@@ -52,18 +53,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-violet-950/60 border border-violet-700/60 text-xs font-mono text-violet-300 shadow-lg shadow-violet-900/20">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="font-bold">
-              {lang === 'en'
-                ? 'PRODUCTION-READY SYSTEMS FOR BUSINESSES'
-                : 'SYSTÈMES DE PRODUCTION POUR ENTREPRISES'}
+              {lang === 'ar'
+                ? 'أنظمة إنتاجية مؤسسية جاهزة للشركات'
+                : lang === 'fr'
+                ? 'SYSTÈMES DE PRODUCTION POUR ENTREPRISES'
+                : 'PRODUCTION-READY SYSTEMS FOR BUSINESSES'}
             </span>
           </div>
 
           <div className="hidden md:flex items-center gap-3 text-xs font-mono text-slate-400">
-            <span>Bespoke Codebase</span>
+            <span>{lang === 'ar' ? 'شيفرة برمجية مخصصة' : 'Bespoke Codebase'}</span>
             <span aria-hidden="true" className="text-slate-700">·</span>
-            <span>Zero Vendor Lock</span>
+            <span>{lang === 'ar' ? 'بدون احتكار تقني' : 'Zero Vendor Lock'}</span>
             <span aria-hidden="true" className="text-slate-700">·</span>
-            <span className="text-emerald-400">100% Client Ownership</span>
+            <span className="text-emerald-400">{lang === 'ar' ? 'ملكية 100% للعميل' : '100% Client Ownership'}</span>
           </div>
         </div>
 
@@ -72,15 +75,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* Left Column (6 cols): The Pitch */}
           <div className="lg:col-span-6 space-y-6">
             <h1 className="text-3xl sm:text-5xl lg:text-[3.6rem] font-extrabold tracking-tight text-white leading-[1.12] text-balance">
-              {lang === 'en' ? (
+              {lang === 'ar' ? (
                 <>
-                  We Build Websites, Custom Logiciel &{' '}
+                  نبني مواقع الويب، البرمجيات المخصصة و{' '}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-indigo-300 to-emerald-400">
-                    Autonomous AI Systems
+                    أنظمة الذكاء الاصطناعي الذاتية
                   </span>{' '}
-                  That Run Your Business.
+                  التي تقود أعمالك بكفاءة فائقة.
                 </>
-              ) : (
+              ) : lang === 'fr' ? (
                 <>
                   Nous Créons des Sites Web, Logiciels Métier &{' '}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-indigo-300 to-emerald-400">
@@ -88,18 +91,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </span>{' '}
                   qui Pilotent Vos Opérations.
                 </>
+              ) : (
+                <>
+                  We Build Websites, Custom Logiciel &{' '}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-indigo-300 to-emerald-400">
+                    Autonomous AI Systems
+                  </span>{' '}
+                  That Run Your Business.
+                </>
               )}
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
-              {lang === 'en'
-                ? 'From aesthetic clinics to nationwide e-commerce brands, we engineer high-converting web platforms, tailor-made desktop logiciel, and 24/7 AI agents that answer WhatsApp, Instagram, and phone calls in under 3 seconds.'
-                : 'Des cliniques médicales aux marques e-commerce nationales, nous concevons des plateformes web haute conversion, des logiciels bureau sur-mesure et des agents IA 24/7 qui répondent sur WhatsApp, Instagram et par téléphone en moins de 3 secondes.'}
+              {lang === 'ar'
+                ? 'من العيادات الطبية إلى كبرى العلامات التجارية بـ 58 ولاية، نقوم بهندسة منصات ويب عالية التحويل، وبرمجيات مكتبية مخصصة، ووكلاء ذكاء اصطناعي يعملون 24/7 للرد على واتساب، إنستغرام، والمكالمات الهاتفية في أقل من 3 ثوانٍ.'
+                : lang === 'fr'
+                ? 'Des cliniques médicales aux marques e-commerce nationales, nous concevons des plateformes web haute conversion, des logiciels bureau sur-mesure et des agents IA 24/7 qui répondent sur WhatsApp, Instagram et par téléphone en moins de 3 secondes.'
+                : 'From aesthetic clinics to nationwide e-commerce brands, we engineer high-converting web platforms, tailor-made desktop logiciel, and 24/7 AI agents that answer WhatsApp, Instagram, and phone calls in under 3 seconds.'}
             </p>
 
             {/* Live Client Badges */}
             <div className="pt-1 flex flex-wrap items-center gap-2 text-xs font-mono">
-              <span className="text-slate-400">Deployed for:</span>
+              <span className="text-slate-400">{lang === 'ar' ? 'منشور لصالح:' : 'Deployed for:'}</span>
               <a
                 href="https://hanidevinf.github.io/clinicatajmeel/"
                 target="_blank"
@@ -135,18 +148,30 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="pt-3 flex flex-wrap items-center gap-4">
               <button
                 onClick={onOpenConsultation}
-                className="px-6 py-4 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 rounded-xl transition-all shadow-xl shadow-violet-600/30 flex items-center gap-2 hover:scale-102"
+                className="px-6 py-4 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 rounded-xl transition-all shadow-xl shadow-violet-600/30 flex items-center gap-2 hover:scale-102 cursor-pointer"
               >
-                <span>{lang === 'en' ? 'Book Technical Consultation' : 'Prendre Rendez-vous Technique'}</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>
+                  {lang === 'ar'
+                    ? 'حجز جلسة استشارة تقنية'
+                    : lang === 'fr'
+                    ? 'Prendre Rendez-vous Technique'
+                    : 'Book Technical Consultation'}
+                </span>
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </button>
 
               <button
                 onClick={onOpenEstimator}
-                className="px-5 py-4 text-xs sm:text-sm font-semibold text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] hover:border-white/[0.2] rounded-xl transition-all flex items-center gap-2"
+                className="px-5 py-4 text-xs sm:text-sm font-semibold text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] hover:border-white/[0.2] rounded-xl transition-all flex items-center gap-2 cursor-pointer"
               >
-                <span>{lang === 'en' ? 'Calculate Project Cost' : 'Calculer le Coût du Projet'}</span>
-                <ChevronRight className="w-4 h-4 text-slate-400" />
+                <span>
+                  {lang === 'ar'
+                    ? 'حساب تكلفة مشروعك'
+                    : lang === 'fr'
+                    ? 'Calculer le Coût du Projet'
+                    : 'Calculate Project Cost'}
+                </span>
+                <ChevronRight className="w-4 h-4 text-slate-400 rtl:rotate-180" />
               </button>
             </div>
 
@@ -154,11 +179,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="pt-2 flex items-center gap-6 text-xs text-slate-400">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>Full Source Code Transfer</span>
+                <span>{lang === 'ar' ? 'نقل كامل للشيفرة المصدرية' : 'Full Source Code Transfer'}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Zap className="w-4 h-4 text-violet-400" />
-                <span>58-Wilaya COD & DZD Support</span>
+                <span>{lang === 'ar' ? 'دعم الدفع عند الاستلام بـ 58 ولاية والدينار' : '58-Wilaya COD & DZD Support'}</span>
               </div>
             </div>
           </div>
@@ -316,14 +341,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {/* Bottom quick action */}
               <div className="flex items-center justify-between pt-1 text-xs">
                 <span className="text-slate-400 font-mono">
-                  {lang === 'en' ? 'Deployable on your business in 7 days' : 'Déployable sur votre entreprise en 7 jours'}
+                  {lang === 'ar'
+                    ? 'قابل للنشر على أعمالك خلال 7 أيام'
+                    : lang === 'fr'
+                    ? 'Déployable sur votre entreprise en 7 jours'
+                    : 'Deployable on your business in 7 days'}
                 </span>
                 <button
                   onClick={onOpenConsultation}
-                  className="text-violet-400 hover:text-violet-300 font-semibold flex items-center gap-1"
+                  className="text-violet-400 hover:text-violet-300 font-semibold flex items-center gap-1 cursor-pointer"
                 >
-                  <span>{lang === 'en' ? 'Commission This System' : 'Demander ce Système'}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>
+                    {lang === 'ar'
+                      ? 'طلب هذا النظام لشركتك'
+                      : lang === 'fr'
+                      ? 'Demander ce Système'
+                      : 'Commission This System'}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
                 </button>
               </div>
             </div>
@@ -337,7 +372,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               &lt; 3.0s
             </div>
             <div className="text-xs text-slate-400 mt-1">
-              {lang === 'en' ? 'Average Omnichannel Answer Latency' : 'Temps de Réponse Omnicanal Moyen'}
+              {lang === 'ar'
+                ? 'متوسط زمن الرد عبر القنوات'
+                : lang === 'fr'
+                ? 'Temps de Réponse Omnicanal Moyen'
+                : 'Average Omnichannel Answer Latency'}
             </div>
           </div>
 
@@ -346,16 +385,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               76.4%
             </div>
             <div className="text-xs text-slate-400 mt-1">
-              {lang === 'en' ? 'Automated Customer Resolution Rate' : 'Taux de Résolution Support Automatique'}
+              {lang === 'ar'
+                ? 'نسبة الحل التلقائي للطلبات'
+                : lang === 'fr'
+                ? 'Taux de Résolution Support Automatique'
+                : 'Automated Customer Resolution Rate'}
             </div>
           </div>
 
           <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
             <div className="text-2xl sm:text-3xl font-extrabold text-violet-400 font-mono tabular-nums">
-              58 Wilayas
+              {lang === 'ar' ? '58 ولاية' : '58 Wilayas'}
             </div>
             <div className="text-xs text-slate-400 mt-1">
-              {lang === 'en' ? 'COD & Carrier Logistics Automation' : 'Logistique & Paiement à la Livraison'}
+              {lang === 'ar'
+                ? 'أتمتة التوصيل والدفع عند الاستلام'
+                : lang === 'fr'
+                ? 'Logistique & Paiement à la Livraison'
+                : 'COD & Carrier Logistics Automation'}
             </div>
           </div>
 
@@ -364,7 +411,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               100%
             </div>
             <div className="text-xs text-slate-400 mt-1">
-              {lang === 'en' ? 'Full Codebase & IP Ownership' : 'Propriété Intégrale du Code Source'}
+              {lang === 'ar'
+                ? 'ملكية تامة للشيفرة والبرمجيات'
+                : lang === 'fr'
+                ? 'Propriété Intégrale du Code Source'
+                : 'Full Codebase & IP Ownership'}
             </div>
           </div>
         </div>

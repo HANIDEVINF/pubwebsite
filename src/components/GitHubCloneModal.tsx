@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
 import { X, Github, Terminal, Copy, Check, Download, ExternalLink, ShieldCheck, Sparkles, AlertCircle, RefreshCw } from 'lucide-react';
-import { OpenSourceEngine } from '../types';
+import { OpenSourceEngine, Language } from '../types';
 
 interface GitHubCloneModalProps {
   isOpen: boolean;
   onClose: () => void;
   selectedEngine?: OpenSourceEngine | null;
-  lang: 'en' | 'fr';
+  lang?: Language;
 }
 
 export const GitHubCloneModal: React.FC<GitHubCloneModalProps> = ({
   isOpen,
   onClose,
   selectedEngine,
-  lang,
+  lang = 'en',
 }) => {
   const [activeTab, setActiveTab] = useState<'cli' | 'pat' | 'docker'>('cli');
   const [copiedScript, setCopiedScript] = useState<boolean>(false);

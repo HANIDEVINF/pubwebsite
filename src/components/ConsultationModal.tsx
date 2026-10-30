@@ -2,17 +2,18 @@ import React, { useState, useEffect } from 'react';
 import { X, Check, Calendar, Clock, ArrowRight, ShieldCheck, Mail, Building, User, Sparkles } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { motion, AnimatePresence } from 'motion/react';
+import { Language } from '../types';
 
 interface ConsultationModalProps {
   isOpen: boolean;
   onClose: () => void;
-  lang: 'en' | 'fr';
+  lang?: Language;
 }
 
 export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   isOpen,
   onClose,
-  lang,
+  lang = 'en',
 }) => {
   const [name, setName] = useState<string>('');
   const [email, setEmail] = useState<string>('');
@@ -122,17 +123,23 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         <div className="flex items-center justify-between px-6 py-5 border-b border-slate-800 bg-slate-900/60">
           <div>
             <h3 className="text-base sm:text-lg font-bold text-white">
-              {lang === 'en' ? 'Schedule a Technical Discovery Call' : 'Réserver un Échange Technique'}
+              {lang === 'ar'
+                ? 'حجز جلسة استكشاف تقنية مباشرة'
+                : lang === 'fr'
+                ? 'Réserver un Échange Technique'
+                : 'Schedule a Technical Discovery Call'}
             </h3>
             <p className="text-xs text-slate-400">
-              {lang === 'en'
-                ? '30-minute direct consultation with a Principal Software & AI Architect'
-                : '30 minutes d’échange direct avec un architecte logiciel & IA'}
+              {lang === 'ar'
+                ? 'جلسة استشارية مدتها 30 دقيقة مع كبير مهندسي البرمجيات والذكاء الاصطناعي'
+                : lang === 'fr'
+                ? '30 minutes d’échange direct avec un architecte logiciel & IA'
+                : '30-minute direct consultation with a Principal Software & AI Architect'}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
+            className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -159,15 +166,27 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
             <div className="space-y-2">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/70 border border-emerald-800/80 text-emerald-400 text-xs font-semibold">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>{lang === 'en' ? 'Session Confirmed' : 'Session Confirmée'}</span>
+                <span>
+                  {lang === 'ar'
+                    ? 'تم تأكيد الجلسة'
+                    : lang === 'fr'
+                    ? 'Session Confirmée'
+                    : 'Session Confirmed'}
+                </span>
               </div>
               <h4 className="text-xl font-bold text-white tracking-tight">
-                {lang === 'en' ? 'Technical Discovery Scheduled!' : 'Échange Technique Planifié !'}
+                {lang === 'ar'
+                  ? 'تم جدولة اللقاء التقني بنجاح!'
+                  : lang === 'fr'
+                  ? 'Échange Technique Planifié !'
+                  : 'Technical Discovery Scheduled!'}
               </h4>
               <p className="text-xs sm:text-sm text-slate-300 max-w-sm mx-auto leading-relaxed">
-                {lang === 'en'
-                  ? `Thank you, ${name || 'there'}! A Google Meet calendar invitation has been prepared for ${email}. We will review your project overview prior to our call.`
-                  : `Merci ${name || ''} ! Une invitation Google Meet vous a été envoyée à l’adresse ${email}. Nous étudierons votre projet avant notre échange.`}
+                {lang === 'ar'
+                  ? `شكراً لك ${name || ''}! تم تجهيز دعوة Google Meet وإرسالها إلى ${email}. سنراجع ملخص مشروعك بدقة قبل اللقاء.`
+                  : lang === 'fr'
+                  ? `Merci ${name || ''} ! Une invitation Google Meet vous a été envoyée à l’adresse ${email}. Nous étudierons votre projet avant notre échange.`
+                  : `Thank you, ${name || 'there'}! A Google Meet calendar invitation has been prepared for ${email}. We will review your project overview prior to our call.`}
               </p>
             </div>
 
@@ -178,14 +197,14 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 className="w-full sm:w-auto px-4 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                <span>{lang === 'en' ? 'Celebrate Again' : 'Fêter à nouveau'}</span>
+                <span>{lang === 'ar' ? 'احتفل مجدداً' : lang === 'fr' ? 'Fêter à nouveau' : 'Celebrate Again'}</span>
               </button>
               <button
                 type="button"
                 onClick={onClose}
                 className="w-full sm:w-auto px-6 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-lg text-xs font-semibold shadow-lg shadow-blue-500/20 transition-all cursor-pointer"
               >
-                {lang === 'en' ? 'Return to Agency' : 'Retour au site'}
+                {lang === 'ar' ? 'العودة للموقع' : lang === 'fr' ? 'Retour au site' : 'Return to Agency'}
               </button>
             </div>
           </motion.div>
@@ -193,7 +212,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-4 max-h-[75vh] overflow-y-auto">
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
-                {lang === 'en' ? 'Primary Topic of Interest' : 'Sujet Principal'}
+                {lang === 'ar' ? 'المجال أو الخدمة المطلوبة' : lang === 'fr' ? 'Sujet Principal' : 'Primary Topic of Interest'}
               </label>
               <select
                 value={selectedService}
@@ -201,24 +220,32 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-blue-500"
               >
                 <option value="ai-automation">
-                  {lang === 'en'
-                    ? 'AI Automation Systems (Customer Support & Operations)'
-                    : 'Systèmes d’Automatisation IA (Support Client & Opérations)'}
+                  {lang === 'ar'
+                    ? 'أنظمة الأتمتة بالذكاء الاصطناعي (دعم العملاء والعمليات)'
+                    : lang === 'fr'
+                    ? 'Systèmes d’Automatisation IA (Support Client & Opérations)'
+                    : 'AI Automation Systems (Customer Support & Operations)'}
                 </option>
                 <option value="websites">
-                  {lang === 'en'
-                    ? 'Custom High-Performance Website / Web Platform'
-                    : 'Site Web Haute Performance / Plateforme Web'}
+                  {lang === 'ar'
+                    ? 'منصة ويب مخصصة أو متجر تجارة إلكترونية فائق الأداء'
+                    : lang === 'fr'
+                    ? 'Site Web Haute Performance / Plateforme Web'
+                    : 'Custom High-Performance Website / Web Platform'}
                 </option>
                 <option value="mobile">
-                  {lang === 'en'
-                    ? 'iOS / Android Mobile Application'
-                    : 'Application Mobile iOS / Android'}
+                  {lang === 'ar'
+                    ? 'تطبيق جوال أصيل وسريع لأنظمة iOS و Android'
+                    : lang === 'fr'
+                    ? 'Application Mobile iOS / Android'
+                    : 'iOS / Android Mobile Application'}
                 </option>
                 <option value="logiciel">
-                  {lang === 'en'
-                    ? 'Custom Logiciel, ERP or Desktop System'
-                    : 'Logiciel Métier, ERP ou Système de Bureau'}
+                  {lang === 'ar'
+                    ? 'برمجيات مكتبية مخصصة أو نظام ERP ومحاسبة'
+                    : lang === 'fr'
+                    ? 'Logiciel Métier, ERP ou Système de Bureau'
+                    : 'Custom Logiciel, ERP or Desktop System'}
                 </option>
               </select>
             </div>
@@ -226,7 +253,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-300 mb-1">
-                  {lang === 'en' ? 'Your Name' : 'Votre Nom'} *
+                  {lang === 'ar' ? 'الاسم الكامل' : lang === 'fr' ? 'Votre Nom' : 'Your Name'} *
                 </label>
                 <input
                   type="text"
@@ -240,7 +267,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
               <div>
                 <label className="block text-xs font-medium text-slate-300 mb-1">
-                  {lang === 'en' ? 'Work Email' : 'Email Professionnel'} *
+                  {lang === 'ar' ? 'البريد الإلكتروني المهني' : lang === 'fr' ? 'Email Professionnel' : 'Work Email'} *
                 </label>
                 <input
                   type="email"
@@ -255,7 +282,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">
-                {lang === 'en' ? 'Company Name & Website' : 'Entreprise & Site Web'}
+                {lang === 'ar' ? 'اسم الشركة والموقع الإلكتروني' : lang === 'fr' ? 'Entreprise & Site Web' : 'Company Name & Website'}
               </label>
               <input
                 type="text"
@@ -268,18 +295,22 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">
-                {lang === 'en'
-                  ? 'Brief Project Overview or Problem Statement'
-                  : 'Présentation Rapide du Projet ou Problème à Résoudre'}
+                {lang === 'ar'
+                  ? 'نبذة موجزة عن المشروع أو التحدي المطلوب حله'
+                  : lang === 'fr'
+                  ? 'Présentation Rapide du Projet ou Problème à Résoudre'
+                  : 'Brief Project Overview or Problem Statement'}
               </label>
               <textarea
                 rows={3}
                 value={projectDescription}
                 onChange={(e) => setProjectDescription(e.target.value)}
                 placeholder={
-                  lang === 'en'
-                    ? 'e.g. We need to automate 4,000 monthly customer WhatsApp support requests and sync with our PostgreSQL database.'
-                    : 'ex : Nous souhaitons automatiser 4 000 demandes de support WhatsApp par mois et synchroniser avec notre base PostgreSQL.'
+                  lang === 'ar'
+                    ? 'مثال: نحتاج لأتمتة 4,000 استفسار شهرياً عبر واتساب وربطها مع قاعدة بيانات PostgreSQL ونظام ERP.'
+                    : lang === 'fr'
+                    ? 'ex : Nous souhaitons automatiser 4 000 demandes de support WhatsApp par mois et synchroniser avec notre base PostgreSQL.'
+                    : 'e.g. We need to automate 4,000 monthly customer WhatsApp support requests and sync with our PostgreSQL database.'
                 }
                 className="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs sm:text-sm text-white focus:outline-none focus:border-blue-500"
               />
@@ -287,18 +318,24 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                {lang === 'en' ? 'Preferred Call Window' : 'Créneau Préféré'}
+                {lang === 'ar' ? 'الفترة الزمنية المفضلة للمكالمة' : lang === 'fr' ? 'Créneau Préféré' : 'Preferred Call Window'}
               </label>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { id: 'morning', label: 'Morning (09:00 - 12:00 CET)' },
-                  { id: 'afternoon', label: 'Afternoon (14:00 - 18:00 CET)' },
+                  {
+                    id: 'morning',
+                    label: lang === 'ar' ? 'صباحاً (09:00 - 12:00)' : 'Morning (09:00 - 12:00 CET)',
+                  },
+                  {
+                    id: 'afternoon',
+                    label: lang === 'ar' ? 'مساءً (14:00 - 18:00)' : 'Afternoon (14:00 - 18:00 CET)',
+                  },
                 ].map((slot) => (
                   <button
                     type="button"
                     key={slot.id}
                     onClick={() => setPreferredSlot(slot.id)}
-                    className={`py-2 px-3 rounded-lg border text-xs font-medium transition-all ${
+                    className={`py-2 px-3 rounded-lg border text-xs font-medium transition-all cursor-pointer ${
                       preferredSlot === slot.id
                         ? 'bg-blue-600/20 border-blue-500 text-white'
                         : 'bg-slate-950/60 border-slate-800 text-slate-400'
@@ -312,10 +349,16 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
             <button
               type="submit"
-              className="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-md shadow-blue-600/20 mt-4"
+              className="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-md shadow-blue-600/20 mt-4 cursor-pointer"
             >
-              <span>{lang === 'en' ? 'Confirm Discovery Booking' : 'Confirmer le Rendez-vous'}</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>
+                {lang === 'ar'
+                  ? 'تأكيد حجز الجلسة الاستكشافية'
+                  : lang === 'fr'
+                  ? 'Confirmer le Rendez-vous'
+                  : 'Confirm Discovery Booking'}
+              </span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
             </button>
           </form>
         )}

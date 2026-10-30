@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { OPEN_SOURCE_AUTOMATIONS } from '../data/openSourceAutomations';
-import { OpenSourceEngine } from '../types';
+import { OpenSourceEngine, Language } from '../types';
 import {
   Github,
   Play,
@@ -25,12 +25,12 @@ import {
 
 interface OpenSourceWorkflowsSectionProps {
   onOpenCloneModal: (engine: OpenSourceEngine) => void;
-  lang: 'en' | 'fr';
+  lang?: Language;
 }
 
 export const OpenSourceWorkflowsSection: React.FC<OpenSourceWorkflowsSectionProps> = ({
   onOpenCloneModal,
-  lang,
+  lang = 'en',
 }) => {
   const [selectedEngineId, setSelectedEngineId] = useState<
     'clinic-automation' | 'ecom-automation' | 'omnichannel-voice-ai'
@@ -77,31 +77,46 @@ export const OpenSourceWorkflowsSection: React.FC<OpenSourceWorkflowsSectionProp
         <div className="max-w-3xl mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-950/50 border border-violet-800/60 text-xs font-mono font-semibold text-violet-300 uppercase mb-3">
             <Zap className="w-3.5 h-3.5 text-violet-400" />
-            <span>{lang === 'en' ? 'OPEN-SOURCE AUTOMATION ARCHITECTURE' : 'ARCHITECTURES OPEN SOURCE D’AUTOMATISATION'}</span>
+            <span>
+              {lang === 'ar'
+                ? 'معماريات الأتمتة مفتوحة المصدر'
+                : lang === 'fr'
+                ? 'ARCHITECTURES OPEN SOURCE D’AUTOMATISATION'
+                : 'OPEN-SOURCE AUTOMATION ARCHITECTURE'}
+            </span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white text-balance leading-tight">
-            {lang === 'en' ? (
+            {lang === 'ar' ? (
               <>
-                Battle-Tested Workflow Engines for{' '}
+                محركات أتمتة مجربة ميدانياً للـ{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-indigo-300 to-cyan-400">
-                  Clinics, E-Com & Omnichannel AI
+                  عيادات، التجارة الإلكترونية والمكالمات الذكية
                 </span>
               </>
-            ) : (
+            ) : lang === 'fr' ? (
               <>
                 Moteurs de Workflows Éprouvés :{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-indigo-300 to-cyan-400">
                   Cliniques, E-Com & IA Omnicanale
                 </span>
               </>
+            ) : (
+              <>
+                Battle-Tested Workflow Engines for{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-indigo-300 to-cyan-400">
+                  Clinics, E-Com & Omnichannel AI
+                </span>
+              </>
             )}
           </h2>
 
           <p className="mt-4 text-base text-slate-300 leading-relaxed">
-            {lang === 'en'
-              ? 'We architect, customize, and deploy the world’s leading open-source automation repositories. You can inspect their live pipelines, deploy them on your private infrastructure, and clone them directly to your GitHub profile.'
-              : 'Nous concevons et déployons les meilleurs dépôts open source au monde. Testez leurs pipelines en direct, déployez-les sur vos serveurs et clonez-les directement sur votre GitHub.'}
+            {lang === 'ar'
+              ? 'نقوم بهندسة وتخصيص ونشر أقوى مستودعات الأتمتة مفتوحة المصدر في العالم. يمكنك تجربة تدفقات البيانات الحية ونشرها على بنيتك التحتية الخاصة واستنساخها لحساب GitHub الخاص بك.'
+              : lang === 'fr'
+              ? 'Nous concevons et déployons les meilleurs dépôts open source au monde. Testez leurs pipelines en direct, déployez-les sur vos serveurs et clonez-les directement sur votre GitHub.'
+              : 'We architect, customize, and deploy the world’s leading open-source automation repositories. You can inspect their live pipelines, deploy them on your private infrastructure, and clone them directly to your GitHub profile.'}
           </p>
         </div>
 

@@ -17,8 +17,10 @@ import {
   Globe2
 } from 'lucide-react';
 
+import { Language } from '../types';
+
 interface SystemsHealthSectionProps {
-  lang: 'en' | 'fr';
+  lang?: Language;
 }
 
 interface ServiceNode {
@@ -199,22 +201,28 @@ export const SystemsHealthSection: React.FC<SystemsHealthSectionProps> = ({ lang
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
               <span>
-                {lang === 'en'
-                  ? 'LIVE TELEMETRY & SYSTEMS MONITOR'
-                  : 'TÉLÉMÉTRIE EN DIRECT & ÉTAT DES SYSTÈMES'}
+                {lang === 'ar'
+                  ? 'مراقبة حية وتيليمتري الأنظمة'
+                  : lang === 'fr'
+                  ? 'TÉLÉMÉTRIE EN DIRECT & ÉTAT DES SYSTÈMES'
+                  : 'LIVE TELEMETRY & SYSTEMS MONITOR'}
               </span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white text-balance">
-              {lang === 'en'
-                ? 'Real-Time Enterprise Systems Health & Latency Telemetry'
-                : 'Santé des Systèmes Entreprise & Télémétrie de Latence'}
+              {lang === 'ar'
+                ? 'مراقبة صحة أنظمة المؤسسات وسرعة الاستجابة اللحظية'
+                : lang === 'fr'
+                ? 'Santé des Systèmes Entreprise & Télémétrie de Latence'
+                : 'Real-Time Enterprise Systems Health & Latency Telemetry'}
             </h2>
 
             <p className="mt-3 text-base text-slate-300">
-              {lang === 'en'
-                ? 'Continuous heartbeat monitoring across our deployed client infrastructure: sub-second WhatsApp triggers, phone call voice pipelines, and 58-wilaya logistics.'
-                : 'Surveillance continue de nos infrastructures déployées : déclencheurs WhatsApp sub-seconde, pipelines vocaux téléphoniques et logistique sur 58 wilayas.'}
+              {lang === 'ar'
+                ? 'مراقبة مستمرة لنبضات الأنظمة عبر بنيتنا التحتية: معالجة واتساب بأقل من ثانية، مكالمات هاتفية ذكية، ولوجستيات 58 ولاية.'
+                : lang === 'fr'
+                ? 'Surveillance continue de nos infrastructures déployées : déclencheurs WhatsApp sub-seconde, pipelines vocaux téléphoniques et logistique sur 58 wilayas.'
+                : 'Continuous heartbeat monitoring across our deployed client infrastructure: sub-second WhatsApp triggers, phone call voice pipelines, and 58-wilaya logistics.'}
             </p>
           </div>
 
@@ -274,9 +282,9 @@ export const SystemsHealthSection: React.FC<SystemsHealthSectionProps> = ({ lang
             <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
               <span className="flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5 text-violet-400" />
-                {lang === 'en' ? 'Average Edge Latency' : 'Latence Moyenne Edge'}
+                {lang === 'ar' ? 'متوسط سرعة الاستجابة Edge' : lang === 'fr' ? 'Latence Moyenne Edge' : 'Average Edge Latency'}
               </span>
-              <span className="text-emerald-400 font-bold">Optimal</span>
+              <span className="text-emerald-400 font-bold">{lang === 'ar' ? 'ممتاز' : 'Optimal'}</span>
             </div>
             <div className="flex items-baseline gap-2">
               <span className="text-3xl font-extrabold font-mono text-white tracking-tight">
@@ -306,9 +314,9 @@ export const SystemsHealthSection: React.FC<SystemsHealthSectionProps> = ({ lang
             <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                {lang === 'en' ? 'SLA Availability (90d)' : 'Disponibilité SLA (90j)'}
+                {lang === 'ar' ? 'جاهزية SLA (90 يوماً)' : lang === 'fr' ? 'Disponibilité SLA (90j)' : 'SLA Availability (90d)'}
               </span>
-              <span className="text-emerald-400 font-bold">Enterprise</span>
+              <span className="text-emerald-400 font-bold">{lang === 'ar' ? 'مؤسسي' : 'Enterprise'}</span>
             </div>
             <div className="flex items-baseline gap-2">
               <span className="text-3xl font-extrabold font-mono text-white tracking-tight">
@@ -316,8 +324,8 @@ export const SystemsHealthSection: React.FC<SystemsHealthSectionProps> = ({ lang
               </span>
             </div>
             <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span>Zero unscheduled outage</span>
-              <span className="text-emerald-400">4 redundant zones</span>
+              <span>{lang === 'ar' ? 'صفر انقطاعات غير مجدولة' : 'Zero unscheduled outage'}</span>
+              <span className="text-emerald-400">{lang === 'ar' ? '4 مناطق احتياطية' : '4 redundant zones'}</span>
             </div>
             <motion.div
               animate={{ opacity: [0.3, 0.7, 0.3] }}
@@ -334,9 +342,9 @@ export const SystemsHealthSection: React.FC<SystemsHealthSectionProps> = ({ lang
             <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
               <span className="flex items-center gap-1.5">
                 <Activity className="w-3.5 h-3.5 text-cyan-400" />
-                {lang === 'en' ? 'Transactions Today' : 'Requêtes Aujourd’hui'}
+                {lang === 'ar' ? 'المعاملات المعالجة اليوم' : lang === 'fr' ? 'Requêtes Aujourd’hui' : 'Transactions Today'}
               </span>
-              <span className="text-cyan-400 font-bold">Live Stream</span>
+              <span className="text-cyan-400 font-bold">{lang === 'ar' ? 'مباشر' : 'Live Stream'}</span>
             </div>
             <div className="flex items-baseline gap-2">
               <span className="text-3xl font-extrabold font-mono text-white tracking-tight tabular-nums">
@@ -345,7 +353,7 @@ export const SystemsHealthSection: React.FC<SystemsHealthSectionProps> = ({ lang
             </div>
             <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-slate-400">
               <span>Peak: 1,420 req/sec</span>
-              <span className="text-cyan-400">100% automated</span>
+              <span className="text-cyan-400">{lang === 'ar' ? 'مؤتمت 100%' : '100% automated'}</span>
             </div>
             <motion.div
               animate={{ opacity: [0.3, 0.7, 0.3] }}
@@ -362,19 +370,19 @@ export const SystemsHealthSection: React.FC<SystemsHealthSectionProps> = ({ lang
             <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
               <span className="flex items-center gap-1.5">
                 <Cpu className="w-3.5 h-3.5 text-purple-400" />
-                {lang === 'en' ? 'Autonomous AI Agents' : 'Agents IA Autonomes'}
+                {lang === 'ar' ? 'وكلاء الذكاء الاصطناعي النشطين' : lang === 'fr' ? 'Agents IA Autonomes' : 'Autonomous AI Agents'}
               </span>
-              <span className="text-purple-400 font-bold">Active</span>
+              <span className="text-purple-400 font-bold">{lang === 'ar' ? 'نشط' : 'Active'}</span>
             </div>
             <div className="flex items-baseline gap-2">
               <span className="text-3xl font-extrabold font-mono text-white tracking-tight">
                 48 / 48
               </span>
-              <span className="text-xs font-mono text-slate-400">Online</span>
+              <span className="text-xs font-mono text-slate-400">{lang === 'ar' ? 'متصل' : 'Online'}</span>
             </div>
             <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span>0 degraded · 0 human fallback</span>
-              <span className="text-emerald-400">100% Healthy</span>
+              <span>{lang === 'ar' ? 'جاهزية كاملة بدون تدخل بشري' : '0 degraded · 0 human fallback'}</span>
+              <span className="text-emerald-400">{lang === 'ar' ? 'سليم 100%' : '100% Healthy'}</span>
             </div>
             <motion.div
               animate={{ opacity: [0.3, 0.7, 0.3] }}

@@ -1,20 +1,20 @@
 import React, { useState } from 'react';
 import { X, Github, Key, Check, AlertCircle, ArrowRight, ExternalLink, RefreshCw, Star, Layers, ShieldCheck } from 'lucide-react';
 import { fetchUserRepos, convertRepoToProject } from '../services/githubService';
-import { GitHubRepo, PortfolioProject } from '../types';
+import { GitHubRepo, PortfolioProject, Language } from '../types';
 
 interface GitHubImporterModalProps {
   isOpen: boolean;
   onClose: () => void;
   onImportProjects: (projects: PortfolioProject[]) => void;
-  lang: 'en' | 'fr';
+  lang?: Language;
 }
 
 export const GitHubImporterModal: React.FC<GitHubImporterModalProps> = ({
   isOpen,
   onClose,
   onImportProjects,
-  lang,
+  lang = 'en',
 }) => {
   const [activeTab, setActiveTab] = useState<'import' | 'guide'>('import');
   const [username, setUsername] = useState<string>('HANIDEVINF');

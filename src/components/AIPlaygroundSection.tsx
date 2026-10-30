@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Bot, Play, CheckCircle2, RefreshCw, Send, ArrowRight, ShieldCheck, Database, Layers } from 'lucide-react';
+import { Language } from '../types';
 
 interface AIPlaygroundSectionProps {
   onOpenConsultation: () => void;
-  lang: 'en' | 'fr';
+  lang?: Language;
 }
 
 interface CustomerSampleQuery {

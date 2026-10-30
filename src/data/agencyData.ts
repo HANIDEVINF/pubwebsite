@@ -16,12 +16,16 @@ export const AGENCY_SERVICES: ServiceItem[] = [
     id: 'websites',
     title: 'High-Conversion Web Platforms & E-Commerce',
     titleFr: 'Plateformes Web Haute Performance & E-Commerce',
+    titleAr: 'منصات الويب عالية التحويل والتجارة الرقمية',
     tagline: 'Sartorial E-Commerce, Clinical Portals & 58-Wilaya Logistics',
     taglineFr: 'E-Commerce Sartorial, Portails Médicaux & Livraison 58 Wilayas',
+    taglineAr: 'تجارة إلكترونية راقية، بوابات عيادات وتوصيل 58 ولاية',
     description:
       'Ultra-fast, bespoke web storefronts and digital client portals with sub-second page loads, custom checkout funnels, WhatsApp instant ordering, and nationwide 58-wilaya cash-on-delivery (COD) integration.',
     descriptionFr:
       'Boutiques en ligne sur-mesure et portails clients ultra-rapides, avec tunnels de commande optimisés, validation WhatsApp instantanée et livraison 58 wilayas contre remboursement.',
+    descriptionAr:
+      'واجهات متاجر وبوابات عملاء رقمية فائقة السرعة بزمن تحميل أقل من ثانية، ومسارات شراء مخصصة مع طلب مباشر عبر واتساب وتوصيل لـ 58 ولاية مع الدفع عند الاستلام.',
     deliverables: [
       'Next.js 16 & React Full-Stack Platforms with Sub-Second Page Speeds',
       'Direct WhatsApp Ordering & 58-Wilaya Cash-On-Delivery Checkout',
@@ -34,11 +38,18 @@ export const AGENCY_SERVICES: ServiceItem[] = [
       'Espaces de prise de rendez-vous médical et esthétique (Tadjmeel Clinica)',
       'Boutiques de luxe sartoriales et commerce multi-catégories',
     ],
+    deliverablesAr: [
+      'منصات متكاملة بتقنيات Next.js 16 و React بسرعة فائقة تحت الثانية',
+      'طلب فوري عبر واتساب والدفع عند الاستلام بـ 58 ولاية',
+      'مساحة حجز متكاملة للعيادات والمراكز الطبية (Tadjmeel Clinica)',
+      'متاجر راقية للأزياء والتجارة متعددة الفئات',
+    ],
     technologies: ['React 19', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Vite', 'Node.js', 'PostgreSQL'],
     highlightMetric: {
       value: '< 0.8s',
       label: 'Average Mobile First-Contentful Paint',
       labelFr: 'Temps de premier affichage mobile',
+      labelAr: 'متوسط زمن العرض الأول للجوال',
     },
     image: SHOWCASE_TADJMEEL,
   },
@@ -46,12 +57,16 @@ export const AGENCY_SERVICES: ServiceItem[] = [
     id: 'logiciel',
     title: 'Enterprise Logiciel & Multi-Role ERP Suites',
     titleFr: 'Logiciels Métier & Suites ERP Multi-Rôles',
+    titleAr: 'برمجيات المؤسسات وأنظمة ERP متعددة الأدوار',
     tagline: 'Custom Desktop Software, POS Terminals & G50 Fiscal Ledgers',
     taglineFr: 'Logiciels de Bureau, Terminaux Point de Vente & Fiscalité G50',
+    taglineAr: 'برمجيات سطح المكتب، نقاط بيع POS ودفاتر G50 الجبائية',
     description:
       'Tailor-made multi-role business software (Electron desktop & cloud) designed for retail, healthcare, and enterprise management. Featuring role-segregated workspaces (Gérant, Caissier POS, Magasinier, Comptable G50), offline resilience, and automated fiscal reporting in DZD.',
     descriptionFr:
       'Logiciels métier multi-rôles sur-mesure (bureau Electron & cloud) pour le commerce, la santé et l’industrie. Espaces étanches par rôle (Gérant, Caissier POS, Magasinier Stock, Comptable Fiscal G50) et reporting automatisé en DZD.',
+    descriptionAr:
+      'برمجيات أعمال متكاملة لسطح المكتب والسحابة للمتاجر والمراكز الطبية والشركات. مساحات عمل معزولة حسب الدور (مدير، كاشير POS، أمين مخزن، محاسب ضريبي) مع تقارير ضريبية آلية بالدينار الجزائري.',
     deliverables: [
       'Multi-Role Electron Desktop Suites (Doctor & Receptionist Workspaces)',
       'Enterprise DZD ERP with Real-Time POS Cashier & Magasinier Inventory',
@@ -64,11 +79,18 @@ export const AGENCY_SERVICES: ServiceItem[] = [
       'Livre fiscal officiel G50 et calcul automatisé des déductions fiscales',
       'Partitionnement multi-locataire avec contrôle d’accès strict (RBAC)',
     ],
+    deliverablesAr: [
+      'برمجيات مكتبية Electron متعددة الأدوار (مكتب الطبيب ومكتب الاستقبال)',
+      'نظام ERP للمؤسسات بالدينار مع كاشير POS لحظي وإدارة المخزون',
+      'الدفتر الجبائي الرسمي الجزائري G50 والخصومات الضريبية التلقائية',
+      'توزيع الصلاحيات وعزل البيانات المتعددة للشركات (RBAC)',
+    ],
     technologies: ['Electron', 'React', 'TypeScript', 'DZD Currency Engine', 'PostgreSQL', 'SQLite Offline', 'PDFKit'],
     highlightMetric: {
       value: '100% DZD',
       label: 'Multi-Role Algerian ERP & G50 Fiscal Engine',
       labelFr: 'Moteur ERP algérien complet & fiscalité G50',
+      labelAr: 'نظام ERP جزائري متكامل بالدينار مع الجباية G50',
     },
     image: SHOWCASE_ERP_DZD,
   },
@@ -76,12 +98,16 @@ export const AGENCY_SERVICES: ServiceItem[] = [
     id: 'mobile',
     title: 'Mobile Commerce & Responsive Touch Apps',
     titleFr: 'Applications Mobiles & Commerce Tactile',
+    titleAr: 'تطبيقات ومتاجر الجوال التفاعلية السريعة',
     tagline: 'Fluid Native-Speed Storefronts & Real-Time Logistics Trackers',
     taglineFr: 'Boutiques Mobiles Fluides & Suivi Logistique Temps Réel',
+    taglineAr: 'متاجر جوال سريعة وتتبع مباشر لحركة الشحنات',
     description:
       'Ultra-responsive mobile experiences engineered for thumb-friendly shopping, instant cart slide-overs, live carrier tracking across 58 wilayas, and offline inventory verification for warehouse staff.',
     descriptionFr:
       'Expériences mobiles ultra-réactives avec navigation tactile optimisée, paniers latéraux instantanés, suivi des colis sur 58 wilayas et inventaire hors-ligne pour magasiniers.',
+    descriptionAr:
+      'تجارب تسوق جوال فائقة السلاسة صُممت لسهولة التصفح، مع سلة شراء جانبية فورية، وتتبع مباشر للطرود عبر 58 ولاية، وتدقيق المخزون دون اتصال بالمستودعات.',
     deliverables: [
       'Progressive Web Apps (PWA) with Offline Touch Workspaces',
       'Optimized Mobile Checkout with One-Tap WhatsApp Dispatch',
@@ -94,11 +120,18 @@ export const AGENCY_SERVICES: ServiceItem[] = [
       'Suivi logistique en direct des transporteurs (ZR Express, Yalidine)',
       'Scan de codes-barres et QR codes pour magasiniers',
     ],
+    deliverablesAr: [
+      'تطبيقات ويب تقدمية (PWA) مع واجهات لمس سريعة تعمل دون إنترنت',
+      'إتمام شراء محسن للجوال مع تأكيد مباشر عبر واتساب بنقرة واحدة',
+      'تتبع مباشر للشحنات مع شركات التوصيل (ZR Express و Yalidine)',
+      'مسح الباركود ورمز الاستجابة السريعة QR لأمناء المخازن',
+    ],
     technologies: ['React Native', 'TypeScript', 'Tailwind CSS', 'PWA Service Workers', 'Camera API', 'REST API'],
     highlightMetric: {
       value: '60 FPS',
       label: 'Smooth Mobile Cart & Navigation Transitions',
       labelFr: 'Transitions d’achat et de panier fluides',
+      labelAr: 'سلاسة تامة في سلة الشراء والتنقل 60 FPS',
     },
     image: SHOWCASE_ALLURE,
   },
@@ -106,12 +139,16 @@ export const AGENCY_SERVICES: ServiceItem[] = [
     id: 'ai-automation',
     title: 'AI Automation Systems for Operations & Customer Service',
     titleFr: 'Systèmes d’Automatisation IA (Support & Opérations)',
+    titleAr: 'أنظمة الأتمتة بالذكاء الاصطناعي للعمليات وخدمة العملاء',
     tagline: 'Autonomous WhatsApp Ordering, Document OCR & ERP Sync',
     taglineFr: 'Commande WhatsApp Autonome, OCR Factures & Synchro ERP',
+    taglineAr: 'أتمتة الطلبات عبر واتساب، قراءة الفواتير ومزامنة الـ ERP',
     description:
       'Intelligent operational automations that handle 75%+ of customer inquiries autonomously, parse invoices and delivery manifests using neural OCR, and synchronize sales with your internal ERP without human intervention.',
     descriptionFr:
       'Automatisations intelligentes qui traitent plus de 75% des demandes clients en autonomie, extraient les factures et bordereaux par OCR neuronal et synchronisent les ventes avec votre ERP.',
+    descriptionAr:
+      'أتمتة تشغيلية ذكية تتولى أكثر من 75% من استفسارات العملاء ذاتياً، وتستخرج بيانات الفواتير وبوالص الشحن عبر الذكاء البصري، وتزامن المبيعات مع نظام الـ ERP بدون تدخل بشري.',
     deliverables: [
       '24/7 Autonomous WhatsApp & Web Customer Support AI Agents',
       'Neural OCR Invoice, Bon de Commande & Delivery Slip Data Extraction',
@@ -124,11 +161,18 @@ export const AGENCY_SERVICES: ServiceItem[] = [
       'Alertes automatiques de réapprovisionnement et webhooks transporteurs',
       'Console de supervision humaine avec journalisation complète',
     ],
+    deliverablesAr: [
+      'وكلاء ذكاء اصطناعي 24/7 لخدمة العملاء على واتساب والويب',
+      'استخراج بيانات الفواتير وأوامر الشراء وبوالص الشحن بالـ OCR',
+      'تنبيهات تلقائية لإعادة ملء المخزون وربط Webhooks شركات التوصيل',
+      'لوحة تحكم للمراقبة البشرية وسجل تدقيق شامل',
+    ],
     technologies: ['Gemini 2.5 Flash', 'FastAPI', 'Python', 'Node.js', 'WhatsApp Cloud API', 'Webhooks'],
     highlightMetric: {
       value: '76.4%',
       label: 'Average Support Ticket Deflection Rate',
       labelFr: 'Taux moyen de résolution autonome',
+      labelAr: 'معدل الحل الذاتي التلقائي للاستفسارات',
     },
     image: SHOWCASE_AI_IMAGE,
   },

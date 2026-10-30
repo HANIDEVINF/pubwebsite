@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
 import { X, Check, ArrowRight, Sparkles, ShieldCheck, Send } from 'lucide-react';
+import { Language } from '../types';
 
 interface ProjectEstimatorModalProps {
   isOpen: boolean;
   onClose: () => void;
-  lang: 'en' | 'fr';
+  lang?: Language;
 }
 
 export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
   isOpen,
   onClose,
-  lang,
+  lang = 'en',
 }) => {
   const [selectedServices, setSelectedServices] = useState<string[]>(['ai-automation', 'websites']);
   const [scale, setScale] = useState<'startup' | 'smb' | 'enterprise'>('smb');
