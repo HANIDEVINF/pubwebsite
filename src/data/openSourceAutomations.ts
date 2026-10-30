@@ -253,7 +253,7 @@ git clone https://github.com/activepieces/activepieces.git ecom-activepieces
       },
       {
         name: 'Evolution API',
-        repo: 'evolution-api/evolution-api',
+        repo: 'evolution-foundation/evolution-api',
         role: 'WhatsApp & Instagram gateway (voice notes, text, media OCR)',
         stars: '5.6k',
       },
@@ -345,11 +345,11 @@ services:
     image: postgres:15-alpine
   redis:
     image: redis:7-alpine`,
-    cliCloneScript: `# Clone Omnichannel Calling & Messaging Engine to HANIDEVINF
-git clone https://github.com/chatwoot/chatwoot.git omnichannel-chatwoot-inbox
-git clone https://github.com/evolution-api/evolution-api.git omnichannel-evolution-api
-git clone https://github.com/livekit/agents.git voice-calling-livekit-agents
-git clone https://github.com/vocodedev/vocode-core.git voice-vocode-core
+    cliCloneScript: `# Clone Omnichannel Calling & Messaging Engine to HANIDEVINF (using --depth 1 for fast, reliable download)
+git clone --depth 1 https://github.com/chatwoot/chatwoot.git omnichannel-chatwoot-inbox
+git clone --depth 1 https://github.com/evolution-foundation/evolution-api.git omnichannel-evolution-api
+git clone --depth 1 https://github.com/livekit/agents.git voice-calling-livekit-agents
+git clone --depth 1 https://github.com/vocodedev/vocode-core.git voice-vocode-core
 # Docker-compose will orchestrate WhatsApp, Instagram, and Realtime Phone Calling!`,
   },
 ];

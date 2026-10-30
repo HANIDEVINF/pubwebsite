@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from 'react';
+import { motion, useScroll, useSpring } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { OpenSourceWorkflowsSection } from './components/OpenSourceWorkflowsSection';
 import { PortfolioSection } from './components/PortfolioSection';
+import { SystemsHealthSection } from './components/SystemsHealthSection';
 import { AIPlaygroundSection } from './components/AIPlaygroundSection';
+import { ClientTestimonialsSection } from './components/ClientTestimonialsSection';
 import { ROICalculatorSection } from './components/ROICalculatorSection';
 import { GitHubImporterModal } from './components/GitHubImporterModal';
 import { GitHubCloneModal } from './components/GitHubCloneModal';
@@ -15,6 +18,34 @@ import { INITIAL_PROJECTS } from './data/agencyData';
 import { loadSavedProjects, saveProjectsToStorage } from './services/githubService';
 import { PortfolioProject, OpenSourceEngine } from './types';
 
+interface SectionRevealProps {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}
+
+/**
+ * Reusable motion wrapper with smooth cubic-bezier easing, subtle upward drift,
+ * and delicate blur dissolve for a high-end luxury SaaS agency feel.
+ */
+const SectionReveal: React.FC<SectionRevealProps> = ({ children, delay = 0, className = '' }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 44, filter: 'blur(6px)' }}
+      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      viewport={{ once: true, amount: 0.08, margin: '0px 0px -60px 0px' }}
+      transition={{
+        duration: 0.9,
+        delay,
+        ease: [0.16, 1, 0.3, 1], // fluid luxury deceleration curve
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
 export default function App() {
   const [lang, setLang] = useState<'en' | 'fr'>('en');
   const [projects, setProjects] = useState<PortfolioProject[]>([]);
@@ -23,6 +54,14 @@ export default function App() {
   const [isEstimatorOpen, setIsEstimatorOpen] = useState<boolean>(false);
   const [selectedEngineForClone, setSelectedEngineForClone] = useState<OpenSourceEngine | null>(null);
   const [isCloneModalOpen, setIsCloneModalOpen] = useState<boolean>(false);
+
+  // Smooth scroll progress indicator
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   // Initialize projects from localStorage + presets
   useEffect(() => {
@@ -55,7 +94,13 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#07050d] text-slate-100 flex flex-col font-sans selection:bg-violet-600 selection:text-white">
+    <div className="min-h-screen bg-[#07050d] text-slate-100 flex flex-col font-sans selection:bg-violet-600 selection:text-white relative">
+      {/* Precision Ambient Scroll Progress Bar */}
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-violet-500 via-indigo-500 to-cyan-400 z-50 origin-left shadow-[0_0_12px_rgba(139,92,246,0.6)]"
+        style={{ scaleX }}
+      />
+
       {/* 3-Zone Top Navigation */}
       <Navbar
         onOpenConsultation={() => setIsConsultationOpen(true)}
@@ -65,53 +110,84 @@ export default function App() {
       />
 
       <main className="flex-1">
-        {/* Hero Section */}
-        <HeroSection
-          onOpenConsultation={() => setIsConsultationOpen(true)}
-          onOpenGitHubModal={() => setIsGitHubModalOpen(true)}
-          onOpenEstimator={() => setIsEstimatorOpen(true)}
-          lang={lang}
-        />
+        {/* Hero Section with Immediate Fluid Entrance */}
+        <motion.div
+          initial={{ opacity: 0, y: 28, filter: 'blur(8px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <HeroSection
+            onOpenConsultation={() => setIsConsultationOpen(true)}
+            onOpenGitHubModal={() => setIsGitHubModalOpen(true)}
+            onOpenEstimator={() => setIsEstimatorOpen(true)}
+            lang={lang}
+          />
+        </motion.div>
 
         {/* Client Production Showcase (Tadjmeel, Enterprise DZD ERP, Allure) */}
-        <PortfolioSection
-          projects={projects}
-          onOpenGitHubModal={() => setIsGitHubModalOpen(true)}
-          onOpenConsultation={() => setIsConsultationOpen(true)}
-          lang={lang}
-        />
+        <SectionReveal>
+          <PortfolioSection
+            projects={projects}
+            onOpenGitHubModal={() => setIsGitHubModalOpen(true)}
+            onOpenConsultation={() => setIsConsultationOpen(true)}
+            lang={lang}
+          />
+        </SectionReveal>
 
         {/* 3 Open Source Automation Workflow Engines (Clinic, E-Com, Omnichannel Voice/Calls AI) */}
-        <OpenSourceWorkflowsSection
-          onOpenCloneModal={handleOpenCloneModal}
-          lang={lang}
-        />
+        <SectionReveal>
+          <OpenSourceWorkflowsSection
+            onOpenCloneModal={handleOpenCloneModal}
+            lang={lang}
+          />
+        </SectionReveal>
 
         {/* 4 Core Engineering Pillars */}
-        <CapabilitiesSection
-          onSelectServiceForEstimate={handleSelectServiceForEstimate}
-          lang={lang}
-        />
+        <SectionReveal>
+          <CapabilitiesSection
+            onSelectServiceForEstimate={handleSelectServiceForEstimate}
+            lang={lang}
+          />
+        </SectionReveal>
+
+        {/* Real-time Enterprise Systems Health & Latency Telemetry */}
+        <SectionReveal>
+          <SystemsHealthSection lang={lang} />
+        </SectionReveal>
 
         {/* Interactive Commercial Operations Simulator */}
-        <AIPlaygroundSection
-          onOpenConsultation={() => setIsConsultationOpen(true)}
-          lang={lang}
-        />
+        <SectionReveal>
+          <AIPlaygroundSection
+            onOpenConsultation={() => setIsConsultationOpen(true)}
+            lang={lang}
+          />
+        </SectionReveal>
+
+        {/* Enterprise Client Testimonials Carousel & Measurable Social Proof */}
+        <SectionReveal>
+          <ClientTestimonialsSection
+            onOpenConsultation={() => setIsConsultationOpen(true)}
+            lang={lang}
+          />
+        </SectionReveal>
 
         {/* Automation ROI & Savings Calculator */}
-        <ROICalculatorSection
-          onOpenEstimator={() => setIsEstimatorOpen(true)}
-          lang={lang}
-        />
+        <SectionReveal>
+          <ROICalculatorSection
+            onOpenEstimator={() => setIsEstimatorOpen(true)}
+            lang={lang}
+          />
+        </SectionReveal>
       </main>
 
       {/* Quiet Footer */}
-      <Footer
-        onOpenGitHubModal={() => setIsGitHubModalOpen(true)}
-        onOpenConsultation={() => setIsConsultationOpen(true)}
-        lang={lang}
-      />
+      <SectionReveal delay={0.08}>
+        <Footer
+          onOpenGitHubModal={() => setIsGitHubModalOpen(true)}
+          onOpenConsultation={() => setIsConsultationOpen(true)}
+          lang={lang}
+        />
+      </SectionReveal>
 
       {/* 1-Click GitHub Repository Cloner Modal */}
       <GitHubCloneModal

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Github, Globe, ArrowUp, Mail, ShieldCheck, ExternalLink } from 'lucide-react';
+import { FooterFAQ } from './FooterFAQ';
 
 interface FooterProps {
   onOpenGitHubModal: () => void;
@@ -17,8 +18,11 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="bg-[#05040a] border-t border-white/[0.08] text-slate-400 text-xs py-14">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <footer id="faq" className="bg-[#05040a] border-t border-white/[0.08] text-slate-400 text-xs py-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Collapsible Enterprise AI FAQ */}
+        <FooterFAQ onOpenConsultation={onOpenConsultation} lang={lang} />
+
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand Col */}
           <div className="md:col-span-2 space-y-4">
@@ -153,7 +157,17 @@ export const Footer: React.FC<FooterProps> = ({
                 </a>
               </li>
               <li>
-                <button onClick={onOpenConsultation} className="hover:text-white transition-colors text-left text-violet-400 font-semibold">
+                <a href="#testimonials" className="hover:text-white transition-colors">
+                  {lang === 'en' ? 'Client Reviews & Proof' : 'Avis & Preuves Clients'}
+                </a>
+              </li>
+              <li>
+                <a href="#faq" className="hover:text-white transition-colors">
+                  {lang === 'en' ? 'Enterprise AI FAQ' : 'FAQ Déploiements IA'}
+                </a>
+              </li>
+              <li>
+                <button onClick={onOpenConsultation} className="hover:text-white transition-colors text-left text-violet-400 font-semibold cursor-pointer">
                   {lang === 'en' ? 'Book Discovery Call →' : 'Planifier un Rendez-vous →'}
                 </button>
               </li>

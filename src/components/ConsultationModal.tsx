@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
-import { X, Check, Calendar, Clock, ArrowRight, ShieldCheck, Mail, Building, User } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, Check, Calendar, Clock, ArrowRight, ShieldCheck, Mail, Building, User, Sparkles } from 'lucide-react';
+import confetti from 'canvas-confetti';
+import { motion, AnimatePresence } from 'motion/react';
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -20,16 +22,102 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   const [preferredSlot, setPreferredSlot] = useState<string>('morning');
   const [submitted, setSubmitted] = useState<boolean>(false);
 
+  // Reset state when modal is opened afresh
+  useEffect(() => {
+    if (isOpen) {
+      setSubmitted(false);
+    }
+  }, [isOpen]);
+
   if (!isOpen) return null;
+
+  const triggerCelebrationConfetti = () => {
+    const brandColors = ['#8b5cf6', '#6366f1', '#3b82f6', '#10b981', '#38bdf8', '#fbbf24'];
+    const totalCount = 180;
+    const defaults = {
+      origin: { y: 0.65 },
+      zIndex: 100000,
+    };
+
+    const fire = (particleRatio: number, opts: confetti.Options) => {
+      confetti({
+        ...defaults,
+        ...opts,
+        particleCount: Math.floor(totalCount * particleRatio),
+      });
+    };
+
+    // Center layered burst
+    fire(0.25, {
+      spread: 28,
+      startVelocity: 55,
+      colors: brandColors,
+    });
+    fire(0.2, {
+      spread: 60,
+      colors: brandColors,
+    });
+    fire(0.35, {
+      spread: 100,
+      decay: 0.91,
+      scalar: 0.85,
+      colors: brandColors,
+    });
+    fire(0.1, {
+      spread: 120,
+      startVelocity: 28,
+      decay: 0.92,
+      scalar: 1.2,
+      colors: brandColors,
+    });
+    fire(0.1, {
+      spread: 130,
+      startVelocity: 45,
+      colors: brandColors,
+    });
+
+    // Side cannon celebratory bursts
+    setTimeout(() => {
+      confetti({
+        particleCount: 45,
+        angle: 60,
+        spread: 60,
+        origin: { x: 0.05, y: 0.7 },
+        zIndex: 100000,
+        colors: brandColors,
+      });
+      confetti({
+        particleCount: 45,
+        angle: 120,
+        spread: 60,
+        origin: { x: 0.95, y: 0.7 },
+        zIndex: 100000,
+        colors: brandColors,
+      });
+    }, 280);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
+    triggerCelebrationConfetti();
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/80 backdrop-blur-sm">
-      <div className="relative w-full max-w-xl bg-[#090d16] border border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-8">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/80 backdrop-blur-sm"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95, y: 16 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.25, ease: 'easeOut' }}
+        className="relative w-full max-w-xl bg-[#090d16] border border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-8"
+      >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-slate-800 bg-slate-900/60">
           <div>
@@ -51,25 +139,56 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         </div>
 
         {submitted ? (
-          <div className="p-8 sm:p-10 text-center space-y-4">
-            <div className="w-14 h-14 bg-emerald-950/60 border border-emerald-800 rounded-full flex items-center justify-center mx-auto text-emerald-400">
-              <Check className="w-8 h-8" />
-            </div>
-            <h4 className="text-xl font-bold text-white">
-              {lang === 'en' ? 'Consultation Confirmed' : 'Rendez-vous Confirmé'}
-            </h4>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-sm mx-auto leading-relaxed">
-              {lang === 'en'
-                ? `Thank you, ${name || 'there'}! A Google Meet calendar invitation has been prepared for ${email}. We will review your project overview prior to our call.`
-                : `Merci ${name || ''} ! Une invitation Google Meet vous a été envoyée à l’adresse ${email}. Nous étudierons votre projet avant notre échange.`}
-            </p>
-            <button
-              onClick={onClose}
-              className="mt-4 px-6 py-2.5 bg-blue-600 text-white rounded-lg text-xs font-semibold"
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+            className="p-8 sm:p-10 text-center space-y-5"
+          >
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: 0.1, type: 'spring', stiffness: 260, damping: 20 }}
+              className="relative w-16 h-16 bg-gradient-to-tr from-emerald-600 to-teal-400 p-0.5 rounded-full mx-auto shadow-lg shadow-emerald-500/25 flex items-center justify-center"
             >
-              {lang === 'en' ? 'Done' : 'Terminer'}
-            </button>
-          </div>
+              <div className="w-full h-full bg-[#090d16] rounded-full flex items-center justify-center text-emerald-400">
+                <Check className="w-8 h-8 stroke-[2.5]" />
+              </div>
+            </motion.div>
+
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/70 border border-emerald-800/80 text-emerald-400 text-xs font-semibold">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>{lang === 'en' ? 'Session Confirmed' : 'Session Confirmée'}</span>
+              </div>
+              <h4 className="text-xl font-bold text-white tracking-tight">
+                {lang === 'en' ? 'Technical Discovery Scheduled!' : 'Échange Technique Planifié !'}
+              </h4>
+              <p className="text-xs sm:text-sm text-slate-300 max-w-sm mx-auto leading-relaxed">
+                {lang === 'en'
+                  ? `Thank you, ${name || 'there'}! A Google Meet calendar invitation has been prepared for ${email}. We will review your project overview prior to our call.`
+                  : `Merci ${name || ''} ! Une invitation Google Meet vous a été envoyée à l’adresse ${email}. Nous étudierons votre projet avant notre échange.`}
+              </p>
+            </div>
+
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={triggerCelebrationConfetti}
+                className="w-full sm:w-auto px-4 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <span>{lang === 'en' ? 'Celebrate Again' : 'Fêter à nouveau'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-full sm:w-auto px-6 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-lg text-xs font-semibold shadow-lg shadow-blue-500/20 transition-all cursor-pointer"
+              >
+                {lang === 'en' ? 'Return to Agency' : 'Retour au site'}
+              </button>
+            </div>
+          </motion.div>
         ) : (
           <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-4 max-h-[75vh] overflow-y-auto">
             <div>
@@ -200,7 +319,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
             </button>
           </form>
         )}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };

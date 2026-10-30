@@ -17,6 +17,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { HERO_AI_INTERFACE, SHOWCASE_TADJMEEL, SHOWCASE_ERP_DZD } from '../data/agencyData';
+import { HeroParticles } from './HeroParticles';
 
 interface HeroSectionProps {
   onOpenConsultation: () => void;
@@ -41,6 +42,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Laser aura & luxury mesh glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] bg-gradient-to-b from-violet-600/20 via-indigo-600/10 to-transparent pointer-events-none blur-[120px]" />
       <div className="absolute top-20 right-0 w-[450px] h-[450px] bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none" />
+
+      {/* Interactive Neural Particle Constellation Overlay */}
+      <HeroParticles particleDensity={65} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Executive Announcement Pill */}
