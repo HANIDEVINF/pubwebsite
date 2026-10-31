@@ -20,7 +20,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const lang = propLang || contextLang;
 
   return (
-    <header className="sticky top-0 z-40 bg-[#07050d]/85 backdrop-blur-xl border-b border-white/[0.08] transition-all">
+    <header className="sticky top-0 z-40 bg-[#05040a]/60 backdrop-blur-2xl border-b border-white/[0.08] transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-8 h-20">
           {/* Zone 1: Brand wordmark (single text element) */}

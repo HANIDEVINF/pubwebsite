@@ -44,3 +44,25 @@
 .radial-glow {
   background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.15), transparent 70%);
 }
+
+/* ===== Aurora background + kinetic effects ===== */
+.aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.55;mix-blend-mode:screen;animation:drift 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:46vw;height:46vw;left:-10vw;top:-12vw;background:#7c3aed}
+.aurora i:nth-child(2){width:38vw;height:38vw;right:-8vw;top:6vw;background:#06b6d4;animation-duration:23s}
+.aurora i:nth-child(3){width:34vw;height:34vw;left:30vw;bottom:-18vw;background:#10b981;opacity:.35;animation-duration:27s}
+@keyframes drift{to{transform:translate3d(8vw,6vw,0) scale(1.25)}}
+.grid-floor{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%)}
+.noise{position:absolute;inset:0;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.shine-text{background:linear-gradient(100deg,#a78bfa 0%,#22d3ee 35%,#34d399 60%,#a78bfa 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.marquee{display:flex;width:max-content;animation:marq 32s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+.glass{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px)}
+@media (prefers-reduced-motion:reduce){.aurora i,.shine-text,.marquee{animation:none}}
+:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
