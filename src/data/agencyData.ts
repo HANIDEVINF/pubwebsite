@@ -1,13 +1,13 @@
 import { PortfolioProject, ServiceItem } from '../types';
 
-export const HERO_IMAGE = '/src/assets/images/hero_agency_architecture_1793038651630.jpg';
-export const SHOWCASE_TADJMEEL = '/src/assets/images/preview_tadjmeel_clinica_1793039693501.jpg';
-export const SHOWCASE_ERP_DZD = '/src/assets/images/preview_dzd_enterprise_erp_1793039694101.jpg';
-export const SHOWCASE_ALLURE = '/src/assets/images/preview_allure_homme_1793039695042.jpg';
-export const SHOWCASE_AURA = '/src/assets/images/preview_aura_retail_os_1793039695379.jpg';
-export const SHOWCASE_AI_IMAGE = '/src/assets/images/showcase_ai_automation_1793038651515.jpg';
-export const HERO_AI_INTERFACE = '/src/assets/images/hero_ai_client_interface_1793045246477.jpg';
-export const HERO_CLINICAL_ECOM = '/src/assets/images/hero_clinical_ecom_suite_1793045246522.jpg';
+export const HERO_IMAGE = new URL('../assets/images/hero_agency_architecture_1793038651630.webp', import.meta.url).href;
+export const SHOWCASE_TADJMEEL = new URL('../assets/images/preview_tadjmeel_clinica_1793039693501.webp', import.meta.url).href;
+export const SHOWCASE_ERP_DZD = new URL('../assets/images/preview_dzd_enterprise_erp_1793039694101.webp', import.meta.url).href;
+export const SHOWCASE_ALLURE = new URL('../assets/images/preview_allure_homme_1793039695042.webp', import.meta.url).href;
+export const SHOWCASE_AURA = new URL('../assets/images/preview_aura_retail_os_1793039695379.webp', import.meta.url).href;
+export const SHOWCASE_AI_IMAGE = new URL('../assets/images/showcase_ai_automation_1793038651515.webp', import.meta.url).href;
+export const HERO_AI_INTERFACE = new URL('../assets/images/hero_ai_client_interface_1793045246477.webp', import.meta.url).href;
+export const HERO_CLINICAL_ECOM = new URL('../assets/images/hero_clinical_ecom_suite_1793045246522.webp', import.meta.url).href;
 export const SHOWCASE_LOGICIEL_IMAGE = SHOWCASE_ERP_DZD;
 export const SHOWCASE_WEB_IMAGE = SHOWCASE_TADJMEEL;
 
@@ -196,11 +196,10 @@ export const REAL_CLIENT_PROJECTS: PortfolioProject[] = [
       { label: 'Performance', value: '99 Lighthouse' },
     ],
     image: SHOWCASE_TADJMEEL,
-    githubUrl: 'https://github.com/HANIDEVINF/clinicatajmeel',
     liveDemoUrl: 'https://hanidevinf.github.io/clinicatajmeel/',
     stars: 5,
     language: 'TypeScript',
-    source: 'github',
+    source: 'custom',
     featured: true,
   },
   {
@@ -219,11 +218,10 @@ export const REAL_CLIENT_PROJECTS: PortfolioProject[] = [
       { label: 'Coverage', value: '58 Wilayas' },
     ],
     image: SHOWCASE_ERP_DZD,
-    githubUrl: 'https://github.com/HANIDEVINF/ecom-dashboard',
     liveDemoUrl: 'https://hanidevinf.github.io/ecom-dashboard/',
     stars: 8,
     language: 'TypeScript',
-    source: 'github',
+    source: 'custom',
     featured: true,
   },
   {
@@ -242,11 +240,10 @@ export const REAL_CLIENT_PROJECTS: PortfolioProject[] = [
       { label: 'Store Operations', value: 'OS Gérant Included' },
     ],
     image: SHOWCASE_ALLURE,
-    githubUrl: 'https://github.com/HANIDEVINF/allure',
     liveDemoUrl: 'https://hanidevinf.github.io/allure/',
     stars: 4,
     language: 'TypeScript',
-    source: 'github',
+    source: 'custom',
     featured: true,
   },
   {
@@ -265,11 +262,10 @@ export const REAL_CLIENT_PROJECTS: PortfolioProject[] = [
       { label: 'Stock Sync', value: 'Real-Time' },
     ],
     image: SHOWCASE_AURA,
-    githubUrl: 'https://github.com/HANIDEVINF/ecom',
     liveDemoUrl: 'https://hanidevinf.github.io/ecom/',
     stars: 6,
     language: 'TypeScript',
-    source: 'github',
+    source: 'custom',
     featured: true,
   },
   {
@@ -288,11 +284,10 @@ export const REAL_CLIENT_PROJECTS: PortfolioProject[] = [
       { label: 'Inventory', value: 'Multi-Channel Sync' },
     ],
     image: SHOWCASE_ALLURE,
-    githubUrl: 'https://github.com/HANIDEVINF/gkstore',
     liveDemoUrl: 'https://hanidevinf.github.io/gkstore/',
     stars: 3,
     language: 'TypeScript',
-    source: 'github',
+    source: 'custom',
   },
   {
     id: 'casual-29-mascara',
@@ -310,11 +305,10 @@ export const REAL_CLIENT_PROJECTS: PortfolioProject[] = [
       { label: 'Logistics', value: '58 Wilayas' },
     ],
     image: SHOWCASE_AURA,
-    githubUrl: 'https://github.com/HANIDEVINF/clothes',
     liveDemoUrl: 'https://hanidevinf.github.io/clothes/',
     stars: 2,
     language: 'TypeScript',
-    source: 'github',
+    source: 'custom',
   },
 ];
 

@@ -23,11 +23,10 @@ export interface PortfolioProject {
   tags: string[];
   metrics: ProjectMetric[];
   image: string;
-  githubUrl?: string;
   liveDemoUrl?: string;
   stars?: number;
   language?: string;
-  source: 'preset' | 'github' | 'custom';
+  source: 'preset' | 'custom';
   featured?: boolean;
 }
 
@@ -55,20 +54,6 @@ export interface ServiceItem {
   image: string;
 }
 
-export interface GitHubRepo {
-  id: number;
-  name: string;
-  full_name: string;
-  description: string | null;
-  html_url: string;
-  homepage: string | null;
-  stargazers_count: number;
-  language: string | null;
-  topics: string[];
-  updated_at: string;
-  private: boolean;
-  fork: boolean;
-}
 
 export interface EstimateOptions {
   serviceTypes: ('websites' | 'mobile' | 'logiciel' | 'ai-automation')[];

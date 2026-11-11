@@ -2,21 +2,22 @@ import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { CapabilitiesSection } from './components/CapabilitiesSection';
-import { OpenSourceWorkflowsSection } from './components/OpenSourceWorkflowsSection';
 import { PortfolioSection } from './components/PortfolioSection';
-import { SystemsHealthSection } from './components/SystemsHealthSection';
-import { AIPlaygroundSection } from './components/AIPlaygroundSection';
-import { ClientTestimonialsSection } from './components/ClientTestimonialsSection';
-import { ROICalculatorSection } from './components/ROICalculatorSection';
-import { GitHubImporterModal } from './components/GitHubImporterModal';
-import { GitHubCloneModal } from './components/GitHubCloneModal';
+import { SimulatorSection } from './components/SimulatorSection';
+import { SavingsSection } from './components/SavingsSection';
 import { ProjectEstimatorModal } from './components/ProjectEstimatorModal';
 import { ConsultationModal } from './components/ConsultationModal';
 import { Footer } from './components/Footer';
+import { AICoreCanvas } from './components/3d/AICoreCanvas';
+import { CustomCursor } from './components/ui/CustomCursor';
+import { useLenis } from './hooks/useLenis';
+import { AISystemsSection } from './components/AISystemsSection';
+import { ProcessSection } from './components/ProcessSection';
+import { TrustSection } from './components/TrustSection';
+import { ContactSection } from './components/ContactSection';
+import { Intro } from './components/ui/Intro';
 import { INITIAL_PROJECTS } from './data/agencyData';
-import { loadSavedProjects, saveProjectsToStorage } from './services/githubService';
-import { PortfolioProject, OpenSourceEngine, Language } from './types';
+import { PortfolioProject, Language } from './types';
 import { useLanguage } from './context/LanguageContext';
 import { useSEO } from './hooks/useSEO';
 import { getRouteSEO } from './data/seoData';
@@ -50,13 +51,12 @@ const SectionReveal: React.FC<SectionRevealProps> = ({ children, delay = 0, clas
 };
 
 export default function App() {
+  useLenis();
+  const [introDone, setIntroDone] = useState<boolean>(() => sessionStorage.getItem('axoniq-intro') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches);
   const { language: lang, setLanguage: setLang, isRTL } = useLanguage();
   const [projects, setProjects] = useState<PortfolioProject[]>([]);
   const [isConsultationOpen, setIsConsultationOpen] = useState<boolean>(false);
-  const [isGitHubModalOpen, setIsGitHubModalOpen] = useState<boolean>(false);
   const [isEstimatorOpen, setIsEstimatorOpen] = useState<boolean>(false);
-  const [selectedEngineForClone, setSelectedEngineForClone] = useState<OpenSourceEngine | null>(null);
-  const [isCloneModalOpen, setIsCloneModalOpen] = useState<boolean>(false);
 
   // Active section tracking for route-specific SEO injection
   const [activeSection, setActiveSection] = useState<string>(() => {
@@ -80,7 +80,7 @@ export default function App() {
     window.addEventListener('hashchange', handleHashChange);
 
     // Section scroll observer to keep SEO metadata in sync as user navigates
-    const sectionIds = ['portfolio', 'ai-systems', 'capabilities', 'systems-health', 'roi-calculator', 'faq'];
+    const sectionIds = ['portfolio', 'ai-systems', 'estimator', 'faq'];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -111,10 +111,6 @@ export default function App() {
     ? 'consultation'
     : isEstimatorOpen
     ? 'estimator'
-    : isGitHubModalOpen
-    ? 'github-sync'
-    : isCloneModalOpen
-    ? 'ai-systems'
     : activeSection || 'home';
 
   // Dynamic SEO Injection for Social Sharing and Search Engines
@@ -136,38 +132,18 @@ export default function App() {
     restDelta: 0.001,
   });
 
-  // Initialize projects from localStorage + presets
-  useEffect(() => {
-    const saved = loadSavedProjects();
-    if (saved && saved.length > 0) {
-      const savedIds = new Set(saved.map((p) => p.id));
-      const remainingPresets = INITIAL_PROJECTS.filter((p) => !savedIds.has(p.id));
-      setProjects([...saved, ...remainingPresets]);
-    } else {
-      setProjects(INITIAL_PROJECTS);
-    }
-  }, []);
-
-  const handleImportProjects = (newProjects: PortfolioProject[]) => {
-    setProjects((prev) => {
-      const newIds = new Set(newProjects.map((p) => p.id));
-      const updated = [...newProjects, ...prev.filter((p) => !newIds.has(p.id))];
-      saveProjectsToStorage(updated);
-      return updated;
-    });
-  };
+  useEffect(() => { setProjects(INITIAL_PROJECTS); }, []);
 
   const handleSelectServiceForEstimate = (serviceId: string) => {
     setIsEstimatorOpen(true);
   };
 
-  const handleOpenCloneModal = (engine: OpenSourceEngine) => {
-    setSelectedEngineForClone(engine);
-    setIsCloneModalOpen(true);
-  };
 
   return (
-    <div className="min-h-screen bg-[#07050d] text-slate-100 flex flex-col font-sans selection:bg-violet-600 selection:text-white relative">
+    <div className="min-h-screen bg-transparent text-slate-100 flex flex-col font-sans selection:bg-violet-600 selection:text-white relative">
+      {!introDone && <Intro onDone={() => setIntroDone(true)} />}
+      <AICoreCanvas />
+      <CustomCursor />
       {/* Precision Ambient Scroll Progress Bar */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-violet-500 via-indigo-500 to-cyan-400 z-50 origin-left shadow-[0_0_12px_rgba(139,92,246,0.6)]"
@@ -177,7 +153,6 @@ export default function App() {
       {/* 3-Zone Top Navigation */}
       <Navbar
         onOpenConsultation={() => setIsConsultationOpen(true)}
-        onOpenGitHubModal={() => setIsGitHubModalOpen(true)}
         lang={lang}
         setLang={setLang}
       />
@@ -185,13 +160,13 @@ export default function App() {
       <main className="flex-1">
         {/* Hero Section with Immediate Fluid Entrance */}
         <motion.div
+          key={introDone ? 'on' : 'off'}
           initial={{ opacity: 0, y: 28, filter: 'blur(8px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
         >
           <HeroSection
             onOpenConsultation={() => setIsConsultationOpen(true)}
-            onOpenGitHubModal={() => setIsGitHubModalOpen(true)}
             onOpenEstimator={() => setIsEstimatorOpen(true)}
             lang={lang}
           />
@@ -201,82 +176,46 @@ export default function App() {
         <SectionReveal>
           <PortfolioSection
             projects={projects}
-            onOpenGitHubModal={() => setIsGitHubModalOpen(true)}
             onOpenConsultation={() => setIsConsultationOpen(true)}
             lang={lang}
           />
         </SectionReveal>
 
-        {/* 3 Open Source Automation Workflow Engines (Clinic, E-Com, Omnichannel Voice/Calls AI) */}
+        {/* AI automation systems (replaces the old Engineering Pillars section) */}
         <SectionReveal>
-          <OpenSourceWorkflowsSection
-            onOpenCloneModal={handleOpenCloneModal}
-            lang={lang}
-          />
+          <AISystemsSection onOpenConsultation={() => setIsConsultationOpen(true)} lang={lang} />
         </SectionReveal>
 
-        {/* 4 Core Engineering Pillars */}
         <SectionReveal>
-          <CapabilitiesSection
-            onSelectServiceForEstimate={handleSelectServiceForEstimate}
-            lang={lang}
-          />
+          <ProcessSection lang={lang} />
         </SectionReveal>
 
-        {/* Real-time Enterprise Systems Health & Latency Telemetry */}
         <SectionReveal>
-          <SystemsHealthSection lang={lang} />
+          <TrustSection lang={lang} />
         </SectionReveal>
 
         {/* Interactive Commercial Operations Simulator */}
         <SectionReveal>
-          <AIPlaygroundSection
-            onOpenConsultation={() => setIsConsultationOpen(true)}
-            lang={lang}
-          />
-        </SectionReveal>
-
-        {/* Enterprise Client Testimonials Carousel & Measurable Social Proof */}
-        <SectionReveal>
-          <ClientTestimonialsSection
-            onOpenConsultation={() => setIsConsultationOpen(true)}
-            lang={lang}
-          />
+          <SimulatorSection onOpenConsultation={() => setIsConsultationOpen(true)} lang={lang} />
         </SectionReveal>
 
         {/* Automation ROI & Savings Calculator */}
         <SectionReveal>
-          <ROICalculatorSection
-            onOpenEstimator={() => setIsEstimatorOpen(true)}
-            lang={lang}
-          />
+          <SavingsSection onOpenEstimator={() => setIsEstimatorOpen(true)} lang={lang} />
+        </SectionReveal>
+
+        <SectionReveal>
+          <ContactSection onOpenConsultation={() => setIsConsultationOpen(true)} lang={lang} />
         </SectionReveal>
       </main>
 
       {/* Quiet Footer */}
       <SectionReveal delay={0.08}>
         <Footer
-          onOpenGitHubModal={() => setIsGitHubModalOpen(true)}
           onOpenConsultation={() => setIsConsultationOpen(true)}
           lang={lang}
         />
       </SectionReveal>
-
-      {/* 1-Click GitHub Repository Cloner Modal */}
-      <GitHubCloneModal
-        isOpen={isCloneModalOpen}
-        onClose={() => setIsCloneModalOpen(false)}
-        selectedEngine={selectedEngineForClone}
-        lang={lang}
-      />
-
-      {/* GitHub Sync Studio & Access Guide Modal */}
-      <GitHubImporterModal
-        isOpen={isGitHubModalOpen}
-        onClose={() => setIsGitHubModalOpen(false)}
-        onImportProjects={handleImportProjects}
-        lang={lang}
-      />
 
       {/* Interactive Scope & Ballpark Estimator */}
       <ProjectEstimatorModal

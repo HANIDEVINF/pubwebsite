@@ -12,8 +12,8 @@ export interface RouteSEOData {
 export const SEO_ROUTES: Record<string, RouteSEOData> = {
   home: {
     title: {
-      en: 'GHENA SYSTEMS | Enterprise Web, Apps & AI Automation',
-      fr: 'GHENA SYSTEMS | Web, Applications & Automatisation IA',
+      en: 'AXONIQ | Enterprise Web, Apps & AI Automation',
+      fr: 'AXONIQ | Web, Applications & Automatisation IA',
       ar: 'غنى للأنظمة | تطوير البرمجيات وتطبيقات الذكاء الاصطناعي',
     },
     description: {
@@ -53,8 +53,8 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
         {
           '@type': 'ProfessionalService',
           '@id': `${baseUrl}#organization`,
-          name: 'GHENA SYSTEMS',
-          legalName: 'Ghena Software & AI Systems Ltd.',
+          name: 'AXONIQ',
+          legalName: 'AXONIQ',
           url: baseUrl,
           description:
             lang === 'ar'
@@ -67,16 +67,12 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
             '@type': 'PostalAddress',
             addressCountry: 'DZ',
           },
-          sameAs: [
-            'https://github.com/chatwoot/chatwoot',
-            'https://github.com/livekit/agents',
-          ],
         },
         {
           '@type': 'WebSite',
           '@id': `${baseUrl}#website`,
           url: baseUrl,
-          name: 'GHENA SYSTEMS',
+          name: 'AXONIQ',
           inLanguage: lang,
         },
       ],
@@ -86,8 +82,8 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
   portfolio: {
     hash: '#portfolio',
     title: {
-      en: 'Client Systems Portfolio | GHENA Enterprise Logiciel',
-      fr: 'Portfolio Projets & Logiciels | GHENA SYSTEMS France',
+      en: 'Client Systems Portfolio | AXONIQ Enterprise Logiciel',
+      fr: 'Portfolio Projets & Logiciels | AXONIQ France',
       ar: 'سجل مشاريع العملاء والبرمجيات | غنى للأنظمة المؤسسية',
     },
     description: {
@@ -141,8 +137,8 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
   capabilities: {
     hash: '#capabilities',
     title: {
-      en: 'Engineering Capabilities | GHENA Web, Mobile & Cloud',
-      fr: 'Piliers & Capacités Techniques | GHENA SYSTEMS',
+      en: 'Engineering Capabilities | AXONIQ Web, Mobile & Cloud',
+      fr: 'Piliers & Capacités Techniques | AXONIQ',
       ar: 'القدرات الهندسية والتقنية | غنى لتطوير النظم السحابية',
     },
     description: {
@@ -161,7 +157,7 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
       name: lang === 'ar' ? 'خدمات الهندسة البرمجية للمؤسسات' : lang === 'fr' ? "Ingénierie Logicielle d'Entreprise" : 'Enterprise Software Engineering Capabilities',
       provider: {
         '@type': 'ProfessionalService',
-        name: 'GHENA SYSTEMS',
+        name: 'AXONIQ',
       },
       url: `${baseUrl}#capabilities`,
       hasOfferCatalog: {
@@ -204,8 +200,8 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
   'systems-health': {
     hash: '#systems-health',
     title: {
-      en: 'Live Systems Health & Latency Telemetry | GHENA Cloud',
-      fr: 'Télémétrie & Santé des Systèmes en Direct | GHENA',
+      en: 'Live Systems Health & Latency Telemetry | AXONIQ Cloud',
+      fr: 'Télémétrie & Santé des Systèmes en Direct | AXONIQ',
       ar: 'مراقبة أداء الأنظمة وقياس زمن الاستجابة | غنى تكنولوجي',
     },
     description: {
@@ -221,7 +217,7 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
     structuredData: (baseUrl, lang) => ({
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'GHENA Live Systems Health Telemetry',
+      name: 'AXONIQ Live Systems Health Telemetry',
       url: `${baseUrl}#systems-health`,
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'All',
@@ -232,8 +228,8 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
   'ai-systems': {
     hash: '#ai-systems',
     title: {
-      en: 'Autonomous AI Workflows & Voice Calling | GHENA AI',
-      fr: 'Agents IA Autonomes & Voix Temps Réel | GHENA IA',
+      en: 'Autonomous AI Workflows & Voice Calling | AXONIQ AI',
+      fr: 'Agents IA Autonomes & Voix Temps Réel | AXONIQ IA',
       ar: 'أنظمة الذكاء الاصطناعي والمكالمات الصوتية | غنى للذكاء',
     },
     description: {
@@ -249,7 +245,7 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
     structuredData: (baseUrl, lang) => ({
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
-      name: 'GHENA Autonomous Voice & Messaging AI Engine',
+      name: 'AXONIQ Autonomous Voice & Messaging AI Engine',
       url: `${baseUrl}#ai-systems`,
       applicationCategory: 'CommunicationApplication',
       operatingSystem: 'Docker / Linux Container',
@@ -260,8 +256,8 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
   'roi-calculator': {
     hash: '#roi-calculator',
     title: {
-      en: 'Enterprise Automation ROI & Pricing Model | GHENA',
-      fr: 'Calculateur de Rentabilité & Devis Logiciel | GHENA',
+      en: 'Enterprise Automation ROI & Pricing Model | AXONIQ',
+      fr: 'Calculateur de Rentabilité & Devis Logiciel | AXONIQ',
       ar: 'حاسبة العائد الاستثماري وتقدير التكلفة | غنى للأنظمة',
     },
     description: {
@@ -277,7 +273,7 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
     structuredData: (baseUrl, lang) => ({
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'GHENA Enterprise Automation ROI Calculator',
+      name: 'AXONIQ Enterprise Automation ROI Calculator',
       url: `${baseUrl}#roi-calculator`,
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'All Modern Browsers',
@@ -288,8 +284,8 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
   estimator: {
     hash: '#estimator',
     title: {
-      en: 'Instant Project Scope & Budget Estimator | GHENA',
-      fr: 'Estimateur de Budget & Cadrage de Projet | GHENA',
+      en: 'Instant Project Scope & Budget Estimator | AXONIQ',
+      fr: 'Estimateur de Budget & Cadrage de Projet | AXONIQ',
       ar: 'أداة تقدير تكلفة ونطاق المشروع الفوري | غنى للأنظمة',
     },
     description: {
@@ -305,7 +301,7 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
     structuredData: (baseUrl, lang) => ({
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'GHENA Instant Project Scope & Budget Estimator',
+      name: 'AXONIQ Instant Project Scope & Budget Estimator',
       url: `${baseUrl}#estimator`,
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
@@ -316,8 +312,8 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
   consultation: {
     hash: '#consultation',
     title: {
-      en: 'Book Enterprise Architecture Discovery | GHENA SYSTEMS',
-      fr: "Réserver un Audit d'Architecture | GHENA SYSTEMS",
+      en: 'Book Enterprise Architecture Discovery | AXONIQ',
+      fr: "Réserver un Audit d'Architecture | AXONIQ",
       ar: 'حجز جلسة استشارية فنية للمشروع | غنى لهندسة البرمجيات',
     },
     description: {
@@ -333,7 +329,7 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
     structuredData: (baseUrl, lang) => ({
       '@context': 'https://schema.org',
       '@type': 'ContactPage',
-      name: 'GHENA Systems Architecture Consultation',
+      name: 'AXONIQ Systems Architecture Consultation',
       url: `${baseUrl}#consultation`,
       description: 'Direct booking schedule for principal software architecture discovery sessions.',
       mainEntity: {
@@ -341,7 +337,7 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
         name: 'Technical Architecture Discovery',
         provider: {
           '@type': 'ProfessionalService',
-          name: 'GHENA SYSTEMS',
+          name: 'AXONIQ',
         },
       },
     }),
@@ -350,8 +346,8 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
   faq: {
     hash: '#faq',
     title: {
-      en: 'Enterprise AI & Architecture FAQ | GHENA Knowledge',
-      fr: 'FAQ Architecture IA & Sécurité Données | GHENA',
+      en: 'Enterprise AI & Architecture FAQ | AXONIQ Knowledge',
+      fr: 'FAQ Architecture IA & Sécurité Données | AXONIQ',
       ar: 'الأسئلة الشائعة حول الذكاء والأمان | غنى للأنظمة',
     },
     description: {
@@ -367,7 +363,7 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
     structuredData: (baseUrl, lang) => ({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      name: lang === 'ar' ? 'الأسئلة الشائعة حول أنظمة غنى' : lang === 'fr' ? 'FAQ Systèmes & Architecture GHENA' : 'GHENA Systems Enterprise Architecture FAQ',
+      name: lang === 'ar' ? 'الأسئلة الشائعة حول أنظمة غنى' : lang === 'fr' ? 'FAQ Systèmes & Architecture AXONIQ' : 'AXONIQ Systems Enterprise Architecture FAQ',
       url: `${baseUrl}#faq`,
       mainEntity: [
         {
@@ -410,36 +406,6 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
     }),
   },
 
-  'github-sync': {
-    hash: '#github-sync',
-    title: {
-      en: 'Open Source GitHub Sync Studio | HANIDEVINF & GHENA',
-      fr: 'Studio Synchronisation GitHub | HANIDEVINF & GHENA',
-      ar: 'استوديو مزامنة مستودعات جيت هب | غنى والأنظمة المفتوحة',
-    },
-    description: {
-      en: 'Inspect, synchronize, and deploy production-grade open source engines for clinic management, omnichannel voice AI, and logistics automation.',
-      fr: 'Inspectez et déployez nos moteurs open-source de gestion de cliniques, téléphonie IA omnicanale et automatisation logistique e-commerce.',
-      ar: 'مزامنة واستعراض كود المصدر لمحركات أتمتة العيادات والمتاجر الإلكترونية وخوادم المكالمات الصوتية الذكية المفتوحة المصدر للمطورين.',
-    },
-    keywords: {
-      en: ['HANIDEVINF GitHub Repos', 'Open Source Workflows', 'LiveKit Agents Docker', 'Evolution API Deployment', 'Chatwoot Integration'],
-      fr: ['Dépôts GitHub HANIDEVINF', 'Moteurs Open Source', 'Déploiement Docker LiveKit', 'Intégration Chatwoot'],
-      ar: ['مستودعات جيت هب المفتوحة', 'محركات أتمتة جاهزة للنشر', 'تطوير الخوادم بالحاويات', 'أنظمة الاتصال التفاعلية'],
-    },
-    structuredData: (baseUrl, lang) => ({
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareSourceCode',
-      name: 'HANIDEVINF Open Source Enterprise Automation Suite',
-      url: `${baseUrl}#github-sync`,
-      codeRepository: 'https://github.com/chatwoot/chatwoot',
-      programmingLanguage: 'TypeScript, Python, Docker',
-      author: {
-        '@type': 'Organization',
-        name: 'GHENA SYSTEMS / HANIDEVINF',
-      },
-    }),
-  },
 };
 
 export function getRouteSEO(routeKey: string, lang: Language, baseUrl?: string) {

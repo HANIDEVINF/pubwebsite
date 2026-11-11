@@ -136,7 +136,7 @@ export function useSEO({
     setMetaTag('property', 'og:description', description);
     setMetaTag('property', 'og:type', ogType);
     setMetaTag('property', 'og:url', resolvedCanonical);
-    setMetaTag('property', 'og:site_name', 'GHENA SYSTEMS');
+    setMetaTag('property', 'og:site_name', 'AXONIQ');
     setMetaTag('property', 'og:image', ogImage);
     setMetaTag('property', 'og:image:alt', ogImageAlt || title);
     setMetaTag('property', 'og:locale', formatOGLocale(locale));
@@ -164,8 +164,8 @@ export function useSEO({
           {
             '@type': 'ProfessionalService',
             '@id': `${resolvedCanonical}#organization`,
-            name: 'GHENA SYSTEMS',
-            legalName: 'Ghena Software & AI Systems Ltd.',
+            name: 'AXONIQ',
+            legalName: 'AXONIQ',
             url: resolvedCanonical,
             logo: ogImage,
             description,
@@ -177,17 +177,12 @@ export function useSEO({
               'Cloud Microservices',
               'ERP Integration',
             ],
-            sameAs: [
-              'https://github.com/chatwoot/chatwoot',
-              'https://github.com/livekit/agents',
-              'https://github.com/evolution-api/evolution-api',
-            ],
           },
           {
             '@type': 'WebSite',
             '@id': `${resolvedCanonical}#website`,
             url: resolvedCanonical,
-            name: 'GHENA SYSTEMS',
+            name: 'AXONIQ',
             description,
             inLanguage: locale,
           },

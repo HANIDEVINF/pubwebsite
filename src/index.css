@@ -66,3 +66,28 @@
 .glass{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px)}
 @media (prefers-reduced-motion:reduce){.aurora i,.shine-text,.marquee{animation:none}}
 :focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
+html{background:#05040a}
+body{background:transparent}
+html.has-cursor,html.has-cursor *{cursor:none!important}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+@keyframes scrollline{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ===== Light theme (default). Trust-first: warm paper, navy ink, indigo + teal accents ===== */
+html.light{color-scheme:light;
+  --color-white:#0b1220;--color-slate-50:#0b1220;--color-slate-100:#111a2e;--color-slate-200:#1e2a44;--color-slate-300:#334155;--color-slate-400:#52607a;--color-slate-500:#64748b;--color-slate-600:#64748b;
+  --color-cyan-200:#155e75;--color-cyan-300:#0e7490;--color-emerald-300:#047857;--color-emerald-400:#059669;--color-violet-300:#5b21b6;--color-violet-400:#5b21b6}
+html.light{background:#f6f5f1}
+html.light body{background:transparent}
+html.light header[class*="05040a"]{background:rgba(246,245,241,.82)}
+html.light section[class*="05040a"]{background:transparent}
+html.light [class*="from-[#05040a]/85"]{--tw-gradient-from:rgba(246,245,241,.9);--tw-gradient-via:rgba(246,245,241,.4)}
+html.light .grid-floor{background-image:linear-gradient(rgba(15,23,42,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.07) 1px,transparent 1px)}
+html.light .noise{opacity:.035}
+html.light .glass{background:rgba(255,255,255,.72);border-color:rgba(15,23,42,.12)}
+html.light .shine-text{background-image:linear-gradient(100deg,#4338ca 0%,#0e7490 40%,#047857 65%,#4338ca 100%);background-size:250% 100%}
+html.light ::selection{background:#c7d2fe;color:#0b1220}
+html.light footer{background:#0b1020}
+/* dark "device" panels keep light text inside them */
+html.light .on-dark,html.light [class*="from-violet-600"],html.light [class*="bg-[#0a0912]"],html.light [class*="bg-[#07060d]"],html.light [class*="bg-black/"],html.light [class*="bg-slate-9"],html.light footer,html.light :not(section):not(header)[class*="bg-[#0"]{
+  --color-white:#fff;--color-slate-100:#f1f5f9;--color-slate-200:#e2e8f0;--color-slate-300:#cbd5e1;--color-slate-400:#94a3b8;--color-slate-500:#64748b;--color-cyan-200:#a5f3fc;--color-cyan-300:#67e8f9;--color-emerald-300:#6ee7b7;--color-emerald-400:#34d399;--color-violet-300:#c4b5fd;--color-violet-400:#a78bfa}
+input[type=range]{accent-color:#6d28d9;width:100%}
