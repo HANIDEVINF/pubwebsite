@@ -1,13 +1,13 @@
 import { PortfolioProject, ServiceItem } from '../types';
 
-export const HERO_IMAGE = '/src/assets/images/hero_agency_architecture_1793038651630.jpg';
-export const SHOWCASE_TADJMEEL = '/src/assets/images/preview_tadjmeel_clinica_1793039693501.jpg';
-export const SHOWCASE_ERP_DZD = '/src/assets/images/preview_dzd_enterprise_erp_1793039694101.jpg';
-export const SHOWCASE_ALLURE = '/src/assets/images/preview_allure_homme_1793039695042.jpg';
-export const SHOWCASE_AURA = '/src/assets/images/preview_aura_retail_os_1793039695379.jpg';
-export const SHOWCASE_AI_IMAGE = '/src/assets/images/showcase_ai_automation_1793038651515.jpg';
-export const HERO_AI_INTERFACE = '/src/assets/images/hero_ai_client_interface_1793045246477.jpg';
-export const HERO_CLINICAL_ECOM = '/src/assets/images/hero_clinical_ecom_suite_1793045246522.jpg';
+export const HERO_IMAGE = new URL('../assets/images/hero_agency_architecture_1793038651630.webp', import.meta.url).href;
+export const SHOWCASE_TADJMEEL = new URL('../assets/images/preview_tadjmeel_clinica_1793039693501.webp', import.meta.url).href;
+export const SHOWCASE_ERP_DZD = new URL('../assets/images/preview_dzd_enterprise_erp_1793039694101.webp', import.meta.url).href;
+export const SHOWCASE_ALLURE = new URL('../assets/images/preview_allure_homme_1793039695042.webp', import.meta.url).href;
+export const SHOWCASE_AURA = new URL('../assets/images/preview_aura_retail_os_1793039695379.webp', import.meta.url).href;
+export const SHOWCASE_AI_IMAGE = new URL('../assets/images/showcase_ai_automation_1793038651515.webp', import.meta.url).href;
+export const HERO_AI_INTERFACE = new URL('../assets/images/hero_ai_client_interface_1793045246477.webp', import.meta.url).href;
+export const HERO_CLINICAL_ECOM = new URL('../assets/images/hero_clinical_ecom_suite_1793045246522.webp', import.meta.url).href;
 export const SHOWCASE_LOGICIEL_IMAGE = SHOWCASE_ERP_DZD;
 export const SHOWCASE_WEB_IMAGE = SHOWCASE_TADJMEEL;
 
@@ -196,11 +196,10 @@ export const REAL_CLIENT_PROJECTS: PortfolioProject[] = [
       { label: 'Performance', value: '99 Lighthouse' },
     ],
     image: SHOWCASE_TADJMEEL,
-    githubUrl: 'https://github.com/HANIDEVINF/clinicatajmeel',
-    liveDemoUrl: 'https://hanidevinf.github.io/clinicatajmeel/',
+    liveDemoUrl: 'https://tadjmeel-clinica.vercel.app/',
     stars: 5,
     language: 'TypeScript',
-    source: 'github',
+    source: 'custom',
     featured: true,
   },
   {
@@ -219,11 +218,10 @@ export const REAL_CLIENT_PROJECTS: PortfolioProject[] = [
       { label: 'Coverage', value: '58 Wilayas' },
     ],
     image: SHOWCASE_ERP_DZD,
-    githubUrl: 'https://github.com/HANIDEVINF/ecom-dashboard',
-    liveDemoUrl: 'https://hanidevinf.github.io/ecom-dashboard/',
+    liveDemoUrl: 'https://ecom-dashboard-pink-rho.vercel.app/',
     stars: 8,
     language: 'TypeScript',
-    source: 'github',
+    source: 'custom',
     featured: true,
   },
   {
@@ -242,11 +240,10 @@ export const REAL_CLIENT_PROJECTS: PortfolioProject[] = [
       { label: 'Store Operations', value: 'OS Gérant Included' },
     ],
     image: SHOWCASE_ALLURE,
-    githubUrl: 'https://github.com/HANIDEVINF/allure',
-    liveDemoUrl: 'https://hanidevinf.github.io/allure/',
+    liveDemoUrl: 'https://allure-store-rust.vercel.app/',
     stars: 4,
     language: 'TypeScript',
-    source: 'github',
+    source: 'custom',
     featured: true,
   },
   {
@@ -265,11 +262,9 @@ export const REAL_CLIENT_PROJECTS: PortfolioProject[] = [
       { label: 'Stock Sync', value: 'Real-Time' },
     ],
     image: SHOWCASE_AURA,
-    githubUrl: 'https://github.com/HANIDEVINF/ecom',
-    liveDemoUrl: 'https://hanidevinf.github.io/ecom/',
     stars: 6,
     language: 'TypeScript',
-    source: 'github',
+    source: 'custom',
     featured: true,
   },
   {
@@ -288,11 +283,10 @@ export const REAL_CLIENT_PROJECTS: PortfolioProject[] = [
       { label: 'Inventory', value: 'Multi-Channel Sync' },
     ],
     image: SHOWCASE_ALLURE,
-    githubUrl: 'https://github.com/HANIDEVINF/gkstore',
-    liveDemoUrl: 'https://hanidevinf.github.io/gkstore/',
+    liveDemoUrl: 'https://gk-store-nu.vercel.app/',
     stars: 3,
     language: 'TypeScript',
-    source: 'github',
+    source: 'custom',
   },
   {
     id: 'casual-29-mascara',
@@ -310,11 +304,77 @@ export const REAL_CLIENT_PROJECTS: PortfolioProject[] = [
       { label: 'Logistics', value: '58 Wilayas' },
     ],
     image: SHOWCASE_AURA,
-    githubUrl: 'https://github.com/HANIDEVINF/clothes',
-    liveDemoUrl: 'https://hanidevinf.github.io/clothes/',
     stars: 2,
     language: 'TypeScript',
-    source: 'github',
+    source: 'custom',
+  },
+  {
+    id: 'educational-platform',
+    title: 'Educational Platform — Online Learning & Course Management',
+    titleFr: 'Plateforme Éducative — Cours en Ligne & Gestion',
+    titleAr: 'منصة تعليمية — دورات وإدارة أونلاين',
+    category: 'websites',
+    summary: 'Online learning platform where students follow courses and teachers manage content, with a clean, fast and mobile-friendly experience.',
+    summaryFr: 'Plateforme d’apprentissage en ligne : les étudiants suivent des cours et les enseignants gèrent leurs contenus, avec une expérience rapide et mobile.',
+    summaryAr: 'منصة تعلم إلكترونية يتابع فيها الطلاب الدورات ويدير المعلمون المحتوى بتجربة سريعة وسلسة على الجوال.',
+    fullDescription: 'Educational web platform for online courses and learning management.',
+    client: 'Client project',
+    tags: ['Education', 'Web Platform', 'Responsive'],
+    metrics: [],
+    image: '',
+    liveDemoUrl: 'https://educational-platform-six-dusky.vercel.app/',
+    source: 'custom',
+  },
+  {
+    id: 'medical-platform',
+    title: 'Medical Platform — Patient Booking & Clinic Presence',
+    titleFr: 'Plateforme Médicale — Rendez-vous Patients & Présence Digitale',
+    titleAr: 'منصة طبية — حجز المرضى وحضور رقمي للعيادة',
+    category: 'websites',
+    summary: 'Medical web platform that presents the practice, its services and lets patients get in touch and book with ease.',
+    summaryFr: 'Plateforme médicale qui présente le cabinet et ses services et permet aux patients de le contacter et de réserver facilement.',
+    summaryAr: 'منصة طبية تعرّف بالعيادة وخدماتها وتتيح للمرضى التواصل والحجز بسهولة.',
+    fullDescription: 'Medical web platform for patient information and appointment booking.',
+    client: 'Client project',
+    tags: ['Healthcare', 'Web Platform', 'Booking'],
+    metrics: [],
+    image: '',
+    liveDemoUrl: 'https://medical-platform-self.vercel.app/',
+    source: 'custom',
+  },
+  {
+    id: 'maison-orea',
+    title: 'MAISON ORÉA — Gourmet Food Website',
+    titleFr: 'MAISON ORÉA — Site Gastronomique',
+    titleAr: 'MAISON ORÉA — موقع مطعم راقٍ',
+    category: 'websites',
+    summary: 'Elegant food brand website with an appetizing menu showcase, built to turn visitors into customers.',
+    summaryFr: 'Site élégant pour une marque culinaire, avec une carte appétissante, pensé pour transformer les visiteurs en clients.',
+    summaryAr: 'موقع أنيق لعلامة طعام مع عرض شهي للقائمة، مصمم لتحويل الزوار إلى عملاء.',
+    fullDescription: 'Premium food and restaurant brand website.',
+    client: 'Client project',
+    tags: ['Food & Restaurant', 'Brand Website', 'Responsive'],
+    metrics: [],
+    image: '',
+    liveDemoUrl: 'https://food-website-three-mu.vercel.app/',
+    source: 'custom',
+  },
+  {
+    id: 'maison-verault',
+    title: 'MAISON VÉRAULT — Luxury Eyewear Storefront',
+    titleFr: 'MAISON VÉRAULT — Boutique de Lunettes de Luxe',
+    titleAr: 'MAISON VÉRAULT — متجر نظارات فاخر',
+    category: 'websites',
+    summary: 'Luxury eyewear storefront with a refined product showcase and a smooth shopping experience.',
+    summaryFr: 'Boutique de lunettes de luxe avec une vitrine produit raffinée et un parcours d’achat fluide.',
+    summaryAr: 'متجر نظارات فاخر بعرض منتجات راقٍ وتجربة شراء سلسة.',
+    fullDescription: 'Luxury eyewear e-commerce storefront.',
+    client: 'Client project',
+    tags: ['Luxury Retail', 'E-Commerce', 'Responsive'],
+    metrics: [],
+    image: '',
+    liveDemoUrl: 'https://glasses-livid-sigma.vercel.app/',
+    source: 'custom',
   },
 ];
 

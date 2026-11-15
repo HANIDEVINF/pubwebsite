@@ -26,9 +26,9 @@ const FAQS: FAQItem[] = [
       ar: 'كيف تحمون البيانات الحساسة للمؤسسة وسجلات المرضى والبيانات المالية؟',
     },
     answer: {
-      en: 'We architect isolated, enterprise-grade cloud environments with zero data retention policies. Your PostgreSQL/ERP database records, financial ledgers, and client WhatsApp conversations are never used to train public foundation models. All data is encrypted in transit with TLS 1.3 and at rest with AES-256, conforming to SOC2 and GDPR/HIPAA-compliant architectural principles.',
-      fr: 'Nous déployons des environnements cloud dédiés et isolés avec politique de rétention zéro. Vos enregistrements de bases de données PostgreSQL/ERP, données comptables et conversations WhatsApp ne sont jamais utilisés pour entraîner des modèles publics. Toutes les données sont chiffrées en transit (TLS 1.3) et au repos (AES-256), dans le respect strict des normes RGPD et SOC2.',
-      ar: 'نقوم بهندسة بيئات سحابية معزولة ومخصصة لكل مؤسسة مع سياسة صارمة لعدم استخدام البيانات في التدريب. لا يتم استخدام سجلات قواعد بيانات PostgreSQL أو ERP أو الدفاتر المحاسبية أو محادثات واتساب لتدريب النماذج العامة. جميع البيانات مشفرة بالكامل أثناء النقل (TLS 1.3) وأثناء التخزين (AES-256) وفق أعلى معايير الأمان العالمية.',
+      en: 'We architect isolated, enterprise-grade cloud environments with zero data retention policies. Your PostgreSQL/ERP database records, financial ledgers, and client WhatsApp conversations are never used to train public foundation models. All data is encrypted in transit with TLS 1.3 and at rest with AES-256, in line with Algerian Law 18-07 on the protection of personal data.',
+      fr: 'Nous déployons des environnements cloud dédiés et isolés avec politique de rétention zéro. Vos enregistrements de bases de données PostgreSQL/ERP, données comptables et conversations WhatsApp ne sont jamais utilisés pour entraîner des modèles publics. Toutes les données sont chiffrées en transit (TLS 1.3) et au repos (AES-256), conformément à la loi algérienne 18-07 relative à la protection des données personnelles.',
+      ar: 'نقوم بهندسة بيئات سحابية معزولة ومخصصة لكل مؤسسة مع سياسة صارمة لعدم استخدام البيانات في التدريب. لا يتم استخدام سجلات قواعد بيانات PostgreSQL أو ERP أو الدفاتر المحاسبية أو محادثات واتساب لتدريب النماذج العامة. جميع البيانات مشفرة بالكامل أثناء النقل (TLS 1.3) وأثناء التخزين (AES-256) وفق أعلى معايير الأمان العالمية وفقاً للقانون الجزائري 18-07 لحماية المعطيات الشخصية.',
     },
   },
   {
@@ -59,9 +59,9 @@ const FAQS: FAQItem[] = [
       ar: 'الموثوقية والضوابط الصارمة',
     },
     question: {
-      en: 'How do you eliminate AI hallucinations and ensure 100% accurate responses?',
+      en: 'How do you eliminate AI hallucinations and keep answers reliable?',
       fr: 'Comment évitez-vous les hallucinations de l’IA et garantissez-vous des réponses fiables ?',
-      ar: 'كيف تمنعون هلوسة الذكاء الاصطناعي وتضمنون إجابات دقيقة وموثوقة 100%؟',
+      ar: 'كيف تمنعون هلوسة الذكاء الاصطناعي وتضمنون إجابات دقيقة وموثوقة؟',
     },
     answer: {
       en: 'We implement deterministic function-calling, strict schema-grounded Retrieval-Augmented Generation (RAG), and dual-layer validation guardrails. The AI cannot invent prices, medical advice, or inventory availability—it can only surface data verified in real-time by your database. Any anomalous or out-of-scope inquiry triggers an automated instant escalation to your human staff with full conversational context.',
@@ -94,7 +94,7 @@ const FAQS: FAQItem[] = [
     category: {
       en: 'IP & Code Ownership',
       fr: 'Propriété Intellectuelle (IP)',
-      ar: 'ملكية الشيفرة والمصدر 100%',
+      ar: 'ملكية الشيفرة والمصدر',
     },
     question: {
       en: 'Do we own the full source code and workflows after project delivery?',
@@ -104,7 +104,7 @@ const FAQS: FAQItem[] = [
     answer: {
       en: 'Yes. 100% intellectual property ownership of the codebase, orchestration workflows, database schemas, and documentation is transferred entirely to your organization upon final delivery. We push clean Git repositories and self-hostable Docker configurations to your private infrastructure with zero vendor lock-in or recurring license fees.',
       fr: 'Oui. La totalité de la propriété intellectuelle (code source, workflows d’orchestration, schémas de bases de données et documentation technique) vous est cédée dès la livraison finale. Nous vous remettons des dépôts Git propres et des conteneurs Docker auto-hébergeables sur vos propres serveurs, sans abonnement captif.',
-      ar: 'نعم 100%. تنتقل الملكية الفكرية الكاملة لجميع الشيفرات المصدرية وأنظمة الأتمتة ومخططات قواعد البيانات وتكوينات Docker إلى مؤسستكم فور التسليم، مع إمكانية الاستضافة الذاتية الكاملة ودون أي اشتراكات متكررة أو قيود تبعية.',
+      ar: 'نعم. تنتقل الملكية الفكرية الكاملة لجميع الشيفرات المصدرية وأنظمة الأتمتة ومخططات قواعد البيانات وتكوينات Docker إلى مؤسستكم فور التسليم، مع إمكانية الاستضافة الذاتية الكاملة ودون أي اشتراكات متكررة أو قيود تبعية.',
     },
   },
 ];
@@ -151,7 +151,7 @@ export const FooterFAQ: React.FC<FooterFAQProps> = ({ onOpenConsultation, lang =
       {/* FAQ Header with Unboxed Anti-Slop Typography */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-violet-400 tracking-wider uppercase mb-1.5">
+          <div className="flex items-center gap-2 text-xs font-semibold text-blue-400 tracking-wider uppercase mb-1.5">
             <HelpCircle className="w-3.5 h-3.5 text-cyan-400" />
             <span>
               {lang === 'ar'
@@ -233,7 +233,7 @@ export const FooterFAQ: React.FC<FooterFAQProps> = ({ onOpenConsultation, lang =
                   <div
                     className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border transition-colors ${
                       isOpen
-                        ? 'bg-violet-950/80 border-violet-700/80 text-violet-300'
+                        ? 'bg-violet-950/80 border-blue-700/80 text-blue-300'
                         : 'bg-slate-900 border-slate-800 text-slate-400'
                     }`}
                   >
@@ -252,7 +252,7 @@ export const FooterFAQ: React.FC<FooterFAQProps> = ({ onOpenConsultation, lang =
 
                 <div
                   className={`p-1 rounded-md text-slate-400 transition-transform duration-200 shrink-0 ${
-                    isOpen ? 'rotate-180 text-violet-400' : ''
+                    isOpen ? 'rotate-180 text-blue-400' : ''
                   }`}
                 >
                   <ChevronDown className="w-4 h-4" />
@@ -308,7 +308,7 @@ export const FooterFAQ: React.FC<FooterFAQProps> = ({ onOpenConsultation, lang =
         <button
           type="button"
           onClick={onOpenConsultation}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-400 hover:text-violet-300 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors cursor-pointer"
         >
           <span>
             {lang === 'ar'

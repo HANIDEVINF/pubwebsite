@@ -53,16 +53,16 @@ export const GlobalSwitcher: React.FC<GlobalSwitcherProps> = ({ className = '' }
         aria-label="Select language"
         className={`flex items-center gap-2 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-all duration-200 select-none whitespace-nowrap shrink-0 ${
           isOpen
-            ? 'bg-violet-950/60 border-violet-500/60 text-white shadow-lg shadow-violet-950/40'
+            ? 'bg-violet-950/60 border-blue-500/60 text-white shadow-lg shadow-violet-950/40'
             : 'text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] border-white/[0.1] hover:border-white/[0.2]'
         }`}
       >
-        <Globe className={`w-3.5 h-3.5 transition-colors ${isOpen ? 'text-violet-400' : 'text-slate-400 group-hover:text-violet-400'}`} />
+        <Globe className={`w-3.5 h-3.5 transition-colors ${isOpen ? 'text-blue-400' : 'text-slate-400 group-hover:text-blue-400'}`} />
         <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-200">
           {currentOption.shortLabel}
         </span>
         <ChevronDown
-          className={`w-3 h-3 text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180 text-violet-400' : ''}`}
+          className={`w-3 h-3 text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180 text-blue-400' : ''}`}
         />
       </button>
 
@@ -78,7 +78,7 @@ export const GlobalSwitcher: React.FC<GlobalSwitcherProps> = ({ className = '' }
           >
             <div className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest text-slate-400 border-b border-white/[0.06] flex items-center justify-between">
               <span>{language === 'ar' ? 'اختر اللغة' : language === 'fr' ? 'Choisir la langue' : 'Select language'}</span>
-              <span className="text-violet-400 font-semibold">{currentOption.code.toUpperCase()}</span>
+              <span className="text-blue-400 font-semibold">{currentOption.code.toUpperCase()}</span>
             </div>
 
             <div className="py-1">
@@ -91,7 +91,7 @@ export const GlobalSwitcher: React.FC<GlobalSwitcherProps> = ({ className = '' }
                     onClick={() => handleSelect(opt.code)}
                     className={`w-full flex items-center justify-between px-3 py-2 text-xs transition-colors group ${
                       isSelected
-                        ? 'bg-violet-600/15 text-white font-semibold'
+                        ? 'bg-blue-600/15 text-white font-semibold'
                         : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
                     }`}
                   >
@@ -110,7 +110,7 @@ export const GlobalSwitcher: React.FC<GlobalSwitcherProps> = ({ className = '' }
                     </div>
 
                     {isSelected ? (
-                      <div className="w-5 h-5 rounded-full bg-violet-600/30 flex items-center justify-center text-violet-400">
+                      <div className="w-5 h-5 rounded-full bg-blue-600/30 flex items-center justify-center text-blue-400">
                         <Check className="w-3.5 h-3.5" />
                       </div>
                     ) : (

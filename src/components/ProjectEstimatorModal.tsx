@@ -65,7 +65,7 @@ export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/80 backdrop-blur-sm">
-      <div className="relative w-full max-w-3xl bg-[#090d16] border border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-8">
+      <div className="relative w-full max-w-3xl bg-[#06070b] border border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-8">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-slate-800 bg-slate-900/60">
           <div>

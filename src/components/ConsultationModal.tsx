@@ -3,6 +3,7 @@ import { X, Check, Calendar, Clock, ArrowRight, ShieldCheck, Mail, Building, Use
 import confetti from 'canvas-confetti';
 import { motion, AnimatePresence } from 'motion/react';
 import { Language } from '../types';
+import { BOOKING_EMAIL } from '../brand';
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -18,10 +19,14 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   const [name, setName] = useState<string>('');
   const [email, setEmail] = useState<string>('');
   const [company, setCompany] = useState<string>('');
+  const [phone, setPhone] = useState<string>('');
   const [selectedService, setSelectedService] = useState<string>('ai-automation');
   const [projectDescription, setProjectDescription] = useState<string>('');
   const [preferredSlot, setPreferredSlot] = useState<string>('morning');
   const [submitted, setSubmitted] = useState<boolean>(false);
+  const [sending, setSending] = useState<boolean>(false);
+  const [failed, setFailed] = useState<boolean>(false);
+  const [failReason, setFailReason] = useState<string>('');
 
   // Reset state when modal is opened afresh
   useEffect(() => {
@@ -33,7 +38,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   if (!isOpen) return null;
 
   const triggerCelebrationConfetti = () => {
-    const brandColors = ['#8b5cf6', '#6366f1', '#3b82f6', '#10b981', '#38bdf8', '#fbbf24'];
+    const brandColors = ['#3b82f6', '#6366f1', '#3b82f6', '#10b981', '#38bdf8', '#fbbf24'];
     const totalCount = 180;
     const defaults = {
       origin: { y: 0.65 },
@@ -98,10 +103,41 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
     }, 280);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    triggerCelebrationConfetti();
+    if (sending) return;
+    setSending(true); setFailed(false); setFailReason('');
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${BOOKING_EMAIL}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `New booking request from ${name} (AXONIQ website)`,
+          _replyto: email,
+          _template: 'table',
+          _captcha: 'false',
+          name,
+          phone,
+          email,
+          company: company || '-',
+          service: selectedService,
+          preferred_time: preferredSlot,
+          project: projectDescription || '-',
+          language: lang,
+          page: window.location.href,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === 'false' || data.success === false) throw new Error(data.message || `HTTP ${res.status}`);
+      setSubmitted(true);
+      triggerCelebrationConfetti();
+    } catch (err) {
+      console.error('Booking email failed:', err);
+      setFailReason(err instanceof Error ? err.message : String(err));
+      setFailed(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -117,7 +153,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         initial={{ opacity: 0, scale: 0.95, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.25, ease: 'easeOut' }}
-        className="relative w-full max-w-xl bg-[#090d16] border border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-8"
+        className="relative w-full max-w-xl bg-[#06070b] border border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-8"
       >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-slate-800 bg-slate-900/60">
@@ -158,7 +194,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
               transition={{ delay: 0.1, type: 'spring', stiffness: 260, damping: 20 }}
               className="relative w-16 h-16 bg-gradient-to-tr from-emerald-600 to-teal-400 p-0.5 rounded-full mx-auto shadow-lg shadow-emerald-500/25 flex items-center justify-center"
             >
-              <div className="w-full h-full bg-[#090d16] rounded-full flex items-center justify-center text-emerald-400">
+              <div className="w-full h-full bg-[#06070b] rounded-full flex items-center justify-center text-emerald-400">
                 <Check className="w-8 h-8 stroke-[2.5]" />
               </div>
             </motion.div>
@@ -183,10 +219,10 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
               </h4>
               <p className="text-xs sm:text-sm text-slate-300 max-w-sm mx-auto leading-relaxed">
                 {lang === 'ar'
-                  ? `شكراً لك ${name || ''}! تم تجهيز دعوة Google Meet وإرسالها إلى ${email}. سنراجع ملخص مشروعك بدقة قبل اللقاء.`
+                  ? `شكراً لك ${name || ''}! وصلنا طلب الحجز. سنتواصل معك على ${email} لتأكيد الموعد قريباً.`
                   : lang === 'fr'
-                  ? `Merci ${name || ''} ! Une invitation Google Meet vous a été envoyée à l’adresse ${email}. Nous étudierons votre projet avant notre échange.`
-                  : `Thank you, ${name || 'there'}! A Google Meet calendar invitation has been prepared for ${email}. We will review your project overview prior to our call.`}
+                  ? `Merci ${name || ''} ! Nous avons bien reçu votre demande. Nous vous contactons sur ${email} pour confirmer l’horaire très bientôt.`
+                  : `Thank you, ${name || 'there'}! We received your booking request. We will contact you at ${email} shortly to confirm the time.`}
               </p>
             </div>
 
@@ -202,7 +238,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full sm:w-auto px-6 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-lg text-xs font-semibold shadow-lg shadow-blue-500/20 transition-all cursor-pointer"
+                className="w-full sm:w-auto px-6 py-2 btn-primary text-white rounded-lg text-xs font-semibold cursor-pointer"
               >
                 {lang === 'ar' ? 'العودة للموقع' : lang === 'fr' ? 'Retour au site' : 'Return to Agency'}
               </button>
@@ -252,66 +288,35 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">
-                  {lang === 'ar' ? 'الاسم الكامل' : lang === 'fr' ? 'Votre Nom' : 'Your Name'} *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Alex Morgan"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-blue-500"
-                />
+                <label className="block text-xs font-medium text-slate-300 mb-1">{lang === 'ar' ? 'الاسم الكامل' : lang === 'fr' ? 'Nom complet' : 'Full name'} *</label>
+                <input type="text" required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500" />
               </div>
-
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">
-                  {lang === 'ar' ? 'البريد الإلكتروني المهني' : lang === 'fr' ? 'Email Professionnel' : 'Work Email'} *
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="alex@company.com"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-blue-500"
-                />
+                <label className="block text-xs font-medium text-slate-300 mb-1">{lang === 'ar' ? 'رقم الهاتف' : lang === 'fr' ? 'Téléphone' : 'Phone number'} *</label>
+                <input type="tel" required autoComplete="tel" inputMode="tel" minLength={8} dir="ltr" value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500" />
               </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1">
-                {lang === 'ar' ? 'اسم الشركة والموقع الإلكتروني' : lang === 'fr' ? 'Entreprise & Site Web' : 'Company Name & Website'}
-              </label>
-              <input
-                type="text"
-                value={company}
-                onChange={(e) => setCompany(e.target.value)}
-                placeholder="Acme Technologies · acme.com"
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-blue-500"
-              />
+              <div>
+                <label className="block text-xs font-medium text-slate-300 mb-1">{lang === 'ar' ? 'البريد الإلكتروني' : lang === 'fr' ? 'Email' : 'Email'} *</label>
+                <input type="email" required autoComplete="email" dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500" />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-300 mb-1">{lang === 'ar' ? 'الشركة (اختياري)' : lang === 'fr' ? 'Entreprise (facultatif)' : 'Company (optional)'}</label>
+                <input type="text" autoComplete="organization" value={company} onChange={(e) => setCompany(e.target.value)} className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500" />
+              </div>
             </div>
 
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">
                 {lang === 'ar'
-                  ? 'نبذة موجزة عن المشروع أو التحدي المطلوب حله'
+                  ? 'ماذا تريد أن نؤتمت أو نبني؟ (اختياري)'
                   : lang === 'fr'
-                  ? 'Présentation Rapide du Projet ou Problème à Résoudre'
-                  : 'Brief Project Overview or Problem Statement'}
+                  ? 'Que souhaitez-vous automatiser ou créer ? (facultatif)'
+                  : 'What would you like to automate or build? (optional)'}
               </label>
               <textarea
                 rows={3}
                 value={projectDescription}
                 onChange={(e) => setProjectDescription(e.target.value)}
-                placeholder={
-                  lang === 'ar'
-                    ? 'مثال: نحتاج لأتمتة 4,000 استفسار شهرياً عبر واتساب وربطها مع قاعدة بيانات PostgreSQL ونظام ERP.'
-                    : lang === 'fr'
-                    ? 'ex : Nous souhaitons automatiser 4 000 demandes de support WhatsApp par mois et synchroniser avec notre base PostgreSQL.'
-                    : 'e.g. We need to automate 4,000 monthly customer WhatsApp support requests and sync with our PostgreSQL database.'
-                }
                 className="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs sm:text-sm text-white focus:outline-none focus:border-blue-500"
               />
             </div>
@@ -347,12 +352,24 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
               </div>
             </div>
 
+            {failed && (
+              <p role="alert" className="text-xs text-red-300 bg-red-500/10 border border-red-400/30 rounded-lg px-3 py-2.5">
+                {lang === 'ar' ? 'تعذّر إرسال الطلب. حاول مرة أخرى أو راسلنا مباشرة على ' : lang === 'fr' ? 'Envoi impossible. Réessayez ou écrivez-nous directement à ' : 'We could not send your request. Please try again or email us at '}
+                <a className="underline" href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>
+                {['localhost', '127.0.0.1'].includes(window.location.hostname) && failReason && (
+                  <span className="block mt-1.5 text-[11px] text-red-200/80">Dev info: {failReason}</span>
+                )}
+              </p>
+            )}
             <button
               type="submit"
-              className="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-md shadow-blue-600/20 mt-4 cursor-pointer"
+              disabled={sending}
+              className="w-full disabled:opacity-60 disabled:cursor-wait py-3.5 px-4 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-md shadow-blue-600/20 mt-4 cursor-pointer"
             >
               <span>
-                {lang === 'ar'
+                {sending
+                  ? (lang === 'ar' ? 'جارٍ الإرسال…' : lang === 'fr' ? 'Envoi…' : 'Sending…')
+                  : lang === 'ar'
                   ? 'تأكيد حجز الجلسة الاستكشافية'
                   : lang === 'fr'
                   ? 'Confirmer le Rendez-vous'
