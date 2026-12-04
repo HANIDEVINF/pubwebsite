@@ -40,7 +40,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, lang: propLa
     <header className="sticky top-0 z-40 px-3 sm:px-6 pt-3">
       <div className={`mx-auto max-w-6xl rounded-full border transition-all duration-500 ${scrolled ? 'bg-[#0a0c13]/80 border-white/[0.1] shadow-[0_10px_40px_-10px_rgba(0,0,0,.7)]' : 'bg-white/[0.02] border-white/[0.06]'} backdrop-blur-xl`}>
         <div className="flex items-center justify-between gap-4 h-14 ps-5 pe-2">
-          <a href="#" className="shrink-0" aria-label={BRAND.NAME}><Logo size={28} tagline="" /></a>
+          <a href="#home" className="shrink-0" aria-label={BRAND.NAME}><Logo size={28} tagline="" /></a>
 
           <nav className="hidden lg:flex items-center gap-1 text-[13px] font-medium text-slate-300">
             {links.map(([h, l]) => (
