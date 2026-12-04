@@ -12,8 +12,8 @@ export const LEGAL = { anaeNumber: '' };
 export const intl = (p: string) => '213' + p.replace(/^0/, '');
 export const prettyPhone = (p: string) => p.replace(/(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4 $5');
 
-// Your demo sites are public on Vercel: the portfolio embeds them live and every click opens the real site.
-// Set to false to hide them and show "Request a private demo" instead.
+// Your demo sites are public on Vercel: the portfolio uses reliable local previews and opens the live site on click.
+// Set to false to hide live links and show "Request a private demo" instead.
 export const SHOW_LIVE_LINKS = true;
 
 // Every booking request from the website is emailed here.
