@@ -44,12 +44,15 @@ export const AISystemsSection: React.FC<{ onOpenConsultation: () => void; lang?:
   const list = AI_SYSTEMS, off = 0;
   const acc = (i: number) => ACCENTS[(i + off) % ACCENTS.length];
   const [active, setActive] = useState(0), [paused, setPaused] = useState(false);
+  const [failedAssets, setFailedAssets] = useState<Record<string, boolean>>({});
   const reduce = useRef(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches).current;
   const DUR = 7000;
   useEffect(() => { if (paused || reduce) return; const id = setTimeout(() => setActive((a) => (a + 1) % list.length), DUR); return () => clearTimeout(id); }, [active, paused, reduce, list.length]);
   const rx = useSpring(useMotionValue(0), { stiffness: 90, damping: 18 }), ry = useSpring(useMotionValue(0), { stiffness: 90, damping: 18 });
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => { const r = e.currentTarget.getBoundingClientRect(); ry.set(((e.clientX - r.left) / r.width - 0.5) * 14); rx.set(-((e.clientY - r.top) / r.height - 0.5) * 10); };
   const s = list[active], accent = acc(active);
+  const showVisual = Boolean(s.video || s.image) && !failedAssets[s.id];
+  const markAssetFailed = () => setFailedAssets((current) => ({ ...current, [s.id]: true }));
   return (
     <section id="ai-systems" className="relative py-24 md:py-36 overflow-hidden border-b border-white/[0.08]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <style>{`@keyframes drawflow{to{stroke-dashoffset:0}}@keyframes popnode{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}svg g{transform-box:fill-box;transform-origin:center}`}</style>
@@ -72,16 +75,16 @@ export const AISystemsSection: React.FC<{ onOpenConsultation: () => void; lang?:
                   <div className="grid-floor opacity-40" />
                   <AnimatePresence mode="wait">
                     <motion.div key={s.id} className="absolute inset-0" initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }}>
-                      {s.video || s.image ? (
+                      {showVisual ? (
                         s.fit === 'cover' ? (
-                          <img src={asset(s.image)} alt={s.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top" />
+                          <img src={asset(s.image)} alt={s.name} loading="lazy" onError={markAssetFailed} className="absolute inset-0 w-full h-full object-cover object-top" />
                         ) : (
                           <>
-                            {s.image && <img src={asset(s.image)} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-40" />}
+                            {s.image && <img src={asset(s.image)} alt="" aria-hidden="true" onError={markAssetFailed} className="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-40" />}
                             <div className="absolute inset-x-0 top-0 bottom-32 sm:bottom-36 p-4 sm:p-8">
                               {s.video
-                                ? <video src={asset(s.video)} poster={asset(s.image)} autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-contain rounded-lg" />
-                                : <img src={asset(s.image)} alt={s.name} loading="lazy" className="w-full h-full object-contain rounded-lg shadow-2xl" />}
+                                ? <video src={asset(s.video)} poster={asset(s.image)} autoPlay muted loop playsInline preload="metadata" onError={markAssetFailed} className="w-full h-full object-contain rounded-lg" />
+                                : <img src={asset(s.image)} alt={s.name} loading="lazy" onError={markAssetFailed} className="w-full h-full object-contain rounded-lg shadow-2xl" />}
                             </div>
                           </>
                         )
