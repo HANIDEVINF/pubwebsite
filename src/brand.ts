@@ -1,5 +1,6 @@
 // Single source of truth for the company identity. Change NAME here and it updates everywhere.
-export const BRAND = { NAME: 'AXONIQ', TAGLINE: 'Intelligent Systems', TAG_FR: 'Systèmes Intelligents', TAG_AR: 'أنظمة ذكية' };
+export const SITE_URL = 'https://ghena-systems.vercel.app'; // change when you attach your own domain (also update index.html, robots.txt, sitemap.xml)
+export const BRAND = { NAME: 'DZYNAPSE', TAGLINE: 'Intelligent Systems', TAG_FR: 'Systèmes Intelligents', TAG_AR: 'أنظمة ذكية' };
 
 // Contact details shown in the Contact section. Edit here.
 export const CONTACT = {

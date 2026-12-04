@@ -1,3 +1,4 @@
+import { SITE_URL } from '../brand';
 import { useEffect } from 'react';
 
 export interface SEOProps {
@@ -106,7 +107,7 @@ export function useSEO({
   description,
   canonicalUrl,
   ogType = 'website',
-  ogImage = 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
+  ogImage = `${SITE_URL}/og-image.png`,
   ogImageAlt,
   keywords,
   noindex = false,
@@ -136,7 +137,7 @@ export function useSEO({
     setMetaTag('property', 'og:description', description);
     setMetaTag('property', 'og:type', ogType);
     setMetaTag('property', 'og:url', resolvedCanonical);
-    setMetaTag('property', 'og:site_name', 'AXONIQ');
+    setMetaTag('property', 'og:site_name', 'DZYNAPSE');
     setMetaTag('property', 'og:image', ogImage);
     setMetaTag('property', 'og:image:alt', ogImageAlt || title);
     setMetaTag('property', 'og:locale', formatOGLocale(locale));
@@ -164,8 +165,8 @@ export function useSEO({
           {
             '@type': 'ProfessionalService',
             '@id': `${resolvedCanonical}#organization`,
-            name: 'AXONIQ',
-            legalName: 'AXONIQ',
+            name: 'DZYNAPSE',
+            legalName: 'DZYNAPSE',
             url: resolvedCanonical,
             logo: ogImage,
             description,
@@ -182,7 +183,7 @@ export function useSEO({
             '@type': 'WebSite',
             '@id': `${resolvedCanonical}#website`,
             url: resolvedCanonical,
-            name: 'AXONIQ',
+            name: 'DZYNAPSE',
             description,
             inLanguage: locale,
           },

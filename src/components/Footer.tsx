@@ -98,7 +98,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, lang = 'en' 
         </div>
 
         <div className="mt-12 pt-7 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-4 text-[12px] text-slate-500">
-          <div>© {new Date().getFullYear()} AXONIQ. All rights reserved. {t(W.ip)}</div>
+          <div>© {new Date().getFullYear()} DZYNAPSE. All rights reserved. {t(W.ip)}</div>
           <button onClick={scrollToTop} className="flex items-center gap-1.5 hover:text-slate-200 transition-colors cursor-pointer"><span>{t(W.top)}</span><ArrowUp className="w-3.5 h-3.5" /></button>
         </div>
       </div>

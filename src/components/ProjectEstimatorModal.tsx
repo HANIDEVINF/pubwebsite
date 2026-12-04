@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Check, ArrowRight, Sparkles, ShieldCheck, Send } from 'lucide-react';
 import { Language } from '../types';
+import { BOOKING_EMAIL, BRAND, CONTACT, intl } from '../brand';
 
 interface ProjectEstimatorModalProps {
   isOpen: boolean;
@@ -24,6 +25,8 @@ export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
   const [email, setEmail] = useState<string>('');
   const [companyName, setCompanyName] = useState<string>('');
   const [notes, setNotes] = useState<string>('');
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   if (!isOpen) return null;
 
@@ -58,9 +61,31 @@ export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
   const estimatedWeeks =
     scale === 'startup' ? '3 – 5 weeks' : scale === 'smb' ? '6 – 8 weeks' : '10 – 14 weeks';
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (sending) return;
+    setSending(true); setFailed(false);
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${BOOKING_EMAIL}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `New project estimate request from ${companyName || email} (${BRAND.NAME} website)`,
+          _replyto: email, _template: 'table', _captcha: 'false', _honey: '',
+          email, company: companyName || '-', services: selectedServices.join(', '), scale, timeline,
+          ai_features: aiFeatures.join(', '), estimate_range: `${totalLow} - ${totalHigh}`, estimated_duration: estimatedWeeks,
+          notes: notes || '-', language: lang, page: window.location.href,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === 'false' || data.success === false) throw new Error(data.message || `HTTP ${res.status}`);
+      setSubmitted(true);
+    } catch (err) {
+      console.error('Estimate request failed:', err);
+      setFailed(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -277,8 +302,15 @@ export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
               </div>
             </div>
 
+            {failed && (
+              <div role="alert" className="rounded-xl border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-200">
+                {lang === 'fr' ? 'L’envoi a échoué. Contactez-nous directement :' : lang === 'ar' ? 'تعذّر الإرسال. تواصلوا معنا مباشرة:' : 'Sending failed. Please contact us directly:'}{' '}
+                <a className="underline" href={`https://wa.me/${intl(CONTACT.dev.phone)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>{' · '}
+                <a className="underline" href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>
+              </div>
+            )}
             <button
-              type="submit"
+              type="submit" disabled={sending}
               className="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-md shadow-blue-600/20"
             >
               <Send className="w-4 h-4" />

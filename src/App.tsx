@@ -55,7 +55,7 @@ const warm = () => { [import('./components/WorkflowDemoSection'), import('./comp
 
 export default function App() {
   useEffect(() => { const w = window as any; (w.requestIdleCallback || ((f: () => void) => setTimeout(f, 300)))(warm); }, []);
-  const [introDone, setIntroDone] = useState<boolean>(() => sessionStorage.getItem('axoniq-intro') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [introDone, setIntroDone] = useState<boolean>(() => sessionStorage.getItem('dzynapse-intro') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [siteVisible, setSiteVisible] = useState<boolean>(introDone);
   const { language: lang, setLanguage: setLang, isRTL } = useLanguage();
   const [projects, setProjects] = useState<PortfolioProject[]>([]);
@@ -219,7 +219,7 @@ export default function App() {
         
 
         <SectionReveal>
-          <ContactSection onOpenConsultation={() => setIsConsultationOpen(true)} lang={lang} />
+          <ContactSection onOpenConsultation={() => setIsConsultationOpen(true)} onOpenEstimator={() => setIsEstimatorOpen(true)} lang={lang} />
         </SectionReveal>
         </Suspense>
       </main>

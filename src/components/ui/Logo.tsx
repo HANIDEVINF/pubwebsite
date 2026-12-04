@@ -1,10 +1,10 @@
 import { motion } from 'motion/react';
 import { BRAND } from '../../brand';
 
-/** AXONIQ mark: an "A" built like a neural graph: three vertex nodes, a synapse crossbar and a glowing core. */
+/** DZYNAPSE mark: a "D" outline holding a "Z" synapse path: DZ (Algeria) + a neural connection, drawn as a node graph. */
 export const LogoMark = ({ size = 36, draw = false, delay = 0 }: { size?: number; draw?: boolean; delay?: number }) => {
-  const line = (d: string, i: number) => (
-    <motion.path d={d} pathLength={1} fill="none" stroke="url(#lg)" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round"
+  const line = (d: string, i: number, w = 3.2) => (
+    <motion.path d={d} pathLength={1} fill="none" stroke="url(#lg)" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round"
       initial={draw ? { pathLength: 0, opacity: 0 } : false} animate={{ pathLength: 1, opacity: 1 }} transition={{ duration: 1.1, delay: delay + i * 0.25, ease: 'easeInOut' }} />
   );
   const dot = (cx: number, cy: number, r: number, i: number, c = '#38bdf8') => (
@@ -14,8 +14,8 @@ export const LogoMark = ({ size = 36, draw = false, delay = 0 }: { size?: number
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" role="img" aria-label={`${BRAND.NAME} logo`} style={{ overflow: 'visible', filter: 'drop-shadow(0 0 8px rgba(124,106,255,.55))' }}>
       <defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#7c6aff" /><stop offset="1" stopColor="#38bdf8" /></linearGradient></defs>
-      {line('M9 56 L32 8 L55 56', 0)}{line('M19 38 Q32 48 45 38', 1)}
-      {dot(32, 8, 4.2, 0)}{dot(9, 56, 3.6, 1, '#60a5fa')}{dot(55, 56, 3.6, 2, '#60a5fa')}{dot(32, 43, 4.6, 3, '#ffffff')}
+      {line('M14 8 H30 C56 8 56 56 30 56 H14 Z', 0)}{line('M24 22 H40 L24 42 H40', 1, 2.6)}
+      {dot(14, 8, 3.8, 0, '#60a5fa')}{dot(14, 56, 3.8, 1, '#60a5fa')}{dot(49.5, 32, 4.4, 2)}{dot(24, 22, 3, 3, '#ffffff')}{dot(40, 42, 3, 4, '#ffffff')}
     </svg>
   );
 };

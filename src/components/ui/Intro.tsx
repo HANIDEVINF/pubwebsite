@@ -8,7 +8,7 @@ export const Intro = ({ onDone, onReveal }: { onDone: () => void; onReveal: () =
   const [exit, setExit] = useState(false);
   const pct = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const finish = () => { sessionStorage.setItem('axoniq-intro', '1'); onDone(); };
+  const finish = () => { sessionStorage.setItem('dzynapse-intro', '1'); onDone(); };
   useEffect(() => {
     document.documentElement.style.overflow = 'hidden';
     const t0 = performance.now(), D = 1700; let raf = 0, last = -1;

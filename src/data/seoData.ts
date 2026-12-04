@@ -1,3 +1,4 @@
+import { SITE_URL } from '../brand';
 import { Language } from '../types';
 
 export interface RouteSEOData {
@@ -12,14 +13,14 @@ export interface RouteSEOData {
 export const SEO_ROUTES: Record<string, RouteSEOData> = {
   home: {
     title: {
-      en: 'AXONIQ | Enterprise Web, Apps & AI Automation',
-      fr: 'AXONIQ | Web, Applications & Automatisation IA',
-      ar: 'غنى للأنظمة | تطوير البرمجيات وتطبيقات الذكاء الاصطناعي',
+      en: 'DZYNAPSE | AI Agents, Automation and Web Apps for Businesses',
+      fr: 'DZYNAPSE | Agents IA, Automatisation et Applications Web pour Entreprises',
+      ar: 'دزينابس | وكلاء الذكاء الاصطناعي والأتمتة وتطبيقات الويب للشركات',
     },
     description: {
-      en: 'Engineering high-performance enterprise websites, native mobile apps, ERP logiciel, and production-ready autonomous AI automation workflows.',
-      fr: "Conception de sites web d'entreprise, applications mobiles, progiciels ERP et flux d'automatisation IA autonomes à forte valeur ajoutée.",
-      ar: 'تطوير مواقع الويب المتطورة وتطبيقات الجوال وحلول المؤسسات المتكاملة مع أنظمة الذكاء الاصطناعي والأتمتة لزيادة الإنتاجية وخفض التكاليف.',
+      en: 'AI agents, automation, websites and apps that take repetitive work off your team. Registered in Algeria (ANAE), with 30 days of support after delivery.',
+      fr: 'Agents IA, automatisation, sites web et applications qui allègent le travail répétitif de votre équipe. Auto-entrepreneur déclaré (ANAE), 30 jours de support après livraison.',
+      ar: 'وكلاء ذكاء اصطناعي وأتمتة ومواقع وتطبيقات تخفف العمل المتكرر عن فريقكم. مقاول ذاتي مسجَّل (ANAE) مع 30 يوماً من الدعم بعد التسليم.',
     },
     keywords: {
       en: [
@@ -53,8 +54,8 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
         {
           '@type': 'ProfessionalService',
           '@id': `${baseUrl}#organization`,
-          name: 'AXONIQ',
-          legalName: 'AXONIQ',
+          name: 'DZYNAPSE',
+          legalName: 'DZYNAPSE',
           url: baseUrl,
           description:
             lang === 'ar'
@@ -72,7 +73,7 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
           '@type': 'WebSite',
           '@id': `${baseUrl}#website`,
           url: baseUrl,
-          name: 'AXONIQ',
+          name: 'DZYNAPSE',
           inLanguage: lang,
         },
       ],
@@ -82,9 +83,9 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
   portfolio: {
     hash: '#portfolio',
     title: {
-      en: 'Client Systems Portfolio | AXONIQ Enterprise Logiciel',
-      fr: 'Portfolio Projets & Logiciels | AXONIQ France',
-      ar: 'سجل مشاريع العملاء والبرمجيات | غنى للأنظمة المؤسسية',
+      en: 'Client Systems Portfolio | DZYNAPSE Enterprise Logiciel',
+      fr: 'Portfolio Projets & Logiciels | DZYNAPSE France',
+      ar: 'سجل مشاريع العملاء والبرمجيات | دزينابس المؤسسية',
     },
     description: {
       en: 'Explore verified enterprise case studies: Tadjmeel Clinica, DZD ERP Suite, and luxury e-commerce platforms engineered for rapid scale.',
@@ -137,8 +138,8 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
   capabilities: {
     hash: '#capabilities',
     title: {
-      en: 'Engineering Capabilities | AXONIQ Web, Mobile & Cloud',
-      fr: 'Piliers & Capacités Techniques | AXONIQ',
+      en: 'Engineering Capabilities | DZYNAPSE Web, Mobile & Cloud',
+      fr: 'Piliers & Capacités Techniques | DZYNAPSE',
       ar: 'القدرات الهندسية والتقنية | غنى لتطوير النظم السحابية',
     },
     description: {
@@ -157,7 +158,7 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
       name: lang === 'ar' ? 'خدمات الهندسة البرمجية للمؤسسات' : lang === 'fr' ? "Ingénierie Logicielle d'Entreprise" : 'Enterprise Software Engineering Capabilities',
       provider: {
         '@type': 'ProfessionalService',
-        name: 'AXONIQ',
+        name: 'DZYNAPSE',
       },
       url: `${baseUrl}#capabilities`,
       hasOfferCatalog: {
@@ -200,8 +201,8 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
   'systems-health': {
     hash: '#systems-health',
     title: {
-      en: 'Live Systems Health & Latency Telemetry | AXONIQ Cloud',
-      fr: 'Télémétrie & Santé des Systèmes en Direct | AXONIQ',
+      en: 'Live Systems Health & Latency Telemetry | DZYNAPSE Cloud',
+      fr: 'Télémétrie & Santé des Systèmes en Direct | DZYNAPSE',
       ar: 'مراقبة أداء الأنظمة وقياس زمن الاستجابة | غنى تكنولوجي',
     },
     description: {
@@ -217,7 +218,7 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
     structuredData: (baseUrl, lang) => ({
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'AXONIQ Live Systems Health Telemetry',
+      name: 'DZYNAPSE Live Systems Health Telemetry',
       url: `${baseUrl}#systems-health`,
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'All',
@@ -228,8 +229,8 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
   'ai-systems': {
     hash: '#ai-systems',
     title: {
-      en: 'Autonomous AI Workflows & Voice Calling | AXONIQ AI',
-      fr: 'Agents IA Autonomes & Voix Temps Réel | AXONIQ IA',
+      en: 'Autonomous AI Workflows & Voice Calling | DZYNAPSE AI',
+      fr: 'Agents IA Autonomes & Voix Temps Réel | DZYNAPSE IA',
       ar: 'أنظمة الذكاء الاصطناعي والمكالمات الصوتية | غنى للذكاء',
     },
     description: {
@@ -245,7 +246,7 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
     structuredData: (baseUrl, lang) => ({
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
-      name: 'AXONIQ Autonomous Voice & Messaging AI Engine',
+      name: 'DZYNAPSE Autonomous Voice & Messaging AI Engine',
       url: `${baseUrl}#ai-systems`,
       applicationCategory: 'CommunicationApplication',
       operatingSystem: 'Docker / Linux Container',
@@ -256,9 +257,9 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
   'roi-calculator': {
     hash: '#roi-calculator',
     title: {
-      en: 'Enterprise Automation ROI & Pricing Model | AXONIQ',
-      fr: 'Calculateur de Rentabilité & Devis Logiciel | AXONIQ',
-      ar: 'حاسبة العائد الاستثماري وتقدير التكلفة | غنى للأنظمة',
+      en: 'Enterprise Automation ROI & Pricing Model | DZYNAPSE',
+      fr: 'Calculateur de Rentabilité & Devis Logiciel | DZYNAPSE',
+      ar: 'حاسبة العائد الاستثماري وتقدير التكلفة | دزينابس',
     },
     description: {
       en: 'Calculate your annual cost reduction, headcount efficiency gains, and timeline estimates with our transparent automation model.',
@@ -273,7 +274,7 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
     structuredData: (baseUrl, lang) => ({
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'AXONIQ Enterprise Automation ROI Calculator',
+      name: 'DZYNAPSE Enterprise Automation ROI Calculator',
       url: `${baseUrl}#roi-calculator`,
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'All Modern Browsers',
@@ -284,9 +285,9 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
   estimator: {
     hash: '#estimator',
     title: {
-      en: 'Instant Project Scope & Budget Estimator | AXONIQ',
-      fr: 'Estimateur de Budget & Cadrage de Projet | AXONIQ',
-      ar: 'أداة تقدير تكلفة ونطاق المشروع الفوري | غنى للأنظمة',
+      en: 'Instant Project Scope & Budget Estimator | DZYNAPSE',
+      fr: 'Estimateur de Budget & Cadrage de Projet | DZYNAPSE',
+      ar: 'أداة تقدير تكلفة ونطاق المشروع الفوري | دزينابس',
     },
     description: {
       en: 'Generate an instant, itemized commercial estimate for custom web platforms, mobile apps, ERP systems, and AI automation workflows.',
@@ -301,7 +302,7 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
     structuredData: (baseUrl, lang) => ({
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'AXONIQ Instant Project Scope & Budget Estimator',
+      name: 'DZYNAPSE Instant Project Scope & Budget Estimator',
       url: `${baseUrl}#estimator`,
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
@@ -312,8 +313,8 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
   consultation: {
     hash: '#consultation',
     title: {
-      en: 'Book Enterprise Architecture Discovery | AXONIQ',
-      fr: "Réserver un Audit d'Architecture | AXONIQ",
+      en: 'Book Enterprise Architecture Discovery | DZYNAPSE',
+      fr: "Réserver un Audit d'Architecture | DZYNAPSE",
       ar: 'حجز جلسة استشارية فنية للمشروع | غنى لهندسة البرمجيات',
     },
     description: {
@@ -329,7 +330,7 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
     structuredData: (baseUrl, lang) => ({
       '@context': 'https://schema.org',
       '@type': 'ContactPage',
-      name: 'AXONIQ Systems Architecture Consultation',
+      name: 'DZYNAPSE Systems Architecture Consultation',
       url: `${baseUrl}#consultation`,
       description: 'Direct booking schedule for principal software architecture discovery sessions.',
       mainEntity: {
@@ -337,7 +338,7 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
         name: 'Technical Architecture Discovery',
         provider: {
           '@type': 'ProfessionalService',
-          name: 'AXONIQ',
+          name: 'DZYNAPSE',
         },
       },
     }),
@@ -346,9 +347,9 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
   faq: {
     hash: '#faq',
     title: {
-      en: 'Enterprise AI & Architecture FAQ | AXONIQ Knowledge',
-      fr: 'FAQ Architecture IA & Sécurité Données | AXONIQ',
-      ar: 'الأسئلة الشائعة حول الذكاء والأمان | غنى للأنظمة',
+      en: 'Enterprise AI & Architecture FAQ | DZYNAPSE Knowledge',
+      fr: 'FAQ Architecture IA & Sécurité Données | DZYNAPSE',
+      ar: 'الأسئلة الشائعة حول الذكاء والأمان | دزينابس',
     },
     description: {
       en: 'Clear answers to critical questions on enterprise AI security, proprietary data isolation, legacy ERP integrations, and operational SLAs.',
@@ -363,7 +364,7 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
     structuredData: (baseUrl, lang) => ({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      name: lang === 'ar' ? 'الأسئلة الشائعة حول أنظمة غنى' : lang === 'fr' ? 'FAQ Systèmes & Architecture AXONIQ' : 'AXONIQ Systems Enterprise Architecture FAQ',
+      name: lang === 'ar' ? 'الأسئلة الشائعة حول أنظمة غنى' : lang === 'fr' ? 'FAQ Systèmes & Architecture DZYNAPSE' : 'DZYNAPSE Systems Enterprise Architecture FAQ',
       url: `${baseUrl}#faq`,
       mainEntity: [
         {
@@ -413,7 +414,7 @@ export function getRouteSEO(routeKey: string, lang: Language, baseUrl?: string) 
     baseUrl ||
     (typeof window !== 'undefined'
       ? `${window.location.origin}${window.location.pathname}`
-      : 'https://ais-dev-gq3kshrvi6a6k3lm3qa6we-909472834222.europe-west2.run.app');
+      : SITE_URL);
 
   const config = SEO_ROUTES[routeKey] || SEO_ROUTES.home;
 

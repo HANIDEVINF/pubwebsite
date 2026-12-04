@@ -112,7 +112,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: `New booking request from ${name} (AXONIQ website)`,
+          _subject: `New booking request from ${name} (DZYNAPSE website)`,
           _replyto: email,
           _template: 'table',
           _captcha: 'false',
