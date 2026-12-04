@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUp, ExternalLink, Lock } from 'lucide-react';
 import { FooterFAQ } from './FooterFAQ';
 import { Language } from '../types';
 import { CONTACT, SHOW_LIVE_LINKS } from '../brand';
+import { REAL_CLIENT_PROJECTS } from '../data/agencyData';
 
 interface FooterProps {
   onOpenConsultation: () => void;
@@ -23,16 +24,12 @@ const W: Record<string, L3> = {
   top: { en: 'Back to top', fr: 'Haut de page', ar: 'العودة للأعلى' },
   ip: { en: 'Intellectual property transferred to the client on delivery.', fr: 'Propriété intellectuelle transférée au client à la livraison.', ar: 'تنتقل الملكية الفكرية بالكامل للعميل عند التسليم.' },
 };
-const WORK: [string, string, string][] = [
-  ['Tadjmeel Clinica', 'https://tadjmeel-clinica.vercel.app/', 'tadjmeel'],
-  ['Enterprise ERP & POS', 'https://ecom-dashboard-pink-rho.vercel.app/', 'erp'],
-  ['ALLURE HOMME', 'https://allure-store-rust.vercel.app/', 'allure'],
-  ['GK STORE', 'https://gk-store-nu.vercel.app/', 'gk'],
-  ['Educational Platform', 'https://educational-platform-six-dusky.vercel.app/', 'edu'],
-  ['Medical Platform', 'https://medical-platform-self.vercel.app/', 'med'],
-  ['MAISON ORÉA', 'https://food-website-three-mu.vercel.app/', 'orea'],
-  ['MAISON VÉRAULT', 'https://glasses-livid-sigma.vercel.app/', 'verault'],
-];
+const WORK = REAL_CLIENT_PROJECTS
+  .filter((project) => Boolean(project.liveDemoUrl))
+  .map((project) => ({
+    name: project.title.split(/\s+(?:--|—|–)\s+/)[0].split(',')[0],
+    url: project.liveDemoUrl as string,
+  }));
 const CAPS: [L3, string][] = [
   [{ en: 'Bespoke web platforms', fr: 'Plateformes web sur-mesure', ar: 'منصات ويب مخصصة' }, '#ai-systems'],
   [{ en: 'Electron desktop software', fr: 'Logiciels bureau Electron', ar: 'برمجيات مكتبية Electron' }, '#portfolio'],
@@ -70,7 +67,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, lang = 'en' 
           <div className="md:col-span-3">
             <div className={head}>{t(W.work)}</div>
             <ul className="space-y-2.5">
-              {WORK.map(([name, url]) => (
+              {WORK.map(({ name, url }) => (
                 <li key={url}>
                   {SHOW_LIVE_LINKS ? (
                     <a href={url} target="_blank" rel="noopener noreferrer" className={`${link} flex items-center justify-between group`}><span>{name}</span><ExternalLink className="w-3 h-3 opacity-50 group-hover:opacity-100" /></a>
