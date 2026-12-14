@@ -122,6 +122,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           company: company || '-',
           service: selectedService,
           preferred_time: preferredSlot,
+          timezone: 'Africa/Algiers (UTC+1)',
           project: projectDescription || '-',
           language: lang,
           page: window.location.href,
@@ -204,18 +205,18 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>
                   {lang === 'ar'
-                    ? 'تم تأكيد الجلسة'
+                    ? 'تم استلام الطلب'
                     : lang === 'fr'
-                    ? 'Session Confirmée'
-                    : 'Session Confirmed'}
+                    ? 'Demande reçue'
+                    : 'Request received'}
                 </span>
               </div>
               <h4 className="text-xl font-bold text-white tracking-tight">
                 {lang === 'ar'
-                  ? 'تم جدولة اللقاء التقني بنجاح!'
+                  ? 'تم استلام طلب الاستشارة'
                   : lang === 'fr'
-                  ? 'Échange Technique Planifié !'
-                  : 'Technical Discovery Scheduled!'}
+                  ? 'Demande de consultation reçue'
+                  : 'Consultation request received'}
               </h4>
               <p className="text-xs sm:text-sm text-slate-300 max-w-sm mx-auto leading-relaxed">
                 {lang === 'ar'
@@ -329,11 +330,11 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 {[
                   {
                     id: 'morning',
-                    label: lang === 'ar' ? 'صباحاً (09:00 - 12:00)' : 'Morning (09:00 - 12:00 CET)',
+                    label: lang === 'ar' ? 'صباحاً (09:00 - 12:00)' : 'Morning (09:00–12:00 Algeria time, UTC+1)',
                   },
                   {
                     id: 'afternoon',
-                    label: lang === 'ar' ? 'مساءً (14:00 - 18:00)' : 'Afternoon (14:00 - 18:00 CET)',
+                    label: lang === 'ar' ? 'مساءً (14:00 - 18:00)' : 'Afternoon (14:00–18:00 Algeria time, UTC+1)',
                   },
                 ].map((slot) => (
                   <button
