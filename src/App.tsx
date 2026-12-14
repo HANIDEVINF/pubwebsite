@@ -162,7 +162,7 @@ export default function App() {
         setLang={setLang}
       />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* Hero Section with Immediate Fluid Entrance */}
         <motion.div
           key={introDone ? 'on' : 'off'}

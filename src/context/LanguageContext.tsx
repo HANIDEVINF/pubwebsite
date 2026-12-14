@@ -48,7 +48,7 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(() => {
     try {
-      const saved = localStorage.getItem('ghena_language');
+      const saved = localStorage.getItem('dzynapse_language');
       if (saved === 'en' || saved === 'fr' || saved === 'ar') {
         return saved;
       }
@@ -64,7 +64,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
     try {
-      localStorage.setItem('ghena_language', lang);
+      localStorage.setItem('dzynapse_language', lang);
     } catch {
       // Ignore
     }

@@ -1,4 +1,4 @@
-import { SITE_URL } from '../brand';
+import { SITE_URL, BRAND } from '../brand';
 import { Language } from '../types';
 
 export interface RouteSEOData {
