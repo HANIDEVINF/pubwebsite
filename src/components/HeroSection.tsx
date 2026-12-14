@@ -1,5 +1,5 @@
 import React from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { ArrowRight, Check, CircleCheck, Clock, Wallet, Zap, Bot, CalendarCheck, FileText, MessageCircle, PackageCheck, ShieldCheck, Sparkles } from 'lucide-react';
 import { Language } from '../types';
 
