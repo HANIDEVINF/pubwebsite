@@ -11,13 +11,13 @@ export const Intro = ({ onDone, onReveal }: { onDone: () => void; onReveal: () =
   const finish = () => { sessionStorage.setItem('dzynapse-intro', '1'); onDone(); };
   useEffect(() => {
     document.documentElement.style.overflow = 'hidden';
-    const t0 = performance.now(), D = 1700; let raf = 0, last = -1;
+    const t0 = performance.now(), D = 650; let raf = 0, last = -1;
     const timers: number[] = [];
     const tick = (now: number) => {
       const k = Math.min((now - t0) / D, 1), v = Math.round(k * 100);
       if (v !== last) { last = v; if (pct.current) pct.current.textContent = String(v).padStart(3, '0') + '%'; if (bar.current) bar.current.style.transform = `scaleX(${k})`; }
       if (k < 1) raf = requestAnimationFrame(tick);
-      else { timers.push(window.setTimeout(() => { setExit(true); onReveal(); }, 250), window.setTimeout(finish, 250 + 1000)); }
+      else { timers.push(window.setTimeout(() => { setExit(true); onReveal(); }, 80), window.setTimeout(finish, 80 + 650)); }
     };
     raf = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(raf); timers.forEach(clearTimeout); document.documentElement.style.overflow = ''; };
