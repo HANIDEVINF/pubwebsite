@@ -118,8 +118,6 @@ const edgePath = (a: WNode, b: WNode) => {
 };
 const fmt = (ms: number) => (ms / 1000).toFixed(1) + 's';
 
-type LogLine = { t: string; txt: string; kind: 'ok' | 'run' | 'skip' | 'done' };
-
 export const WorkflowDemoSection: React.FC<{ onOpenConsultation: () => void; lang?: Language }> = ({ onOpenConsultation, lang = 'en' }) => {
   const t = (o: L3) => o[lang] || o.en;
   const [wi, setWi] = useState(0);
@@ -144,14 +142,11 @@ export const WorkflowDemoSection: React.FC<{ onOpenConsultation: () => void; lan
     setSt(nodes.map(() => 0)); setEs(edges.map(() => 0)); setSimMs(0); setStatus('running');
     let at = 150, sim = 0;
     const later = (ms: number, fn: () => void) => { timers.current.push(window.setTimeout(fn, ms / sp)); };
-    const stamp = (s: number) => `00:${(s / 1000).toFixed(2).padStart(5, '0')}`;
     const setAt = <T,>(arr: T[], i: number, v: T) => arr.map((x, k) => (k === i ? v : x));
-    const addLog = (_l: LogLine) => {};
 
     if (reduce) {
-      let s = 0; const ls: LogLine[] = [];
-      nodes.forEach((n) => { s += n.skip ? 40 : n.ms; ls.push({ t: stamp(s), txt: n.log, kind: n.skip ? 'skip' : 'ok' }); });
-      ls.push({ t: stamp(s), txt: 'workflow completed', kind: 'done' });
+      let s = 0;
+      nodes.forEach((n) => { s += n.skip ? 40 : n.ms; });
       setSt(nodes.map((n) => (n.skip ? 3 : 2))); setEs(edges.map((e) => (nodes[e[1]].skip || nodes[e[0]].skip ? 3 : 2))); setSimMs(s); setStatus('done');
       return;
     }
