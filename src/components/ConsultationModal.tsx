@@ -353,6 +353,13 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
               </div>
             </div>
 
+            <p className="text-[11px] leading-relaxed text-slate-500">
+              {lang === 'ar'
+                ? 'تُرسل بيانات هذا الطلب عبر FormSubmit إلى بريد التواصل المعروض. لا ترسل معلومات حساسة؛ سنستخدم التفاصيل للرد على طلبك.'
+                : lang === 'fr'
+                ? 'Les informations de cette demande sont transmises via FormSubmit à notre adresse de contact. N’envoyez pas de données sensibles ; ces informations servent à répondre à votre demande.'
+                : 'This request is emailed through FormSubmit to our contact inbox. Do not submit sensitive information; the details are used to respond to this enquiry.'}
+            </p>
             {failed && (
               <p role="alert" className="text-xs text-red-300 bg-red-500/10 border border-red-400/30 rounded-lg px-3 py-2.5">
                 {lang === 'ar' ? 'تعذّر إرسال الطلب. حاول مرة أخرى أو راسلنا مباشرة على ' : lang === 'fr' ? 'Envoi impossible. Réessayez ou écrivez-nous directement à ' : 'We could not send your request. Please try again or email us at '}
