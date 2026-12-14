@@ -22,9 +22,9 @@ interface Props { projects: PortfolioProject[]; onOpenConsultation: () => void; 
 const ACCENTS = ['#7c6aff', '#38bdf8', '#f472b6', '#34d399', '#fbbf24', '#60a5fa'];
 const CAT: Record<string, string> = { websites: 'Web', mobile: 'Mobile', logiciel: 'Software', 'ai-automation': 'AI' };
 const T = {
-  en: { h: 'Selected systems', sub: 'Live and in production. Open any project to explore it.', open: 'Open live demo', priv: 'Request a private demo', badge: 'Private deployment', cta: 'Start your project', ask: 'Your business could be next.' },
-  fr: { h: 'Systèmes sélectionnés', sub: 'En ligne et en production.', open: 'Voir la démo', priv: 'Demander une démo privée', badge: 'Déploiement privé', cta: 'Démarrer mon projet', ask: 'Votre entreprise pourrait être la prochaine.' },
-  ar: { h: 'أنظمة مختارة', sub: 'تعمل فعلياً في الإنتاج.', open: 'افتح العرض المباشر', priv: 'اطلب عرضاً خاصاً', badge: 'نشر خاص', cta: 'ابدأ مشروعك', ask: 'قد تكون شركتك التالية.' },
+  en: { h: 'Selected systems', sub: 'Selected projects and working demos. Open a project to explore the current build.', open: 'Open live demo', priv: 'Request a private demo', badge: 'Private deployment', cta: 'Start your project', ask: 'Your business could be next.' },
+  fr: { h: 'Systèmes sélectionnés', sub: 'Projets sélectionnés et démonstrations consultables.', open: 'Voir la démo', priv: 'Demander une démo privée', badge: 'Déploiement privé', cta: 'Démarrer mon projet', ask: 'Votre entreprise pourrait être la prochaine.' },
+  ar: { h: 'أنظمة مختارة', sub: 'مشاريع مختارة وعروض تجريبية قابلة للاستكشاف.', open: 'افتح العرض المباشر', priv: 'اطلب عرضاً خاصاً', badge: 'نشر خاص', cta: 'ابدأ مشروعك', ask: 'قد تكون شركتك التالية.' },
 };
 
 type Artwork = {
@@ -100,7 +100,7 @@ const ProjectPreview: React.FC<{
       <div className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-9">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="mono text-[10px] font-bold tracking-[0.32em] text-white/80">GHENA SYSTEMS</p>
+            <p className="mono text-[10px] font-bold tracking-[0.32em] text-white/80">DZYNAPSE</p>
             <p className="mono mt-1 text-[9px] tracking-[0.2em] text-white/40">SELECTED DIGITAL PROJECT</p>
           </div>
           <span className="mono rounded-full border border-white/15 bg-black/20 px-3 py-1.5 text-[9px] tracking-[0.16em] text-white/70">
