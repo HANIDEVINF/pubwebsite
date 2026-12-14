@@ -42,22 +42,8 @@ export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
     );
   };
 
-  // Dynamic estimate calculation
-  let basePrice = 0;
-  if (selectedServices.includes('websites')) basePrice += 4500;
-  if (selectedServices.includes('mobile')) basePrice += 7500;
-  if (selectedServices.includes('logiciel')) basePrice += 9000;
-  if (selectedServices.includes('ai-automation')) basePrice += 6500;
-
-  // Add scale multiplier
-  const scaleMultiplier = scale === 'startup' ? 1.0 : scale === 'smb' ? 1.35 : 2.1;
-  // Add timeline rush fee
-  const timelineMultiplier = timeline === 'urgent' ? 1.25 : 1.0;
-
-  const aiAddonCost = aiFeatures.length * 1200;
-  const totalLow = Math.round((basePrice * scaleMultiplier + aiAddonCost) * 0.9);
-  const totalHigh = Math.round((basePrice * scaleMultiplier + aiAddonCost) * timelineMultiplier * 1.15);
-
+  // A reliable DZD quote requires reviewing scope, integrations and operating constraints.
+  // Do not present invented currency conversions or automated prices as a formal quote.
   const estimatedWeeks =
     scale === 'startup' ? '3 – 5 weeks' : scale === 'smb' ? '6 – 8 weeks' : '10 – 14 weeks';
 
@@ -73,7 +59,7 @@ export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
           _subject: `New project estimate request from ${companyName || email} (${BRAND.NAME} website)`,
           _replyto: email, _template: 'table', _captcha: 'false', _honey: '',
           email, company: companyName || '-', services: selectedServices.join(', '), scale, timeline,
-          ai_features: aiFeatures.join(', '), estimate_range: `${totalLow} - ${totalHigh}`, estimated_duration: estimatedWeeks,
+          ai_features: aiFeatures.join(', '), budget_currency: 'DZD', estimate_range: 'Formal quote after scope review', estimated_duration: estimatedWeeks,
           notes: notes || '-', language: lang, page: window.location.href,
         }),
       });
@@ -200,7 +186,27 @@ export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
               </div>
             </div>
 
-            {/* Step 3: AI Modules */}
+            {/* Step 3: Delivery preference */}
+            <div className="space-y-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
+                3. {lang === 'en' ? 'Preferred delivery pace' : 'Délai souhaité'}
+              </label>
+              <div className="grid grid-cols-3 gap-2">
+                {[
+                  { id: 'urgent', en: 'Urgent', fr: 'Urgent' },
+                  { id: 'standard', en: 'Standard', fr: 'Standard' },
+                  { id: 'flexible', en: 'Flexible', fr: 'Flexible' },
+                ].map((option) => (
+                  <button type="button" key={option.id} onClick={() => setTimeline(option.id as 'urgent' | 'standard' | 'flexible')}
+                    aria-pressed={timeline === option.id}
+                    className={`rounded-lg border px-3 py-2.5 text-xs transition-colors ${timeline === option.id ? 'border-blue-500 bg-blue-600/20 text-white' : 'border-slate-800 bg-slate-950/60 text-slate-400'}`}>
+                    {lang === 'en' ? option.en : option.fr}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Step 4: AI Modules */}
             <div className="space-y-2">
               <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
                 3. {lang === 'en' ? 'AI Systems & Operational Modules' : 'Modules IA Spécifiques'}
@@ -254,22 +260,34 @@ export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
               </div>
             </div>
 
-            {/* Dynamic Estimated Output Banner */}
+            {/* Transparent budget and timeline guidance */}
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <div className="text-[11px] font-mono uppercase text-slate-400">
-                  {lang === 'en' ? 'Estimated Investment Range' : 'Fourchette Budgétaire Indicative'}
+                  {lang === 'en' ? 'Budget' : 'Budget'}
                 </div>
-                <div className="text-2xl font-bold font-mono text-emerald-400 tabular-nums">
-                  €{totalLow.toLocaleString()} – €{totalHigh.toLocaleString()}
+                <div className="text-lg font-bold font-mono text-emerald-400">
+                  {lang === 'en' ? 'Quoted in DZD after scope review' : 'Devis en DZD après étude du périmètre'}
                 </div>
+                <p className="mt-1 text-[11px] text-slate-500">
+                  {lang === 'en' ? 'This tool collects requirements; it does not generate a binding price.' : 'Cet outil recueille vos besoins ; il ne constitue pas un devis contractuel.'}
+                </p>
               </div>
               <div className="text-right">
                 <div className="text-[11px] font-mono uppercase text-slate-400">
-                  {lang === 'en' ? 'Production Timeline' : 'Délai de Livraison'}
+                  {lang === 'en' ? 'Indicative delivery window' : 'Délai indicatif'}
                 </div>
                 <div className="text-sm font-semibold font-mono text-white">{estimatedWeeks}</div>
               </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="block text-xs text-slate-300 font-medium">
+                {lang === 'en' ? 'Additional requirements or integrations' : 'Besoins complémentaires ou intégrations'}
+              </label>
+              <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3}
+                placeholder={lang === 'en' ? 'Tell us about existing tools, integrations, constraints or priorities…' : 'Décrivez vos outils actuels, intégrations, contraintes ou priorités…'}
+                className="w-full resize-y bg-slate-950 border border-slate-800 rounded-lg px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-blue-500" />
             </div>
 
             {/* Contact details */}
