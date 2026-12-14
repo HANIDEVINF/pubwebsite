@@ -118,8 +118,6 @@ const edgePath = (a: WNode, b: WNode) => {
 };
 const fmt = (ms: number) => (ms / 1000).toFixed(1) + 's';
 
-type LogLine = { t: string; txt: string; kind: 'ok' | 'run' | 'skip' | 'done' };
-
 export const WorkflowDemoSection: React.FC<{ onOpenConsultation: () => void; lang?: Language }> = ({ onOpenConsultation, lang = 'en' }) => {
   const t = (o: L3) => o[lang] || o.en;
   const [wi, setWi] = useState(0);
@@ -129,6 +127,7 @@ export const WorkflowDemoSection: React.FC<{ onOpenConsultation: () => void; lan
   const [fast, setFast] = useState(false);
   const [status, setStatus] = useState<'idle' | 'running' | 'done'>('idle');
   const [simMs, setSimMs] = useState(0);
+  const [selectedNode, setSelectedNode] = useState<number | null>(null);
   const timers = useRef<number[]>([]);
   const box = useRef<HTMLDivElement>(null);
   const seen = useInView(box, { once: true, margin: '0px 0px -30% 0px' });
@@ -143,14 +142,11 @@ export const WorkflowDemoSection: React.FC<{ onOpenConsultation: () => void; lan
     setSt(nodes.map(() => 0)); setEs(edges.map(() => 0)); setSimMs(0); setStatus('running');
     let at = 150, sim = 0;
     const later = (ms: number, fn: () => void) => { timers.current.push(window.setTimeout(fn, ms / sp)); };
-    const stamp = (s: number) => `00:${(s / 1000).toFixed(2).padStart(5, '0')}`;
     const setAt = <T,>(arr: T[], i: number, v: T) => arr.map((x, k) => (k === i ? v : x));
-    const addLog = (_l: LogLine) => {};
 
     if (reduce) {
-      let s = 0; const ls: LogLine[] = [];
-      nodes.forEach((n) => { s += n.skip ? 40 : n.ms; ls.push({ t: stamp(s), txt: n.log, kind: n.skip ? 'skip' : 'ok' }); });
-      ls.push({ t: stamp(s), txt: 'workflow completed', kind: 'done' });
+      let s = 0;
+      nodes.forEach((n) => { s += n.skip ? 40 : n.ms; });
       setSt(nodes.map((n) => (n.skip ? 3 : 2))); setEs(edges.map((e) => (nodes[e[1]].skip || nodes[e[0]].skip ? 3 : 2))); setSimMs(s); setStatus('done');
       return;
     }
@@ -231,10 +227,12 @@ export const WorkflowDemoSection: React.FC<{ onOpenConsultation: () => void; lan
                   })}
                 </svg>
                 {wf.nodes.map((n, i) => {
-                  const s = st[i] || 0, on = false;
+                  const s = st[i] || 0, on = selectedNode === i;
                   return (
-                    <div key={`${wf.id}-${i}`} aria-label={t(n.label)}
-                      className="absolute -translate-x-1/2 -translate-y-1/2 text-start rounded-xl border px-3 py-2.5 transition-all duration-300"
+                    <div key={`${wf.id}-${i}`} role="button" tabIndex={0} aria-label={t(n.label)} aria-pressed={on}
+                      onClick={() => setSelectedNode(i)}
+                      onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelectedNode(i); } }}
+                      className="absolute -translate-x-1/2 -translate-y-1/2 text-start rounded-xl border px-3 py-2.5 transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-400"
                       style={{ left: `${n.x}%`, top: `${n.y}%`, width: `${(HALF * 2) / 10}%`, background: s === 1 ? `${wf.color}1f` : '#0e111a', opacity: s === 0 ? 0.55 : s === 3 ? 0.45 : 1,
                         borderColor: on ? wf.color : s === 1 ? wf.color : s === 2 ? 'rgba(110,231,183,.35)' : 'rgba(255,255,255,.1)', borderStyle: s === 3 ? 'dashed' : 'solid',
                         boxShadow: s === 1 ? `0 0 30px -4px ${wf.color}` : on ? `0 0 0 1px ${wf.color}` : 'none' }}>
@@ -254,6 +252,16 @@ export const WorkflowDemoSection: React.FC<{ onOpenConsultation: () => void; lan
                 })}
               </div>
             </div>
+            {selectedNode !== null && wf.nodes[selectedNode] && (
+              <div className="mx-4 mb-4 rounded-xl border border-blue-400/20 bg-blue-400/[0.05] p-4" aria-live="polite">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-sm font-semibold text-white">{t(wf.nodes[selectedNode].label)}</div>
+                  <span className="mono text-[10px] uppercase tracking-wider text-blue-200">{wf.nodes[selectedNode].tool}</span>
+                </div>
+                <p className="mt-1 text-xs text-slate-400">Sample node output · illustrative data</p>
+                <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-black/30 p-3 text-[11px] leading-relaxed text-slate-300">{JSON.stringify(wf.nodes[selectedNode].out, null, 2)}</pre>
+              </div>
+            )}
             <div className="sm:hidden px-4 pb-2 text-[11px] text-slate-500">{t(U.scroll)}</div>
 
             {/* Stats */}

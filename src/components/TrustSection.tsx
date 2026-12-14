@@ -2,23 +2,22 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { BadgeCheck, KeyRound, Lock, Scale, Zap } from 'lucide-react';
 import { Spot } from './ui/Spot';
-import { LEGAL } from '../brand';
 import { Language } from '../types';
 
 type L3 = { en: string; fr: string; ar: string };
 const H: Record<string, L3> = {
   n: { en: '05 / Commitments', fr: '05 / Engagements', ar: '05 / التزاماتنا' },
   h: { en: 'Built to be trusted.', fr: 'Conçu pour inspirer confiance.', ar: 'مبنية على الثقة.' },
-  s: { en: 'Registered, compliant and reachable, before and after delivery.', fr: 'Déclarés, conformes et joignables, avant et après la livraison.', ar: 'مسجَّلون وملتزمون وفي خدمتكم قبل التسليم وبعده.' },
+  s: { en: 'Clear scope, privacy-aware handling and support after delivery.', fr: 'Périmètre clair, traitement attentif des données et suivi après livraison.', ar: 'نطاق واضح، تعامل واعٍ بالخصوصية ومتابعة بعد التسليم.' },
   days: { en: 'days of support', fr: 'jours de support', ar: 'يوماً من الدعم' },
-  sup: { en: 'After delivery, ask for any change for 30 days. We stay by your side while your team gets comfortable.', fr: 'Après la livraison, demandez toute modification pendant 30 jours. Nous restons à vos côtés le temps de la prise en main.', ar: 'بعد التسليم، اطلبوا أي تعديل خلال 30 يوماً. نبقى بجانبكم حتى يتأقلم فريقكم.' },
+  sup: { en: 'For 30 days after delivery, we correct defects in the agreed scope. New features and scope changes are quoted separately.', fr: 'Pendant 30 jours après livraison, nous corrigeons les défauts du périmètre convenu. Les nouvelles fonctionnalités et évolutions font l’objet d’un devis séparé.', ar: 'لمدة 30 يوماً بعد التسليم، نصحح العيوب ضمن النطاق المتفق عليه. الميزات الجديدة والتغييرات الإضافية تُسعّر بشكل منفصل.' },
 };
 const CARDS: { icon: React.ElementType; color: string; t: L3; d: L3 }[] = [
-  { icon: BadgeCheck, color: '52,211,153', t: { en: 'Registered by the State', fr: 'Déclaré auprès de l’État', ar: 'مسجَّلون لدى الدولة' }, d: { en: 'We operate as a registered auto-entrepreneur (ANAE): a legal Algerian business you can contract with.', fr: 'Auto-entrepreneur déclaré (ANAE) : une activité légale algérienne avec laquelle vous pouvez contractualiser.', ar: 'نعمل كمقاولين ذاتيين مسجَّلين (ANAE): نشاط قانوني جزائري يمكنكم التعاقد معه.' } },
-  { icon: Scale, color: '124,106,255', t: { en: 'Law 18-07 by design', fr: 'Loi 18-07 dès la conception', ar: 'القانون 18-07 من التصميم' }, d: { en: 'Personal data is handled in line with Algerian Law 18-07 on data protection.', fr: 'Les données personnelles sont traitées conformément à la loi algérienne 18-07.', ar: 'تُعالج المعطيات الشخصية وفق القانون الجزائري 18-07 لحماية المعطيات.' } },
+  { icon: BadgeCheck, color: '52,211,153', t: { en: 'Clear project terms', fr: 'Conditions de projet claires', ar: 'شروط مشروع واضحة' }, d: { en: 'Scope, milestones, acceptance criteria, payment terms and handover are documented before work begins.', fr: 'Le périmètre, les étapes, les critères de validation, le paiement et la remise sont définis avant le démarrage.', ar: 'يتم توثيق النطاق والمراحل ومعايير القبول وشروط الدفع والتسليم قبل بدء العمل.' } },
+  { icon: Scale, color: '124,106,255', t: { en: 'Privacy-aware delivery', fr: 'Protection des données', ar: 'مراعاة الخصوصية' }, d: { en: 'We document what personal data a project uses, why it is needed, and which services process it. Legal compliance is assessed for each deployment.', fr: 'Nous documentons les données personnelles utilisées, leur finalité et les services qui les traitent. La conformité est évaluée pour chaque déploiement.', ar: 'نوثق البيانات الشخصية المستخدمة وسبب الحاجة إليها والخدمات التي تعالجها، وتُقيّم المطابقة القانونية لكل نشر.' } },
   { icon: Lock, color: '96,165,250', t: { en: 'High-security engineering', fr: 'Sécurité de haut niveau', ar: 'أمان عالي المستوى' }, d: { en: 'Encrypted connections, role-based access, hardened servers and a security review before every launch.', fr: 'Connexions chiffrées, accès par rôles, serveurs durcis et revue de sécurité avant chaque mise en ligne.', ar: 'اتصالات مشفّرة، صلاحيات حسب الدور، خوادم محصّنة ومراجعة أمنية قبل كل إطلاق.' } },
   { icon: Zap, color: '251,191,36', t: { en: 'Fast response', fr: 'Réponse rapide', ar: 'استجابة سريعة' }, d: { en: 'Every message gets a human reply, within one business day.', fr: 'Chaque message reçoit une réponse humaine, sous un jour ouvré.', ar: 'كل رسالة تتلقى رداً بشرياً خلال يوم عمل.' } },
-  { icon: KeyRound, color: '52,211,153', t: { en: 'You own it', fr: 'Vous en êtes propriétaire', ar: 'أنتم المالكون' }, d: { en: 'Source code and documentation are handed over to you at delivery.', fr: 'Le code source et la documentation vous sont remis à la livraison.', ar: 'تُسلَّم لكم الشيفرة المصدرية والتوثيق عند التسليم.' } },
+  { icon: KeyRound, color: '52,211,153', t: { en: 'You own it', fr: 'Vous en êtes propriétaire', ar: 'أنتم المالكون' }, d: { en: 'Custom project code and documentation are handed over as agreed. Third-party and open-source components remain subject to their own licences.', fr: 'Le code spécifique au projet et sa documentation sont remis selon le contrat. Les composants tiers et open source restent soumis à leurs licences.', ar: 'تُسلَّم لكم شيفرة المشروع الخاصة وتوثيقها وفق العقد، مع بقاء مكونات الجهات الخارجية والمفتوحة المصدر خاضعة لتراخيصها.' } },
 ];
 
 const Ring = () => {
@@ -60,7 +59,6 @@ export const TrustSection: React.FC<{ lang?: Language }> = ({ lang = 'en' }) => 
             <Spot key={c.color} className={`md:col-span-3 ${i < 2 ? 'lg:col-span-2' : 'lg:col-span-2'}`} color={c.color}><Card c={c} t={t} /></Spot>
           ))}
         </div>
-        {LEGAL.anaeNumber && <p className="mono mt-6 text-xs tracking-widest text-slate-500 uppercase">ANAE · {LEGAL.anaeNumber}</p>}
       </div>
     </section>
   );

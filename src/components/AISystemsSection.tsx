@@ -6,16 +6,16 @@ import { Language } from '../types';
 const ACCENTS = ['#7c6aff', '#38bdf8', '#f472b6', '#34d399', '#fbbf24', '#60a5fa', '#60a5fa', '#2dd4bf', '#fb923c', '#e879f9'];
 const T = {
   automation: {
-    en: { n: '03 / Systems', h: 'AI automation systems', sub: 'Proven platforms, tailored to how your business runs.', ask: 'What should we automate for you?', cta: 'Automate my business' },
-    fr: { n: '03 / Systems', h: 'Systèmes d’automatisation IA', sub: 'Des plateformes éprouvées, adaptées à votre activité.', ask: 'Que devons-nous automatiser pour vous ?', cta: 'Automatiser mon activité' },
-    ar: { n: '03 / Systems', h: 'أنظمة الأتمتة بالذكاء الاصطناعي', sub: 'منصات موثوقة، مُكيَّفة لطريقة عمل شركتك.', ask: 'ماذا يجب أن نؤتمت لك؟', cta: 'أتمتة عملي' },
+    en: { n: '03 / Systems', h: 'AI automation systems', sub: 'Open-source foundations and established platforms we evaluate, configure and integrate around your business needs.', ask: 'What should we automate for you?', cta: 'Automate my business' },
+    fr: { n: '03 / Systems', h: 'Systèmes d’automatisation IA', sub: 'Des bases open source et plateformes existantes que nous évaluons, configurons et intégrons selon vos besoins.', ask: 'Que devons-nous automatiser pour vous ?', cta: 'Automatiser mon activité' },
+    ar: { n: '03 / Systems', h: 'أنظمة الأتمتة بالذكاء الاصطناعي', sub: 'أسس مفتوحة المصدر ومنصات قائمة نقيمها ونهيئها ونربطها وفق احتياجات نشاطك.', ask: 'ماذا يجب أن نؤتمت لك؟', cta: 'أتمتة عملي' },
   },
   agents: {
     en: { n: '04 / Agents', h: 'AI agents', sub: 'Agents that talk, search and act while your team sleeps.', ask: 'Which agent should work for your business?', cta: 'Build my agent' },
     fr: { n: '04 / Agents', h: 'Agents IA', sub: 'Des agents qui parlent, cherchent et agissent pendant que votre équipe dort.', ask: 'Quel agent doit travailler pour vous ?', cta: 'Créer mon agent' },
     ar: { n: '04 / الوكلاء', h: 'وكلاء الذكاء الاصطناعي', sub: 'وكلاء يتحدثون ويبحثون وينفذون بينما ينام فريقك.', ask: 'أي وكيل يجب أن يعمل لدى شركتك؟', cta: 'ابنِ وكيلي' },
   },
-  built: { en: 'Built on', fr: 'Basé sur', ar: 'مبني على' },
+  built: { en: 'Upstream foundation', fr: 'Projet source', ar: 'المشروع الأصلي' },
 };
 
 const asset = (u?: string) => (u ? import.meta.env.BASE_URL + u : undefined);

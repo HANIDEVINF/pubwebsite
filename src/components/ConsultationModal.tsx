@@ -122,6 +122,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           company: company || '-',
           service: selectedService,
           preferred_time: preferredSlot,
+          timezone: 'Africa/Algiers (UTC+1)',
           project: projectDescription || '-',
           language: lang,
           page: window.location.href,
@@ -204,18 +205,18 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>
                   {lang === 'ar'
-                    ? 'تم تأكيد الجلسة'
+                    ? 'تم استلام الطلب'
                     : lang === 'fr'
-                    ? 'Session Confirmée'
-                    : 'Session Confirmed'}
+                    ? 'Demande reçue'
+                    : 'Request received'}
                 </span>
               </div>
               <h4 className="text-xl font-bold text-white tracking-tight">
                 {lang === 'ar'
-                  ? 'تم جدولة اللقاء التقني بنجاح!'
+                  ? 'تم استلام طلب الاستشارة'
                   : lang === 'fr'
-                  ? 'Échange Technique Planifié !'
-                  : 'Technical Discovery Scheduled!'}
+                  ? 'Demande de consultation reçue'
+                  : 'Consultation request received'}
               </h4>
               <p className="text-xs sm:text-sm text-slate-300 max-w-sm mx-auto leading-relaxed">
                 {lang === 'ar'
@@ -329,11 +330,11 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 {[
                   {
                     id: 'morning',
-                    label: lang === 'ar' ? 'صباحاً (09:00 - 12:00)' : 'Morning (09:00 - 12:00 CET)',
+                    label: lang === 'ar' ? 'صباحاً (09:00 - 12:00)' : 'Morning (09:00–12:00 Algeria time, UTC+1)',
                   },
                   {
                     id: 'afternoon',
-                    label: lang === 'ar' ? 'مساءً (14:00 - 18:00)' : 'Afternoon (14:00 - 18:00 CET)',
+                    label: lang === 'ar' ? 'مساءً (14:00 - 18:00)' : 'Afternoon (14:00–18:00 Algeria time, UTC+1)',
                   },
                 ].map((slot) => (
                   <button
@@ -352,6 +353,13 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
               </div>
             </div>
 
+            <p className="text-[11px] leading-relaxed text-slate-500">
+              {lang === 'ar'
+                ? 'تُرسل بيانات هذا الطلب عبر FormSubmit إلى بريد التواصل المعروض. لا ترسل معلومات حساسة؛ سنستخدم التفاصيل للرد على طلبك.'
+                : lang === 'fr'
+                ? 'Les informations de cette demande sont transmises via FormSubmit à notre adresse de contact. N’envoyez pas de données sensibles ; ces informations servent à répondre à votre demande.'
+                : 'This request is emailed through FormSubmit to our contact inbox. Do not submit sensitive information; the details are used to respond to this enquiry.'}
+            </p>
             {failed && (
               <p role="alert" className="text-xs text-red-300 bg-red-500/10 border border-red-400/30 rounded-lg px-3 py-2.5">
                 {lang === 'ar' ? 'تعذّر إرسال الطلب. حاول مرة أخرى أو راسلنا مباشرة على ' : lang === 'fr' ? 'Envoi impossible. Réessayez ou écrivez-nous directement à ' : 'We could not send your request. Please try again or email us at '}

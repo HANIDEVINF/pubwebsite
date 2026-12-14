@@ -18,9 +18,9 @@ export const SEO_ROUTES: Record<string, RouteSEOData> = {
       ar: 'دزينابس | وكلاء الذكاء الاصطناعي والأتمتة وتطبيقات الويب للشركات',
     },
     description: {
-      en: 'AI agents, automation, websites and apps that take repetitive work off your team. Registered in Algeria (ANAE), with 30 days of support after delivery.',
-      fr: 'Agents IA, automatisation, sites web et applications qui allègent le travail répétitif de votre équipe. Auto-entrepreneur déclaré (ANAE), 30 jours de support après livraison.',
-      ar: 'وكلاء ذكاء اصطناعي وأتمتة ومواقع وتطبيقات تخفف العمل المتكرر عن فريقكم. مقاول ذاتي مسجَّل (ANAE) مع 30 يوماً من الدعم بعد التسليم.',
+      en: 'AI agents, automation, websites and apps that take repetitive work off your team. Support terms are defined in each project agreement.',
+      fr: 'Agents IA, automatisation, sites web et applications qui allègent le travail répétitif de votre équipe. Les modalités de support sont définies dans chaque contrat.',
+      ar: 'وكلاء ذكاء اصطناعي وأتمتة ومواقع وتطبيقات تخفف العمل المتكرر عن فريقكم. وتُحدَّد شروط الدعم في عقد كل مشروع.',
     },
     keywords: {
       en: [
