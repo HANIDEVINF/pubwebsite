@@ -320,6 +320,13 @@ export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
               </div>
             </div>
 
+            <p className="text-[11px] leading-relaxed text-slate-500">
+              {lang === 'ar'
+                ? 'تُرسل بيانات المشروع عبر FormSubmit إلى بريد التواصل. لا تُدرج بيانات شخصية حساسة أو معلومات سرية.'
+                : lang === 'fr'
+                ? 'Les informations du projet sont transmises via FormSubmit à notre adresse de contact. N’incluez aucune donnée personnelle sensible ni information confidentielle.'
+                : 'Project details are emailed through FormSubmit to our contact inbox. Do not include sensitive personal data or confidential business information.'}
+            </p>
             {failed && (
               <div role="alert" className="rounded-xl border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-200">
                 {lang === 'fr' ? 'L’envoi a échoué. Contactez-nous directement :' : lang === 'ar' ? 'تعذّر الإرسال. تواصلوا معنا مباشرة:' : 'Sending failed. Please contact us directly:'}{' '}
