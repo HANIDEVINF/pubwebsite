@@ -22,7 +22,7 @@ const W: Record<string, L3> = {
   cap: { en: 'Capabilities', fr: 'Prestations', ar: 'الخدمات' },
   co: { en: 'Contact', fr: 'Contact', ar: 'تواصل' },
   top: { en: 'Back to top', fr: 'Haut de page', ar: 'العودة للأعلى' },
-  ip: { en: 'Intellectual property transferred to the client on delivery.', fr: 'Propriété intellectuelle transférée au client à la livraison.', ar: 'تنتقل الملكية الفكرية بالكامل للعميل عند التسليم.' },
+  ip: { en: 'Agreed custom deliverables are handed over on delivery; third-party components keep their own licences.', fr: 'Les livrables spécifiques convenus sont remis à la livraison ; les composants tiers conservent leurs licences.', ar: 'تُسلَّم المخرجات المخصصة المتفق عليها عند التسليم، وتظل مكونات الجهات الخارجية خاضعة لتراخيصها.' },
 };
 const WORK = REAL_CLIENT_PROJECTS
   .filter((project) => Boolean(project.liveDemoUrl))
